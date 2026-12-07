@@ -35,17 +35,10 @@ Brand colours
   how-it-works-main.jpg
   usecase-*.jpg          the four topic cards
 
-  The photographs are stock and brand-neutral.
-
-  hero-main.jpg fills the whole hero band, edge to edge, with the headline
-  and buttons over it behind a scrim. It is 3:1 and the band is nearer 2:1,
-  so object-fit crops the sides: object-position is 68% rather than centred,
-  because the subject sits in the right third and dead centre cut him in
-  half. A phone sees about a fifth of the width, so it crops to 80% instead.
-
-  If this photograph is ever swapped, re-check the hero: the scrim is tuned
-  so the accent red clears 3:1 against the brightest thing this picture puts
-  behind the headline, and a lighter photograph would need a heavier scrim.
+  The photographs are stock and brand-neutral. hero-main.jpg is wide (3:1)
+  and the hero frame is tall, so object-fit crops it hard - the subject sits
+  right of centre on purpose, because the left of the frame is where the
+  dissolve mask fades the photo into the page.
 
   Generated, not drawn by hand. Re-run these only if you edit the shape data
   inside them:
@@ -53,6 +46,8 @@ Brand colours
     auth-sky.svg    tools-draw-auth-sky.py    sign-in / sign-up background
     cta-waves.svg   tools-draw-cta-waves.py   the call-to-action band
     og-card.jpg     tools-draw-og-card.py     link preview, 1200x630
+
+  hero-wave-bg.svg is hand-written and small enough to edit directly.
 
   icon-surveys.svg, icon-users.svg and icon-uptime.svg are the three homepage
   stat icons. Everything else drawn as an icon is an inlined Lucide sprite in

@@ -84,15 +84,6 @@
 
 <!-- ---- hero ---- -->
 <section class="hero-section">
-
-  <!-- The photograph is the band itself, not a panel beside it. It sits
-       outside the container so it can bleed to both edges, and it carries no
-       data-anim: a background that fades in once GSAP has loaded reads as a
-       page still arriving, where the copy fading in over it reads as intent. -->
-  <div class="hero-visual-col" aria-hidden="true">
-    <img src="assets/hero-main.jpg" alt="" class="hero-visual-img">
-  </div>
-
   <div class="container">
     <div class="hero-row">
 
@@ -153,6 +144,10 @@
             <span>Free <br>registration</span>
           </li>
         </ul>
+      </div>
+
+      <div class="hero-visual-col" data-anim="fade" data-anim-delay="0.18" aria-hidden="true">
+        <img src="assets/hero-main.jpg" alt="" class="hero-visual-img">
       </div>
 
     </div>

@@ -370,90 +370,106 @@ a{ text-decoration:none; }
 
 .hero-section{
   position:relative;
-  min-height:690px;
+  min-height:660px;
   display:flex;
   align-items:center;
-  padding:96px 0 100px;
-  /* the colour the photo resolves to, so the band is never briefly white */
-  background:#121214;
+  padding:80px 0 84px;
+  background:
+    url("../assets/hero-wave-bg.svg") center / cover no-repeat,
+    linear-gradient(180deg,#F6F5F5 0%,#FBFAFA 100%);
   overflow:hidden;
 }
 
-/* The scrim, between the photograph and the words.
-
-   Two layers rather than one. The flat sheet is what makes white type safe
-   anywhere on the band; the ellipse adds to it behind the copy, where the
-   accent red has to clear 3:1 against whatever happens to be in the picture
-   there. Measured on the rendered pixels, not reasoned from the photo: the
-   brightest patch under the flat sheet alone left the accent at 2.6:1.
-
-   An even sheet rather than a one-sided ramp because the copy is centred,
-   so there is no safe side to fade towards. */
+/* soft wash to lift the copy off the wave. no edge of its own, it only
+   brightens what's behind the text, so nothing reads as a panel. */
 .hero-section::before{
   content:"";
   position:absolute;
-  inset:0;
-  z-index:1;
+  left:0;
+  top:0;
+  bottom:0;
+  width:58%;
+  background:radial-gradient(72% 64% at 32% 50%, rgba(255,255,255,.8) 0%, rgba(255,255,255,.46) 48%, rgba(255,255,255,0) 80%);
+  z-index:0;
   pointer-events:none;
-  background:
-    radial-gradient(78% 92% at 50% 50%,
-      rgba(8,8,10,.62) 0%, rgba(8,8,10,.46) 44%,
-      rgba(8,8,10,.16) 72%, rgba(8,8,10,0) 92%),
-    linear-gradient(180deg,
-      rgba(12,12,14,.66) 0%, rgba(12,12,14,.52) 34%,
-      rgba(12,12,14,.52) 66%, rgba(12,12,14,.70) 100%);
 }
 
 .hero-row{
-  position:relative;
-  z-index:2;
+  display:flex;
+  align-items:center;
+  gap:44px;
 }
 
 .hero-copy-col{
-  width:100%;
-  max-width:800px;
-  margin-inline:auto;
-  text-align:center;
+  position:relative;
+  z-index:2;
+  flex:0 0 auto;
+  width:45%;
+  max-width:560px;
 }
 
-/* The frame the photo fills. It bleeds to all four edges and never moves -
-   the image drifts inside it on scroll, which is why the frame exists at all
-   rather than the <img> being positioned directly. */
+/* the photo is the band's right-hand background, not a panel: bleeds off the
+   right edge, left side masked away so it dissolves into the gradient */
+/* The frame the photo lives in. The dissolve is masked HERE, not on the <img>,
+   and that matters: the image drifts inside this frame on scroll, and a mask on
+   the image would drift with it - which pulled the bottom fade past the
+   section's overflow:hidden and left the photo ending in a hard sliced edge.
+   The frame never moves, so the fade never moves. */
 .hero-visual-col{
   position:absolute;
-  inset:0;
+  top:0;
+  right:0;
+  bottom:0;
+  width:58%;
   z-index:0;
   overflow:hidden;
   pointer-events:none;
+  -webkit-mask-image:
+    linear-gradient(to right,
+      rgba(0,0,0,0) 0%, rgba(0,0,0,.028) 4%, rgba(0,0,0,.104) 8%,
+      rgba(0,0,0,.216) 12%, rgba(0,0,0,.352) 16%, rgba(0,0,0,.5) 20%,
+      rgba(0,0,0,.648) 24%, rgba(0,0,0,.784) 28%, rgba(0,0,0,.896) 32%,
+      rgba(0,0,0,.972) 36%, #000 40%),
+    linear-gradient(to bottom,
+      rgba(0,0,0,0) 0%, rgba(0,0,0,.156) 2.25%, rgba(0,0,0,.5) 4.5%,
+      rgba(0,0,0,.844) 6.75%, #000 9%,
+      #000 90%, rgba(0,0,0,.844) 92.5%, rgba(0,0,0,.5) 95%,
+      rgba(0,0,0,.156) 97.5%, rgba(0,0,0,0) 100%);
+  mask-image:
+    linear-gradient(to right,
+      rgba(0,0,0,0) 0%, rgba(0,0,0,.028) 4%, rgba(0,0,0,.104) 8%,
+      rgba(0,0,0,.216) 12%, rgba(0,0,0,.352) 16%, rgba(0,0,0,.5) 20%,
+      rgba(0,0,0,.648) 24%, rgba(0,0,0,.784) 28%, rgba(0,0,0,.896) 32%,
+      rgba(0,0,0,.972) 36%, #000 40%),
+    linear-gradient(to bottom,
+      rgba(0,0,0,0) 0%, rgba(0,0,0,.156) 2.25%, rgba(0,0,0,.5) 4.5%,
+      rgba(0,0,0,.844) 6.75%, #000 9%,
+      #000 90%, rgba(0,0,0,.844) 92.5%, rgba(0,0,0,.5) 95%,
+      rgba(0,0,0,.156) 97.5%, rgba(0,0,0,0) 100%);
+  -webkit-mask-composite:source-in;
+  mask-composite:intersect;
 }
 
 .hero-heading{
-  font-size:62px;
-  line-height:1.04;
-  margin:26px 0 22px;
+  font-size:57px;
+  line-height:1.03;
+  margin:24px 0 22px;
   letter-spacing:-.03em;
-  color:var(--white);
 }
 
-/* The deep red is for red on white. On the photograph it goes to mud, so the
-   accent lightens - and it has to clear 3:1 against the brightest thing the
-   scrim lets through, which is what sets how light. */
-.hero-section .text-accent{ color:#FF6A60; }
-
 .hero-sub{
-  color:rgba(255,255,255,.9);
-  font-size:17px;
+  color:var(--body);
+  font-size:16px;
   line-height:1.72;
-  max-width:600px;
-  margin:0 auto 36px;
+  max-width:490px;
+  margin-bottom:34px;
 }
 
 .hero-cta-row{
   display:flex;
   flex-wrap:wrap;
-  justify-content:center;
   gap:16px;
-  margin-bottom:42px;
+  margin-bottom:40px;
 }
 
 .play-badge{
@@ -473,7 +489,6 @@ a{ text-decoration:none; }
 .hero-points{
   display:flex;
   flex-wrap:wrap;
-  justify-content:center;
   gap:34px;
   margin:0;
 }
@@ -501,41 +516,20 @@ a{ text-decoration:none; }
   flex:none;
 }
 
-/* ---- the hero's small parts, on the photograph instead of on white ----
-
-   Only the three that carry the pale tint. The tint is a wash of red on a
-   white page and there is no white page here, so on the band they take a
-   knocked-back white instead and the eyebrow takes the solid red. */
-
-.hero-section .eyebrow{
-  background:var(--red-btn);
-  color:var(--white);
-}
-
-.hero-section .hero-point{ color:rgba(255,255,255,.88); }
-
-.hero-section .point-icon{
-  background:rgba(255,255,255,.16);
-  color:var(--white);
-}
-
 .hero-visual-img{
   width:100%;
-  /* Taller than the frame on purpose: the photo drifts down on scroll, and at
-     height:100% any drift pulled an empty edge in at the top. The overshoot,
-     pulled up by half, is that headroom - it has to be at least the drift.
-     Kept as small as it can be, because the source has the subject's head
-     near its top edge and every per cent of overshoot crops into it. 8% here
-     against a 3% drift. */
-  height:108%;
+  /* taller than the frame on purpose. the photo drifts vertically on scroll and
+     at height:100% it exactly filled the frame, so any drift pulled an empty
+     edge into view. the extra 12%, pulled up by half, is the headroom. */
+  height:112%;
   position:relative;
-  top:-4%;
+  top:-6%;
   object-fit:cover;
-  /* The source is 3:1 and the band is nearer 2:1, so cover crops the sides.
-     Right of centre, not centred: the subject sits in the right third of the
-     photograph, and at 50% he lost an arm to the crop. It also keeps his face
-     out from directly behind the headline, which is centred. */
-  object-position:68% 42%;
+  /* pinned right so the left-hand dissolve lands on plain wall and shelving
+     rather than on the potted plants further in. at 56% those plants sat in
+     the fade, and a contrasty green shape at 15% opacity reads as a smudge.
+     pinning also makes the crop deterministic at every width. */
+  object-position:100% 46%;
   display:block;
 }
 
@@ -1137,9 +1131,9 @@ a{ text-decoration:none; }
 @media (min-width:1500px){
   .container{ max-width:min(92vw, 1440px); }
 
-  .hero-copy-col{ max-width:880px; }
-  .hero-heading{ font-size:70px; }
-  .hero-sub{ max-width:640px; font-size:17.5px; }
+  .hero-copy-col{ max-width:640px; }
+  .hero-heading{ font-size:64px; }
+  .hero-sub{ max-width:540px; font-size:17px; }
 
   .section-title{ font-size:46px; }
   .how-title{ font-size:44px; }
@@ -1148,7 +1142,8 @@ a{ text-decoration:none; }
 /* ---- responsive: tablet ---- */
 
 @media (max-width:1199.98px){
-  .hero-heading{ font-size:52px; }
+  .hero-heading{ font-size:48px; }
+  .hero-copy-col{ width:47%; }
   .section-title{ font-size:38px; }
   .how-title{ font-size:36px; }
   .cta-title{ font-size:34px; }
@@ -1188,27 +1183,50 @@ a{ text-decoration:none; }
     flex-wrap:wrap;
   }
 
-  /* The hero does not stack. The photograph is the band, so there is nothing
-     to put below the copy - it stays behind it at every width and the crop
-     does the adapting. */
   .hero-section{
-    min-height:600px;
-    padding:72px 0 80px;
+    display:block;
+    min-height:0;
+    padding:56px 0 68px;
   }
 
+  .hero-row,
   .how-row{
     flex-direction:column;
     gap:46px;
   }
 
+  .hero-copy-col,
+  .hero-visual-col,
   .how-copy-col,
   .how-visual-col{
     flex:1 1 100%;
     max-width:100%;
   }
 
+  .hero-copy-col{ width:100%; }
+
+  /* stacked: the photo goes back into the flow as a normal image, so the
+     blurred echo behind the copy isn't needed */
+  .hero-section::before{ display:none; }
+
+  /* back in the flow, so the frame gives up the mask and the drift headroom */
+  .hero-visual-col{
+    position:static;
+    width:100%;
+    overflow:visible;
+    -webkit-mask-image:none;
+    mask-image:none;
+  }
+
+  .hero-visual-img{
+    height:auto;
+    top:0;
+    aspect-ratio:16 / 10;
+    border-radius:var(--r-media);
+  }
+
   .hero-heading{ font-size:48px; }
-  .hero-sub{ max-width:620px; }
+  .hero-sub{ max-width:640px; }
 
   .how-visual-wrap{ max-width:620px; margin-inline:auto; }
 
@@ -1229,23 +1247,22 @@ a{ text-decoration:none; }
 @media (max-width:767.98px){
   .container{ padding-inline:20px; }
 
-  .hero-section{ min-height:580px; padding:56px 0 64px; }
+  .hero-section{ padding:40px 0 56px; }
   .hero-heading{ font-size:40px; margin:20px 0 18px; }
   .hero-sub{ font-size:15px; margin-bottom:28px; }
 
   .hero-cta-row{ flex-direction:column; align-items:stretch; gap:12px; }
   .hero-cta-row .btn{ width:100%; }
 
-  /* a column of three on a phone pushed the band past a screen height. in a
-     row of three they wrap on their own and the labels drop their <br>. */
-  .hero-points{ gap:14px 20px; }
-  .hero-point{ font-size:12.5px; }
+  .hero-points{
+    flex-direction:column;
+    gap:16px;
+  }
+
+  .hero-point{ font-size:13.5px; }
   .hero-point br{ display:none; }
 
-  /* A phone sees about a fifth of the photo's width. At the desktop crop that
-     fifth lands on the subject's shoulder and the frame reads as texture, so
-     the crop moves across to put him in it. */
-  .hero-visual-img{ object-position:80% 42%; }
+  .hero-visual-img{ border-radius:20px; }
 
   .rewards-section{ padding:58px 0 64px; }
   .rewards-grid{ grid-template-columns:repeat(3,1fr); gap:12px; }
