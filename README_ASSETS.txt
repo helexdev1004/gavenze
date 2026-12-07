@@ -34,8 +34,6 @@ Brand colours
   hero-main.jpg          the homepage hero photograph, 2172x724
   how-it-works-main.jpg
   usecase-*.jpg          the four topic cards
-  portrait-*.jpg         review portraits
-  testimonial-sophia.jpg
 
   The photographs are stock and brand-neutral.
 

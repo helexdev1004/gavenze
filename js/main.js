@@ -151,54 +151,6 @@
     });
   }
 
-  // Dots for the reviews. They're a swipe track under 992px with the scrollbar
-  // hidden, so otherwise nothing tells you the other two are there.
-  //
-  // Built in JS so the count can't drift from the number of reviews.
-  //
-  // Measured with getBoundingClientRect and scrolled by a delta - offsetLeft is
-  // relative to the nearest positioned ancestor, which isn't the track.
-  var track = document.getElementById('testimonialTrack');
-  var dotsBox = document.getElementById('testimonialDots');
-
-  if (track && dotsBox) {
-    var cards = [].slice.call(track.querySelectorAll('.testimonial-card'));
-    var mid = function (el) {
-      var r = el.getBoundingClientRect();
-      return (r.left + r.right) / 2;
-    };
-
-    var dots = cards.map(function (card, i) {
-      var dot = document.createElement('button');
-      dot.type = 'button';
-      dot.className = 'testimonial-dot';
-      dot.setAttribute('aria-label', 'Review ' + (i + 1) + ' of ' + cards.length);
-      dot.addEventListener('click', function () {
-        // scrollBy on the track, not scrollIntoView - that drags the whole page
-        track.scrollBy({ left: mid(card) - mid(track), behavior: glide });
-      });
-      dotsBox.appendChild(dot);
-      return dot;
-    });
-
-    var markDots = function () {
-      var centre = mid(track);
-      var near = 0;
-      var best = Infinity;
-      cards.forEach(function (card, i) {
-        var d = Math.abs(mid(card) - centre);
-        if (d < best) { best = d; near = i; }
-      });
-      dots.forEach(function (dot, i) {
-        dot.setAttribute('aria-current', i === near ? 'true' : 'false');
-      });
-    };
-
-    markDots();
-    track.addEventListener('scroll', markDots, { passive: true });
-    window.addEventListener('resize', markDots);
-  }
-
   // back-to-top, once there's something above you
   var toTop = document.getElementById('toTop');
 

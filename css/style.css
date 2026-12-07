@@ -915,149 +915,6 @@ a{ text-decoration:none; }
 .stat--answers{ --accent:#C2241D; --glow:rgba(194,31,23,.15); }
 .stat--free   { --accent:#D8453D; --glow:rgba(216,69,61,.16); }
 
-/* ---- testimonials ---- */
-
-.testimonials-section{
-  position:relative;
-  overflow:hidden;
-  padding:68px 0 74px;
-  background:
-    radial-gradient(680px 420px at 10% 16%, rgba(234,76,68,.22), transparent 62%),
-    radial-gradient(620px 420px at 90% 26%, rgba(228,51,43,.20), transparent 64%),
-    radial-gradient(860px 520px at 50% 112%, rgba(236,105,99,.18), transparent 62%),
-    linear-gradient(180deg,#F7F7F7 0%,#F0F0F0 100%);
-}
-
-.testimonial-track{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
-  align-items:stretch;
-}
-
-/* hidden up here - all three reviews are on screen so there's nothing to mark.
-   the breakpoint that makes the track swipeable turns these on. */
-.testimonial-dots{ display:none; }
-
-/* button is 26px for a real tap target; the dot you see is the 8px pill inside */
-.testimonial-dot{
-  width:26px;
-  height:26px;
-  padding:0;
-  border:0;
-  background:none;
-  display:grid;
-  place-items:center;
-  cursor:pointer;
-}
-
-.testimonial-dot::before{
-  content:"";
-  width:8px;
-  height:8px;
-  border-radius:100px;
-  background:#ECBBB9;
-  transition:width .25s ease, background-color .25s ease;
-}
-
-.testimonial-dot[aria-current="true"]::before{
-  width:22px;
-  background:var(--red);
-}
-
-.testimonial-dot:focus-visible{
-  outline:3px solid rgba(234,35,26,.35);
-  outline-offset:1px;
-  border-radius:100px;
-}
-
-.testimonial-card{
-  display:flex;
-  flex-direction:column;
-  height:100%;
-  padding:28px 28px 26px;
-  border-radius:22px;
-  border:1px solid rgba(255,255,255,.9);
-  background:rgba(255,255,255,.82);
-  box-shadow:0 14px 38px rgba(158,36,30,.10);
-}
-
-.testimonial-quote{
-  color:var(--ink);
-  font-size:15px;
-  line-height:1.7;
-  font-weight:400;
-  margin:0 0 22px;
-}
-
-.stars{
-  color:#F5A623;
-  font-size:16px;
-  letter-spacing:2px;
-  line-height:1;
-  margin-bottom:14px;
-}
-
-/* round avatar beside the name, the way a review actually carries a face */
-.testimonial-person{
-  display:flex;
-  align-items:center;
-  gap:13px;
-  margin-top:auto;
-}
-
-.testimonial-avatar{
-  width:48px;
-  height:48px;
-  flex:none;
-  border-radius:50%;
-  object-fit:cover;
-  background:var(--tint);
-  box-shadow:0 0 0 3px var(--white), 0 2px 8px rgba(158,36,30,.14);
-}
-
-.person-name{
-  font-size:15.5px;
-  font-weight:700;
-  color:var(--ink);
-  line-height:1.3;
-}
-
-/* what they walked away with - the point of the whole page */
-.redeemed-chip{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  align-self:flex-start;
-  margin-top:18px;
-  padding:7px 13px;
-  background:var(--white);
-  border:1px solid var(--border);
-  border-radius:99px;
-  font-size:12.5px;
-  font-weight:600;
-  color:var(--ink);
-  box-shadow:0 2px 8px rgba(158,36,30,.07);
-}
-
-.redeemed-mark{
-  width:15px;
-  height:15px;
-  flex:none;
-  display:block;
-}
-
-/* IKEA's mark is an outline that vanishes at this size without its field */
-.redeemed-mark--ikea{
-  background:#FFDA1A;
-  border-radius:3px;
-  padding:1px 2px;
-  box-sizing:content-box;
-}
-
-.testimonials-section .section-title{ font-size:46px; }
-.testimonials-section .section-sub{ font-size:16.5px; }
-
 /* ---- FAQ ---- */
 
 .faq-section{
@@ -1356,40 +1213,13 @@ a{ text-decoration:none; }
   .how-visual-wrap{ max-width:620px; margin-inline:auto; }
 
   .rewards-section,
-  .usecases-section,
-  .testimonials-section{ padding:78px 0 84px; }
+  .usecases-section{ padding:78px 0 84px; }
 
   .how-section{ padding:80px 0 88px; }
   .impact-section{ padding:70px 0 76px; }
 
   .section-head{ margin-bottom:42px; }
 
-  /* three cards don't fit side by side - swipe one at a time */
-  .testimonial-track{
-    display:flex;
-    grid-template-columns:none;
-    gap:16px;
-    overflow-x:auto;
-    scroll-snap-type:x mandatory;
-    scrollbar-width:none;
-    padding-bottom:4px;
-  }
-
-  .testimonial-track::-webkit-scrollbar{ display:none; }
-
-  .testimonial-card{
-    flex:0 0 min(420px, 86%);
-    scroll-snap-align:center;
-  }
-
-  /* scrollbar is hidden just above and a card and a half fills the screen, so
-     without these nothing says there are two more reviews off to the right */
-  .testimonial-dots{
-    display:flex;
-    justify-content:center;
-    gap:4px;
-    margin-top:22px;
-  }
 
   .cta-band{ min-height:0; padding:60px 0 64px; }
 }
@@ -1426,10 +1256,7 @@ a{ text-decoration:none; }
   .section-sub{ font-size:15px; }
   .section-sub br{ display:none; }
 
-  .usecases-section,
-  .testimonials-section{ padding:62px 0 66px; }
-
-  .testimonial-card{ padding:24px 22px 22px; }
+  .usecases-section{ padding:62px 0 66px; }
 
   .how-section{ padding:62px 0 70px; }
   .how-title{ font-size:30px; }
@@ -1512,7 +1339,6 @@ a{ text-decoration:none; }
 .rewards-grid,
 .stats-row,
 .usecase-grid,
-.testimonial-track,
 .faq-list{ perspective:1200px; }
 
 .to-top{

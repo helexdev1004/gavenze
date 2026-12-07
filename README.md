@@ -71,7 +71,7 @@ css/app.css     signed-in screens only, loaded after style.css
 css/auth.css    two jobs: the glass stage, used only by signin and signup,
                 and the form components (fields, consents, the step bar)
                 which recruitment also uses from inside the app shell
-js/main.js      header, nav marking, sliding pill, review dots, FAQ
+js/main.js      header, nav marking, sliding pill, reward tooltips, FAQ
 js/animations.js  scroll and entrance animation (GSAP + ScrollTrigger)
 js/app.js       segmented controls, wallet arc, copy, modals, profile editing
 js/auth.js      password toggle, region cascade, form validation
