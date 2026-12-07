@@ -1,0 +1,1942 @@
+/* Signed-in app. Loaded after style.css and depends on it - every colour,
+   radius, shadow and button here comes from the tokens defined there, so
+   changing --red moves the app and the marketing pages together.
+
+   Deliberately not redeclared: .btn and variants, .eyebrow, .container, the
+   header, the type scale. */
+
+/* ---- shell ---- */
+
+/* app sits on the soft tint, not white. it's a workspace you come back to, and
+   the tint separates the cards from the ground without giving them borders. */
+.app-body{
+  background:var(--bg-soft);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+.app-main{
+  flex:1 0 auto;
+  padding:38px 0 72px;
+}
+
+.screen{ max-width:1120px; }
+
+/* A screen that is one card rather than a dashboard. Narrower, because the
+   card holds prose and a form, and both want a measure rather than the full
+   1120 the grids use. Centred on the page, not on the container, so it sits
+   under the middle of the bar. */
+.screen-narrow{ max-width:700px; }
+
+/* the card inside it is narrower again, so it has to centre on the container
+   rather than sit at its left edge */
+.screen-narrow > *{ margin-inline:auto; }
+
+/* A short screen - one result card and a button - left two thirds of the
+   viewport empty below it. Centred in whatever height is going instead. */
+.app-main.is-middle{ display:flex; align-items:center; }
+
+.screen-head{ margin-bottom:28px; }
+
+.screen-title{
+  font-size:30px;
+  line-height:1.2;
+}
+
+.screen-sub{
+  color:var(--body);
+  font-size:15px;
+  line-height:1.65;
+  margin-top:10px;
+  max-width:620px;
+}
+
+/* head with something on the right (a balance, a count) that stacks underneath
+   when there's no room for both */
+.screen-head-split{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:24px;
+  flex-wrap:wrap;
+}
+
+/* used as an <a> on most screens and as a <button> on recruitment, so the
+   button chrome is reset here rather than in a second rule */
+.back-link{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:0;
+  border:0;
+  background:none;
+  cursor:pointer;
+  color:var(--body);
+  font-size:14px;
+  font-weight:500;
+  margin-bottom:14px;
+  transition:color .2s ease, transform .2s ease;
+}
+
+.back-link:hover{ color:var(--red); transform:translateX(-3px); }
+
+.section-block{ margin-top:44px; }
+
+/* line above a section: title left, count or control right */
+.block-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  margin-bottom:18px;
+  flex-wrap:wrap;
+}
+
+.block-title{
+  font-size:19px;
+  font-weight:700;
+}
+
+.block-note{
+  color:var(--body);
+  font-size:13.5px;
+}
+
+/* ---- app bar ---- */
+
+.app-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.icon-btn{
+  position:relative;
+  width:40px;
+  height:40px;
+  border:0;
+  border-radius:12px;
+  background:transparent;
+  color:var(--ink);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition:background-color .2s ease, color .2s ease;
+}
+
+.icon-btn:hover{ background:rgba(234,35,26,.09); color:var(--red); }
+
+/* unread mark. ringed in the bar's own tint so it stays legible against
+   whatever has scrolled under the glass. */
+.icon-btn .dot{
+  position:absolute;
+  top:8px;
+  right:9px;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#F2574B;
+  box-shadow:0 0 0 2px rgba(250,250,250,.95);
+}
+
+.avatar{
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  background:linear-gradient(140deg,var(--red) 0%,var(--red-deep) 100%);
+  color:var(--white);
+  font-size:13px;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+  letter-spacing:0;
+}
+
+.account-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:4px 8px 4px 4px;
+  border:0;
+  border-radius:100px;
+  background:transparent;
+  color:var(--body);
+  cursor:pointer;
+  transition:background-color .2s ease;
+}
+
+.account-btn:hover{ background:rgba(234,35,26,.09); }
+
+.account-menu{
+  --bs-dropdown-min-width:252px;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:8px;
+  box-shadow:var(--shadow-float);
+}
+
+.account-menu .who{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:9px 10px 13px;
+}
+
+.account-menu .who strong{
+  display:block;
+  font-size:14px;
+  color:var(--ink);
+}
+
+.account-menu .who span{
+  display:block;
+  font-size:12.5px;
+  color:var(--body);
+}
+
+.menu-item{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:9px 10px;
+  border-radius:10px;
+  color:var(--ink);
+  font-size:14px;
+  transition:background-color .18s ease, color .18s ease;
+}
+
+.menu-item:hover{ background:var(--bg-soft); color:var(--red); }
+
+.menu-item.is-out{ color:#D6453B; }
+.menu-item.is-out:hover{ background:rgba(214,69,59,.08); color:#D6453B; }
+
+.menu-rule{
+  margin:7px 6px;
+  border:0;
+  border-top:1px solid var(--border);
+  opacity:1;
+}
+
+/* ---- panels ---- */
+
+.panel{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:var(--r-card);
+  box-shadow:var(--shadow-card);
+}
+
+.panel-pad{ padding:26px 28px; }
+
+/* Bento, not a row of equal tiles. The first cell is the one you came for and
+   gets the room to say so. Equal tiles make every number look equally
+   important, which is the one thing a dashboard mustn't do. */
+.bento{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:18px;
+}
+
+.bento > .wide{ grid-column:span 8; }
+.bento > .side{ grid-column:span 4; }
+.bento > .third{ grid-column:span 4; }
+.bento > .half{ grid-column:span 6; }
+
+/* ---- stat tiles ---- */
+
+.stat{
+  padding:22px 24px;
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  position:relative;
+  overflow:hidden;
+}
+
+.stat-label{
+  color:var(--body);
+  font-size:12.5px;
+  font-weight:600;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+
+.stat-value{
+  font-size:30px;
+  font-weight:800;
+  letter-spacing:-.025em;
+  color:var(--ink);
+  line-height:1.15;
+  /* tabular so the figures line up while they're counting, not just after */
+  font-variant-numeric:tabular-nums;
+}
+
+.stat-note{
+  color:var(--body);
+  font-size:13px;
+  margin-top:2px;
+}
+
+.stat-trend{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:12.5px;
+  font-weight:600;
+  color:#0E9F6E;
+  margin-top:6px;
+}
+
+/* ---- balance hero ---- */
+
+.balance-hero{
+  position:relative;
+  overflow:hidden;
+  color:var(--white);
+  border:0;
+  /* Two layers, and the second is what makes it. A linear gradient only gets
+     lighter along ONE axis, which is why the last version read as a flat slab
+     however dark it was. Near-black indigo underneath; over it a violet light
+     pooled off-centre toward the top right, falling away in every direction.
+     The corners go dark on their own because they're further from it. */
+  background:
+    radial-gradient(58% 92% at 82% 16%,
+      #CF2A23 0%, rgba(177,34,27,.60) 22%, rgba(64,61,60,.26) 46%, rgba(28,27,27,0) 70%),
+    linear-gradient(145deg, #201F1E 0%, #292726 46%, #141312 100%);
+  padding:30px 32px;
+  display:flex;
+  align-items:center;
+  gap:34px;
+  flex-wrap:wrap;
+}
+
+/* same folds of light as the closing band, so the one dark surface in the app
+   belongs to the same family as the one on the homepage */
+.balance-hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url("../assets/cta-waves.svg") center / cover no-repeat;
+  opacity:.22;
+  pointer-events:none;
+}
+
+.balance-hero > *{ position:relative; z-index:1; }
+
+.balance-main{ flex:1 1 260px; }
+
+.balance-label{
+  font-size:12.5px;
+  font-weight:600;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.76);
+}
+
+.balance-value{
+  font-size:44px;
+  font-weight:800;
+  letter-spacing:-.03em;
+  line-height:1.1;
+  margin-top:6px;
+  font-variant-numeric:tabular-nums;
+}
+
+.balance-cur{
+  font-size:15px;
+  font-weight:600;
+  color:rgba(255,255,255,.72);
+  margin-left:8px;
+  letter-spacing:0;
+}
+
+.balance-actions{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+/* ghost button on a blue ground - .btn-ghost is white-on-light and would
+   disappear into the panel here */
+.btn-on-blue{
+  background:rgba(255,255,255,.14);
+  color:var(--white);
+  border-color:rgba(255,255,255,.3);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+}
+
+.btn-on-blue:hover{
+  background:rgba(255,255,255,.22);
+  color:var(--white);
+  border-color:rgba(255,255,255,.46);
+}
+
+/* ---- progress arc ----
+   An arc rather than a bar. A bar says "some of a line is filled"; an arc with
+   the figure inside says "this much of what you need", which is the actual
+   question on the wallet screen. stroke-dasharray on a circle, so the sweep is
+   one number for the script to set. */
+
+.arc{
+  position:relative;
+  width:132px;
+  height:132px;
+  flex:none;
+}
+
+.arc svg{
+  width:100%;
+  height:100%;
+  transform:rotate(-90deg);          /* 12 o'clock, not 3 */
+}
+
+.arc .track{
+  fill:none;
+  stroke:rgba(255,255,255,.22);
+  stroke-width:9;
+}
+
+.arc .fill{
+  fill:none;
+  stroke:var(--white);
+  stroke-width:9;
+  stroke-linecap:round;
+  transition:stroke-dashoffset 1.1s cubic-bezier(.22,.8,.3,1);
+}
+
+.arc-centre{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.arc-pct{
+  font-size:21px;
+  font-weight:800;
+  letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;
+}
+
+.arc-of{
+  font-size:11.5px;
+  color:rgba(255,255,255,.76);
+  margin-top:1px;
+}
+
+.balance-gap{
+  font-size:13.5px;
+  color:rgba(255,255,255,.84);
+  margin-top:14px;
+}
+
+/* ---- segmented control ---- */
+
+.segments{
+  position:relative;
+  display:inline-flex;
+  gap:2px;
+  padding:4px;
+  border-radius:14px;
+  background:#F2F2F2;
+  margin-bottom:20px;
+  max-width:100%;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+
+.segments::-webkit-scrollbar{ display:none; }
+
+.segment{
+  position:relative;
+  z-index:1;
+  border:0;
+  background:transparent;
+  border-radius:10px;
+  padding:8px 15px;
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--body);
+  white-space:nowrap;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  cursor:pointer;
+  transition:color .2s ease;
+}
+
+.segment:hover{ color:var(--ink); }
+.segment.is-on{ color:var(--ink); }
+
+/* the travelling part. same as the menu's - one indicator for the whole
+   control rather than a background appearing and disappearing on each button. */
+.segment-pill{
+  position:absolute;
+  top:4px;
+  left:0;
+  height:calc(100% - 8px);
+  border-radius:10px;
+  background:var(--white);
+  box-shadow:0 2px 8px rgba(158,36,30,.12);
+  opacity:0;
+  pointer-events:none;
+  z-index:0;
+  transition:transform .32s cubic-bezier(.22,.8,.3,1),
+             width .32s cubic-bezier(.22,.8,.3,1),
+             opacity .2s ease;
+}
+
+.segments:not(.pill-ready) .segment-pill{ transition:none; }
+
+/* ---- rows (surveys, ledger, any list of one-line facts) ---- */
+
+.rows{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+/* One survey per line with everything on it: figure, what it's for, how long.
+   Two to a row left each card too narrow for its contents so every one wrapped
+   onto a second line - four short facts, eight lines tall.
+
+   Figure gets a fixed column so the numbers stack into a line down the left.
+   Ragged figures are what make a list of prices look untidy. */
+.row-card.is-inline{ gap:20px; }
+
+.row-card.is-inline .row-pay{
+  flex:none;
+  width:132px;
+  font-size:23px;
+}
+
+.row-card.is-inline .row-meta{
+  flex:1 1 auto;
+  margin-top:0;
+  gap:4px 20px;
+  font-size:13.5px;
+}
+
+.row-card{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:16px 20px;
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:16px;
+  transition:border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+a.row-card:hover{
+  border-color:#F7C4C2;
+  box-shadow:0 10px 26px rgba(158,36,30,.09);
+  transform:translateY(-2px);
+}
+
+/* ---- icon tiles ----
+   Every row used to carry the same pale blue square with the same one-colour
+   line in it, so a referral, a survey and a gift card looked identical until
+   you read them. Each kind has its own hue now, drawn in two tones of it.
+
+   The tones are custom properties the sprite reads: --ic-1 for the line, --ic-2
+   for the shape behind it. Both default to something that matters -
+   currentColor and TRANSPARENT - so the same symbol is still a plain line icon
+   in the nav and in buttons where neither is set.
+
+   One hue per CATEGORY, and category means a real kind of thing: survey,
+   profiling survey, referral, gift card, cash payout. Five across the app,
+   never more than three on a screen.
+
+   That's the difference from the version that was too loud - it coloured by
+   whichever panel bought the survey and then by how much it paid, so four
+   consecutive rows of the same kind came out four colours and the palette meant
+   nothing.
+
+   Classes are named for what a thing IS, not its colour. */
+
+.row-icon,
+.reward-logo,
+.empty-mark,
+.modal-mark{
+  --ic-1:var(--red);
+  --ic-2:#F9D3D1;
+  /* short trip between the two stops - the tile should read as one tinted
+     surface, not a little gradient of its own */
+  --ic-bg1:#F6F5F5;
+  --ic-bg2:#EFEFEF;
+  --ic-ring:rgba(234,35,26,.10);
+  --ic-ink:#D61D14;
+  --ic-solid1:#EE443D; --ic-solid2:#C21F17; --ic-glow:rgba(194,31,23,.42);
+  color:var(--ic-1);
+  background:linear-gradient(145deg,var(--ic-bg1) 0%,var(--ic-bg2) 100%);
+  box-shadow:inset 0 0 0 1px var(--ic-ring);
+}
+
+.is-indigo,
+.is-profiling{
+  --ic-1:#6248F0; --ic-2:#D3CAFC; --ic-ink:#5A3DEF;
+  --ic-solid1:#7C64F5; --ic-solid2:#4A2FD6; --ic-glow:rgba(74,47,214,.42);
+  --ic-bg1:#F0EDFE; --ic-bg2:#E3DDFD; --ic-ring:rgba(98,72,240,.13);
+}
+
+.is-plus,
+.is-green,
+.is-referral{
+  --ic-1:#0E9F6E; --ic-2:#AEE6CD; --ic-ink:#0B7F58;
+  --ic-solid1:#19B37E; --ic-solid2:#0A7B54; --ic-glow:rgba(10,123,84,.42);
+  --ic-bg1:#E9F8F1; --ic-bg2:#D7F1E5; --ic-ring:rgba(14,159,110,.14);
+}
+
+.is-amber,
+.is-giftcard{
+  /* line is a shade darker here. amber is the lightest hue and was the one
+     graphic that missed 3:1 on its own tile. */
+  --ic-1:#B8760C; --ic-2:#F8DCA4; --ic-ink:#9D650A;
+  --ic-solid1:#D08A14; --ic-solid2:#96600A; --ic-glow:rgba(150,96,10,.42);
+  --ic-bg1:#FEF6E7; --ic-bg2:#FDECCF; --ic-ring:rgba(184,118,12,.16);
+}
+
+.is-out,
+.is-rose{
+  --ic-1:#D6453B; --ic-2:#F7C3BE; --ic-ink:#CD352B;
+  --ic-solid1:#E05449; --ic-solid2:#B32F26; --ic-glow:rgba(179,47,38,.42);
+  --ic-bg1:#FDF0EF; --ic-bg2:#FBE2E0; --ic-ring:rgba(214,69,59,.14);
+}
+
+.is-teal,
+.is-payout{
+  --ic-1:#0E8C9F; --ic-2:#AEE0E8; --ic-ink:#0C7B8C;
+  --ic-solid1:#15A3B8; --ic-solid2:#0B6F7E; --ic-glow:rgba(11,111,126,.42);
+  --ic-bg1:#E8F7F9; --ic-bg2:#D5EFF3; --ic-ring:rgba(14,140,159,.14);
+}
+
+.row-icon{
+  width:44px;
+  height:44px;
+  border-radius:14px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+  transition:transform .25s cubic-bezier(.22,.8,.3,1);
+}
+
+/* the tile leans in when its row is one you can follow. ledger rows don't,
+   there's nothing to lean toward. */
+a.row-card:hover .row-icon{ transform:scale(1.07) rotate(-3deg); }
+
+.row-body{ flex:1 1 auto; min-width:0; }
+
+.row-pay{
+  display:block;
+  font-size:19px;
+  font-weight:800;
+  letter-spacing:-.02em;
+  color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+
+/* "points" after the figure, on every surface that shows one. sized in em so
+   it keeps proportion wherever the figure is scaled. */
+.unit{
+  font-size:.52em;
+  font-weight:600;
+  letter-spacing:0;
+  color:var(--body);
+  margin-left:.28em;
+}
+
+.row-end .unit,
+.stat-value .unit{ color:var(--body); }
+
+.balance-value .unit,
+.row-end.is-plus .unit{ color:inherit; opacity:.72; }
+
+.row-title{
+  display:block;
+  font-size:14.5px;
+  font-weight:600;
+  color:var(--ink);
+}
+
+.row-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px 14px;
+  margin-top:3px;
+  color:var(--body);
+  font-size:12.5px;
+}
+
+.row-meta span{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+}
+
+.row-end{
+  flex:none;
+  text-align:right;
+  font-weight:700;
+  font-size:15px;
+  color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+
+.row-end.is-plus{ color:#0E9F6E; }
+
+.row-go{
+  flex:none;
+  color:#B9B5B4;
+  display:inline-flex;
+  transition:transform .2s ease, color .2s ease;
+}
+
+a.row-card:hover .row-go{ color:var(--red); transform:translateX(3px); }
+
+/* tag on a row - survey source, payment state */
+/* reads the same two custom properties the icon tiles do, so putting a hue
+   class on a row's tag and its tile keeps them in step without either naming a
+   colour. bare, it falls back to brand blue. */
+.tag{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:3px 9px;
+  border-radius:100px;
+  font-size:11.5px;
+  font-weight:600;
+  background:var(--ic-bg1,var(--tint));
+  /* --ic-ink, not --ic-1. the line in an icon is a graphic and clears at 3:1;
+     11.5px text needs 4.5:1, which none of these hues reached at the weight
+     the icons use - the old tag didn't either, at 3.85:1. */
+  color:var(--ic-ink,#D61D14);
+}
+
+.tag.is-good{ background:#E9F8F1; color:#0B7F58; }
+.tag.is-wait{ background:#FEF6E7; color:#9D650A; }
+
+/* ---- reward options ---- */
+
+.reward-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(228px,1fr));
+  gap:14px;
+}
+
+.reward-option{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:18px 20px;
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:16px;
+  cursor:pointer;
+  text-align:left;
+  width:100%;
+  transition:border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.reward-option:hover{
+  border-color:#F7C4C2;
+  box-shadow:0 10px 26px rgba(158,36,30,.09);
+  transform:translateY(-2px);
+}
+
+.reward-option:disabled{
+  cursor:not-allowed;
+  opacity:.55;
+  transform:none;
+  box-shadow:none;
+  border-color:var(--border);
+}
+
+.reward-logo{
+  width:48px;
+  height:48px;
+  border-radius:14px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+  transition:transform .25s cubic-bezier(.22,.8,.3,1);
+}
+
+.reward-option:hover .reward-logo{ transform:scale(1.07) rotate(-3deg); }
+
+.reward-logo svg{ width:26px; height:26px; }
+
+.reward-name{
+  display:block;
+  font-size:14.5px;
+  font-weight:600;
+  color:var(--ink);
+}
+
+.reward-value{
+  display:block;
+  font-size:13px;
+  color:var(--body);
+  margin-top:2px;
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---- invite link ---- */
+
+.linkbox{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:7px 7px 7px 18px;
+  border-radius:14px;
+  background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.3);
+  margin-top:14px;
+  flex-wrap:wrap;
+}
+
+.linkbox code{
+  flex:1 1 220px;
+  min-width:0;
+  color:var(--white);
+  font-family:inherit;
+  font-size:14.5px;
+  font-weight:600;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.copy-btn{
+  flex:none;
+  border:0;
+  border-radius:10px;
+  background:var(--white);
+  color:var(--red);
+  font-weight:700;
+  font-size:13.5px;
+  padding:10px 18px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  transition:background-color .2s ease, color .2s ease;
+}
+
+.copy-btn.is-done{ background:#E7F7EE; color:#0E9F6E; }
+
+/* ---- tables ---- */
+
+.table-card{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:var(--r-card);
+  box-shadow:var(--shadow-card);
+  overflow:hidden;
+}
+
+/* only thing on these screens allowed to scroll sideways, and only inside its
+   own card - never the page */
+.table-scroll{ overflow-x:auto; }
+
+.data-table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:520px;
+}
+
+.data-table th{
+  text-align:left;
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--body);
+  padding:15px 22px;
+  background:var(--bg-soft);
+  border-bottom:1px solid var(--border);
+  white-space:nowrap;
+}
+
+.data-table td{
+  padding:16px 22px;
+  font-size:14px;
+  color:var(--ink);
+  border-bottom:1px solid var(--border);
+  vertical-align:middle;
+}
+
+.data-table tr:last-child td{ border-bottom:0; }
+
+.data-table tbody tr{ transition:background-color .18s ease; }
+.data-table tbody tr:hover{ background:#F8FBFF; }
+
+.cell-end{
+  text-align:right;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+
+.who{
+  display:inline-flex;
+  align-items:center;
+  gap:11px;
+}
+
+.who .avatar{ width:30px; height:30px; font-size:11.5px; }
+
+/* the icon tile shrinks inside a table cell - a 40px tile on a 16px row
+   makes the row taller than its own text */
+.data-table .who .row-icon{ width:30px; height:30px; border-radius:9px; flex:none; }
+
+/* a reference is for quoting, not reading, so it is set in the same tabular
+   figures as the amounts and a size down */
+.ref{
+  font-variant-numeric:tabular-nums;
+  font-size:13px;
+  color:var(--body);
+  letter-spacing:.01em;
+  white-space:nowrap;
+}
+
+/* The auth form components (fields, consents, the step bar) are shared with
+   recruitment, which is an app page. Their face is tuned for glass, where a
+   translucent white sits on colour; on a white panel it resolves to white and
+   the field loses its edge. The app's own soft tint instead. */
+.app-body{ --field-face:var(--bg-soft); }
+
+/* ---- profiling survey ----
+   Questions, one panel each. A fieldset/legend rather than a div/h2 so the
+   question is read out with every option in it, which is the whole reason
+   those two elements exist. */
+
+.quiz{ display:flex; flex-direction:column; gap:18px; }
+
+.question{
+  padding:26px 28px 24px;
+  border:1px solid var(--border);
+  margin:0;
+}
+
+/* A legend is not laid out like anything else - it straddles the fieldset's
+   own border box and ignores most of what you set on it, which put every
+   question's text outside and across the top edge of its panel. Floating it
+   takes it out of that special case and back into normal flow; the next
+   element then has to clear the float. min-width:0 on the fieldset stops it
+   refusing to shrink below its content, which is a separate piece of legacy
+   fieldset behaviour. */
+.question{ min-width:0; }
+
+.q-head{
+  float:left;
+  display:block;
+  width:100%;
+  padding:0;
+  margin:0 0 18px;
+}
+
+.q-head + *{ clear:both; }
+
+.q-num{
+  display:block;
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:var(--red-btn);
+  margin-bottom:8px;
+}
+
+.q-text{
+  display:block;
+  font-size:18.5px;
+  font-weight:700;
+  line-height:1.35;
+  color:var(--ink);
+  letter-spacing:-.015em;
+}
+
+.q-note{
+  display:block;
+  font-size:13px;
+  color:var(--body);
+  margin-top:6px;
+}
+
+.choices{ display:flex; flex-direction:column; gap:9px; }
+
+/* The whole row is the target, not the 19px control. On a phone a native
+   radio is about a third of the minimum tap size, and the label beside it is
+   the part people actually aim at. */
+.choice{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:14px 16px;
+  border:1.5px solid var(--border);
+  border-radius:13px;
+  background:var(--white);
+  cursor:pointer;
+  transition:border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
+}
+
+.choice:hover{ border-color:#ECACA9; background:#FBFDFF; }
+
+/* "None of these" answers a different question from the four above it, so it
+   is set apart rather than left as a fifth item in the same run. */
+.choice.is-apart{ margin-top:5px; border-style:dashed; }
+
+/* the control is drawn rather than native: a native one cannot be resized or
+   recoloured consistently across browsers, and these need to read at a glance */
+.choice input{
+  appearance:none;
+  -webkit-appearance:none;
+  flex:none;
+  width:21px;
+  height:21px;
+  margin:0;
+  border:2px solid #D0CECD;
+  background:var(--white);
+  cursor:pointer;
+  transition:border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
+}
+
+.choice input[type="radio"]{ border-radius:50%; }
+.choice input[type="checkbox"]{ border-radius:7px; }
+
+.choice input:checked{
+  border-color:var(--red-btn);
+  background:var(--red-btn);
+}
+
+/* the dot and the tick, drawn with a shadow and a mask so neither needs an
+   extra element inside the label */
+.choice input[type="radio"]:checked{
+  box-shadow:inset 0 0 0 4px var(--white);
+}
+
+.choice input[type="checkbox"]:checked{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:13px 13px;
+}
+
+.choice input:focus-visible{ outline:2px solid var(--red); outline-offset:2px; }
+
+.choice:has(input:checked){
+  border-color:var(--red-btn);
+  background:#F9F8F8;
+  box-shadow:0 0 0 3px rgba(194,31,23,.1);
+}
+
+.choice-text{ font-size:15px; color:var(--ink); line-height:1.4; }
+
+.open{ display:block; }
+
+.open-input{
+  width:100%;
+  font:inherit;
+  font-size:15px;
+  line-height:1.6;
+  color:var(--ink);
+  background-color:var(--bg-soft);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:14px 16px;
+  resize:vertical;
+  min-height:112px;
+  transition:border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+
+.open-input::placeholder{ color:#AFABAA; }
+
+.open-input:focus{
+  outline:none;
+  background-color:var(--white);
+  border-color:var(--red);
+  box-shadow:0 0 0 3px rgba(234,35,26,.14);
+}
+
+.open-count{
+  margin:8px 0 0;
+  text-align:right;
+  font-size:12.5px;
+  color:var(--body);
+  font-variant-numeric:tabular-nums;
+}
+
+.open-count.is-near{ color:#9D650A; font-weight:600; }
+
+/* hidden until a submit finds the question unanswered */
+.q-error{
+  display:none;
+  margin:14px 0 0;
+  color:#CD352B;
+  font-size:13px;
+  font-weight:500;
+}
+
+.question.is-bad{ border-color:#E0837B; background:#FFFCFC; }
+.question.is-bad .q-error{ display:block; }
+
+/* what it pays, beside the title */
+.quiz-pay{ display:flex; flex-direction:column; align-items:flex-end; gap:4px; }
+
+.quiz-pay-figure{
+  font-size:26px;
+  font-weight:800;
+  letter-spacing:-.025em;
+  color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+
+.quiz-pay-note{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:13px;
+  color:var(--body);
+}
+
+/* holds only the submit now, so it sits at the end. space-between with one
+   item puts it at the start, which read as the button having fallen left. */
+.quiz-foot{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:22px;
+  flex-wrap:wrap;
+  padding:22px 28px;
+}
+
+
+.quiz-submit{ flex:none; min-height:52px; padding-inline:30px; }
+
+/* ---- and what replaces the form once it is sent ---- */
+
+.quiz-done{ padding:44px 32px 38px; text-align:center; }
+.quiz-done:focus{ outline:none; }
+
+.quiz-done .result-mark{
+  display:grid;
+  width:70px;
+  height:70px;
+  margin:0 auto 22px;
+  border-radius:50%;
+  place-items:center;
+  color:#fff;
+  background:linear-gradient(145deg,#2BC48A 0%,#0E8F63 100%);
+  box-shadow:0 14px 30px -12px rgba(14,143,99,.75), inset 0 1px 0 rgba(255,255,255,.4);
+}
+
+.quiz-done-title{
+  font-size:clamp(23px, 1.2rem + .8vw, 29px);
+  font-weight:800;
+  letter-spacing:-.025em;
+  color:var(--ink);
+  margin:0;
+}
+
+.quiz-done-sub{
+  max-width:34em;
+  margin:12px auto 0;
+  color:var(--body);
+  font-size:15px;
+  line-height:1.65;
+}
+
+.quiz-done-sub strong{ color:#0B7F58; font-weight:700; }
+
+/* the two figures a person wants straight after answering: what they have,
+   and how far that leaves them from something they can spend */
+.quiz-done-sums{
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  flex-wrap:wrap;
+  margin:26px 0 0;
+}
+
+.sum{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  min-width:168px;
+  padding:15px 22px;
+  border-radius:15px;
+  background:var(--bg-soft);
+  border:1px solid var(--border);
+}
+
+.sum-label{
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:var(--body);
+}
+
+.sum-figure{
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:-.02em;
+  color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+
+.quiz-done-go{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:28px;
+}
+
+@media (max-width:767.98px){
+  .question{ padding:22px 20px 20px; }
+  .quiz-foot{ padding:20px; }
+  .quiz-submit{ width:100%; }
+  .quiz-pay{ align-items:flex-start; }
+  .quiz-done{ padding:34px 20px 30px; }
+  .sum{ flex:1 1 100%; }
+  .quiz-done-go .btn{ width:100%; }
+}
+
+/* ---- empty states + small print ---- */
+
+.empty{
+  text-align:center;
+  padding:48px 24px;
+  color:var(--body);
+  font-size:14.5px;
+}
+
+.empty-mark{
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:14px;
+}
+
+.fineprint{
+  color:var(--body);
+  font-size:13px;
+  line-height:1.7;
+  margin-top:16px;
+}
+
+.more-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:16px;
+  border:1px solid var(--border);
+  background:var(--white);
+  border-radius:12px;
+  padding:10px 18px;
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--ink);
+  cursor:pointer;
+  transition:border-color .2s ease, color .2s ease;
+}
+
+.more-btn:hover{ border-color:#F7C4C2; color:var(--red); }
+
+.more-btn .chev{ transition:transform .25s ease; }
+.more-btn[aria-expanded="true"] .chev{ transform:rotate(180deg); }
+
+/* ---- modal ---- */
+
+.app-modal{
+  border:0;
+  border-radius:var(--r-card);
+  box-shadow:var(--shadow-float);
+  padding:30px 30px 26px;
+}
+
+.modal-mark{
+  width:54px;
+  height:54px;
+  border-radius:50%;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:16px;
+}
+
+/* .is-green below gives it the green family, nothing else needed */
+
+.app-modal h2{
+  font-size:21px;
+  margin-bottom:8px;
+}
+
+.app-modal p{
+  color:var(--body);
+  font-size:14.5px;
+  line-height:1.65;
+}
+
+.modal-actions{
+  display:flex;
+  gap:10px;
+  margin-top:22px;
+  flex-wrap:wrap;
+}
+
+.modal-actions .btn{ flex:1 1 140px; }
+
+/* ---- responsive ---- */
+
+@media (max-width:991.98px){
+  .bento > .wide,
+  .bento > .side,
+  .bento > .third,
+  .bento > .half{ grid-column:span 12; }
+
+  .balance-hero{ padding:26px; gap:24px; }
+  .balance-value{ font-size:38px; }
+  .screen-title{ font-size:26px; }
+  .app-main{ padding:28px 0 56px; }
+
+  /* the nav is the collapsed menu down here, and the bell and account belong
+     beside the toggle rather than inside it.
+
+     the push has to come from the brand, not from these - margin-left:auto
+     here claims every spare pixel for itself, which left the toggler nothing
+     and wrapped it onto its own row. */
+  .app-body .navbar-brand{ margin-right:auto; }
+  .app-actions{ margin-right:10px; gap:6px; }
+}
+
+@media (max-width:767.98px){
+  /* no room for one line on a phone. the figure goes back above the rest
+     instead of being squeezed into a column beside it. */
+  .row-card.is-inline{
+    flex-wrap:wrap;
+    gap:4px 14px;
+  }
+  .row-card.is-inline .row-pay{ width:auto; font-size:21px; }
+  .row-card.is-inline .row-meta{ flex:1 0 100%; padding-left:58px; margin-top:-2px; }
+  .row-card.is-inline .row-go{ margin-left:auto; }
+}
+
+@media (max-width:575.98px){
+  /* four things on one line in the bar (brand, bell, account, toggle) and at
+     360 they stop fitting, which wraps the toggle onto its own row and makes
+     the header half again as tall. each of these gives a little back. the
+     chevron goes entirely - the avatar already reads as a menu. */
+  .app-body .brand-name{ font-size:16px; }
+  .app-body .brand-lockup{ gap:8px; }
+  .icon-btn{ width:36px; height:36px; }
+  .account-btn > svg{ display:none; }
+
+  .panel-pad{ padding:20px; }
+  .stat{ padding:18px 20px; }
+  .stat-value{ font-size:25px; }
+  .balance-value{ font-size:32px; }
+  .balance-hero{ padding:22px; }
+  .arc{ width:108px; height:108px; }
+  .row-card{ padding:14px 15px; gap:12px; }
+  .row-icon{ width:38px; height:38px; border-radius:11px; }
+  .screen-title{ font-size:23px; }
+  .reward-grid{ grid-template-columns:1fr; }
+}
+
+/* ---- app bar nav ----
+   Homepage links are words alone; in the app an icon in front of each makes the
+   bar scannable rather than read. Padding, radius and the travelling pill are
+   all inherited from style.css so the two bars stay the same control. */
+
+.app-body .primary-nav .nav-link{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+
+.app-body .primary-nav .nav-link svg{
+  flex:none;
+  opacity:.8;
+  transition:opacity .2s ease;
+}
+
+.app-body .primary-nav .nav-link.active svg,
+.app-body .primary-nav .nav-link:hover svg{ opacity:1; }
+
+/* stacked, the links fill the row, so the icon leads rather than sitting in
+   the middle of a centred label */
+@media (max-width:991.98px){
+  .app-body .primary-nav .nav-link{ justify-content:flex-start; }
+}
+
+/* ---- icon weight ----
+   The sprite carries no stroke-width of its own, so it's set here, and it has to
+   be set more than once.
+
+   A stroke is in viewBox units and the box is 24 wide but rendered anywhere from
+   13px to 26px. One value can't serve that: at 1.9 the 13px icons draw a 1.03px
+   line, which falls below what a screen can put down cleanly and greys into a
+   smear, while the same value at 26px is 2.06px and reads heavy. Weight goes up
+   as the icon gets smaller, which keeps the OPTICAL weight constant.
+
+   stroke-width is inherited in SVG, so a value on the <svg> reaches the shapes
+   inside the shadow tree <use> builds. Only works because no path in the sprite
+   carries the attribute itself - a presentation attribute would beat it. */
+
+.app-body svg{
+  stroke-width:1.9;
+  /* keeps curves true at small sizes instead of letting the renderer trade
+     accuracy for speed */
+  shape-rendering:geometricPrecision;
+}
+
+/* 13-16px: meta line clock, segmented control, small buttons */
+.row-meta svg,
+.segment svg,
+.copy-btn svg,
+.back-link svg,
+.stat-trend svg,
+.account-btn > svg,
+.btn svg{ stroke-width:2.35; }
+
+/* 17-18px: menu and row chevrons */
+.primary-nav .nav-link svg,
+.menu-item svg,
+.row-go svg{ stroke-width:2.15; }
+
+/* 21px up: tiles and marks, where 1.9 is already a 1.7px line */
+.row-icon svg,
+.reward-logo svg,
+.empty-mark svg,
+.modal-mark svg,
+.icon-btn svg{ stroke-width:1.85; }
+
+/* ---- the two panels at the top of the dashboard ----
+   First thing the screen says, and it was saying it on an empty white rectangle
+   and a flat blue one. Neither gains a word (the brief was to take copy OFF
+   this screen) so both get something to look at instead. */
+
+.welcome{
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+}
+
+/* concentric rings off the top-right corner, masked so they fade before they
+   reach the text rather than stopping at an edge. brand blue at a few percent:
+   there when you look at the panel, gone when you read it. repeating gradient
+   rather than markup - one pseudo-element, no DOM. */
+.welcome::after{
+  content:"";
+  position:absolute;
+  top:-190px;
+  right:-170px;
+  width:460px;
+  height:460px;
+  border-radius:50%;
+  /* rings only, no filled centre: with a disc in the middle the whole thing
+     reads as a target sitting on the panel rather than texture behind it.
+     wider spacing and lower alpha for the same reason - at 25px and .07 it
+     was a pattern you looked at instead of a surface you looked past. */
+  background:repeating-radial-gradient(circle, transparent 0 33px, rgba(234,35,26,.055) 33px 34.5px);
+  -webkit-mask-image:radial-gradient(circle, #000 0 34%, transparent 70%);
+  mask-image:radial-gradient(circle, #000 0 34%, transparent 70%);
+  pointer-events:none;
+}
+
+.welcome > *{ position:relative; z-index:1; }
+
+/* the date wears the same pill the marketing pages put above section titles.
+   it was a line of grey capitals doing the same job with none of the vocabulary. */
+.welcome .eyebrow{ margin-bottom:14px; }
+
+.welcome .screen-title{ margin:0; }
+
+/* ---- balance progress ----
+   The card said "172 more to reach the 275 point minimum" and left you to
+   picture it. Same fact in the form the eye reads first, and the dashboard's
+   echo of the wallet arc - same information, two shapes. */
+
+.balance-bar{
+  /* explicitly a block. it's a <span> and on the dashboard it only took its
+     width and height because the flex parent blockified it - dropped into a
+     plain div on the profile screen it stayed inline and collapsed. */
+  display:block;
+  width:100%;
+  height:7px;
+  border-radius:100px;
+  background:rgba(255,255,255,.14);
+  overflow:hidden;
+  margin:18px 0 10px;
+}
+
+.balance-bar span{
+  display:block;
+  height:100%;
+  border-radius:100px;
+  background:linear-gradient(90deg,#F15F58 0%,#FACDCB 100%);
+  box-shadow:0 0 14px rgba(241,95,88,.5);
+  /* set in the markup, so the bar is right with no script */
+  transition:width 1.1s cubic-bezier(.22,.8,.3,1);
+}
+
+.balance-hero .balance-gap{ margin-top:0; }
+
+/* ---- profile screen ---- */
+
+.profile-hero{
+  align-items:center;
+  gap:40px;
+}
+
+/* with the strength meter gone the hero holds one thing, and a flex row with
+   one item stretches it across the whole panel */
+.profile-hero.is-solo .whoami{ flex:0 1 auto; }
+
+.whoami{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  flex:1 1 300px;
+}
+
+.avatar-xl{
+  width:72px;
+  height:72px;
+  font-size:24px;
+  background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.26);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+}
+
+.whoami-name{
+  font-size:26px;
+  font-weight:800;
+  letter-spacing:-.025em;
+  color:var(--white);
+  margin-top:4px;
+  line-height:1.2;
+}
+
+.whoami-mail,
+.whoami-since{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font-size:13.5px;
+  color:rgba(255,255,255,.82);
+  margin-top:5px;
+}
+
+.whoami-since{ color:rgba(255,255,255,.62); }
+
+/* ---- editable details ----
+   Edited in place rather than in a dialog. A modal for one field puts a whole
+   screen between you and a two-character change, and hides the other seven
+   fields while you make it - the point of a list like this is seeing what
+   you're changing it relative to. */
+
+.details{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.detail{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  flex-wrap:wrap;
+  padding:16px 20px;
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:16px;
+  transition:border-color .2s ease, box-shadow .2s ease;
+}
+
+.detail:focus-within{
+  border-color:#F7C4C2;
+  box-shadow:0 10px 26px rgba(158,36,30,.09);
+}
+
+.detail-main{
+  flex:1 1 auto;
+  min-width:0;
+}
+
+.detail-label{
+  display:block;
+  color:var(--body);
+  font-size:12.5px;
+  font-weight:600;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+
+.detail-value{
+  display:block;
+  font-size:15.5px;
+  font-weight:600;
+  color:var(--ink);
+  margin-top:3px;
+  overflow-wrap:anywhere;
+}
+
+.detail.is-danger .detail-value{
+  font-weight:400;
+  font-size:14px;
+  color:var(--body);
+  line-height:1.6;
+  max-width:62ch;
+}
+
+.detail-edit{
+  flex:none;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  border:1px solid var(--border);
+  background:var(--white);
+  border-radius:11px;
+  padding:9px 15px;
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--ink);
+  cursor:pointer;
+  transition:border-color .2s ease, color .2s ease, background-color .2s ease;
+}
+
+.detail-edit:hover{ border-color:#F7C4C2; color:var(--red); }
+
+.detail-edit.is-danger{ color:#D6453B; }
+
+.detail-edit.is-danger:hover{
+  border-color:#F3BDB8;
+  background:#FDF4F3;
+  color:#D6453B;
+}
+
+.detail-input{
+  width:100%;
+  max-width:420px;
+  font:inherit;
+  font-size:15px;
+  color:var(--ink);
+  background-color:var(--bg-soft);
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:11px 14px;
+  transition:border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+
+.detail-input:focus{
+  outline:none;
+  background-color:var(--white);
+  border-color:var(--red);
+  box-shadow:0 0 0 3px rgba(234,35,26,.14);
+}
+
+/* the dialog builds a select for fields with a fixed set of answers, so it
+   inherits the same problem the signup form had - the browser's own arrow,
+   which matches nothing else. same replacement, one step smaller. */
+select.detail-input{
+  -webkit-appearance:none;
+  appearance:none;
+  padding-right:38px;
+  cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2393A3BE' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 13px center;
+  background-size:14px 14px;
+}
+
+select.detail-input:focus{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230874FC' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+.detail-input::-webkit-calendar-picker-indicator{
+  opacity:.45;
+  cursor:pointer;
+  transition:opacity .2s ease;
+}
+
+.detail-input::-webkit-calendar-picker-indicator:hover,
+.detail-input:focus::-webkit-calendar-picker-indicator{ opacity:.8; }
+
+.detail-hint{
+  color:var(--body);
+  font-size:13px;
+  line-height:1.6;
+  margin-top:9px;
+  max-width:52ch;
+}
+
+/* ---- profiling topics ---- */
+
+.topics{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+
+@media (max-width:767.98px){
+  .topics{ grid-template-columns:1fr; }
+}
+
+.topic{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  width:100%;
+  text-align:left;
+  padding:15px 18px;
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:14px;
+  cursor:pointer;
+  transition:border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.topic:hover{
+  border-color:#F7C4C2;
+  box-shadow:0 10px 26px rgba(158,36,30,.09);
+  transform:translateY(-2px);
+}
+
+.topic-name{
+  flex:1 1 auto;
+  font-size:14.5px;
+  font-weight:600;
+  color:var(--ink);
+}
+
+.topic .row-go{ color:#B9B5B4; }
+.topic:hover .row-go{ color:var(--red); transform:translateX(3px); }
+
+/* ---- the one destructive button ---- */
+
+.btn-danger-solid{
+  background:#C9372C;
+  color:var(--white);
+  box-shadow:0 8px 22px rgba(201,55,44,.26);
+}
+
+.btn-danger-solid:hover{
+  background:#A82C23;
+  color:var(--white);
+}
+
+.btn-danger-solid:disabled{
+  background:#E3B4AF;
+  box-shadow:none;
+  cursor:not-allowed;
+}
+
+@media (max-width:767.98px){
+  .profile-hero{ gap:26px; }
+  .whoami{ gap:16px; }
+  .avatar-xl{ width:58px; height:58px; font-size:19px; }
+  .whoami-name{ font-size:22px; }
+  .detail{ gap:12px; }
+  .detail-edit{ padding:8px 13px; }
+}
+
+
+/* ---- survey row ----
+   Heavier than what was here and reads from further away, which is right for a
+   list you're choosing from rather than reading. Solid tile instead of a pale
+   tint, figure stacked over the facts instead of beside them, round badge on
+   each fact, circular button rather than a bare chevron.
+
+   Kept from before: length as four bars, the rate the pay and time work out to,
+   and the category as an edge down the left. */
+
+.survey{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:18px;
+  padding:16px 18px 16px 26px;
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:18px;
+  box-shadow:0 8px 24px rgba(158,36,30,.05);
+  overflow:hidden;
+  transition:transform .25s cubic-bezier(.22,.8,.3,1), box-shadow .25s ease,
+             border-color .25s ease, background .3s ease;
+}
+
+/* wash comes in from the right on hover in the row's category colour. a tint
+   rather than a tone change - the card stays white where the text is and only
+   picks up colour where there's nothing to read. */
+.survey:hover{
+  transform:translateY(-3px);
+  border-color:#F8CECC;
+  box-shadow:0 18px 38px rgba(158,36,30,.14);
+  background:linear-gradient(100deg, var(--white) 58%, var(--ic-bg1,var(--tint)) 100%);
+}
+
+.survey::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:14px;
+  bottom:14px;
+  width:4px;
+  border-radius:0 4px 4px 0;
+  background:var(--ic-solid2,var(--red));
+  transition:top .25s cubic-bezier(.22,.8,.3,1), bottom .25s cubic-bezier(.22,.8,.3,1);
+}
+
+.survey:hover::before{ top:0; bottom:0; }
+
+/* filled, not tinted. the icon goes white - the two custom properties the
+   sprite reads are reset here, so the same symbol that's a blue line on a pale
+   tile is a white line on a solid one, no second sprite. */
+.survey-icon{
+  --ic-1:#FFFFFF;
+  --ic-2:rgba(255,255,255,.28);
+  flex:none;
+  display:grid;
+  place-items:center;
+  width:56px;
+  height:56px;
+  border-radius:17px;
+  background:linear-gradient(145deg, var(--ic-solid1,#EE443D), var(--ic-solid2,#C21F17));
+  color:var(--white);
+  box-shadow:0 8px 18px -5px var(--ic-glow,rgba(194,31,23,.42));
+  transition:transform .25s cubic-bezier(.22,.8,.3,1), box-shadow .25s ease;
+}
+
+.survey:hover .survey-icon{
+  transform:translateY(-2px) rotate(-3deg);
+  box-shadow:0 14px 26px -6px var(--ic-glow,rgba(194,31,23,.42));
+}
+
+.survey-body{
+  flex:1 1 auto;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+
+.survey-pay{
+  font-size:26px;
+  font-weight:800;
+  letter-spacing:-.025em;
+  line-height:1.15;
+  color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+
+.survey-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px 22px;
+  color:var(--body);
+  font-size:13.5px;
+}
+
+.fact{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+
+/* small round chip on each fact, which is what stops the line reading as one
+   run-on string of numbers */
+.fact-badge{
+  display:grid;
+  place-items:center;
+  width:23px;
+  height:23px;
+  border-radius:50%;
+  flex:none;
+  background:var(--ic-bg1,var(--tint));
+  color:var(--ic-ink,#D61D14);
+}
+
+.len-meter{
+  display:inline-flex;
+  align-items:flex-end;
+  gap:3px;
+  margin-right:2px;
+}
+
+.len-meter i{
+  display:block;
+  width:4px;
+  border-radius:2px;
+  background:#EAE9E8;
+}
+
+.len-meter i:nth-child(1){ height:7px; }
+.len-meter i:nth-child(2){ height:10px; }
+.len-meter i:nth-child(3){ height:13px; }
+.len-meter i:nth-child(4){ height:16px; }
+
+.len-meter i.on{ background:var(--ic-solid2,var(--red)); }
+
+/* a button that says what it does, not an arrow you infer it from. tinted at
+   rest so it doesn't shout over the figure, and it FILLS with the row's colour
+   on hover - the one piece that changes state outright. */
+.survey-go{
+  flex:none;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:11px 15px 11px 18px;
+  border-radius:13px;
+  background:var(--ic-bg1,var(--tint));
+  color:var(--ic-ink,#D61D14);
+  font-size:13.5px;
+  font-weight:700;
+  white-space:nowrap;
+  transition:background .25s ease, color .25s ease, box-shadow .25s ease;
+}
+
+.survey:hover .survey-go{
+  background:linear-gradient(145deg, var(--ic-solid1,#EE443D), var(--ic-solid2,#C21F17));
+  color:var(--white);
+  box-shadow:0 8px 18px -5px var(--ic-glow,rgba(194,31,23,.42));
+}
+
+.survey-go svg{ transition:transform .25s cubic-bezier(.22,.8,.3,1); }
+.survey:hover .survey-go svg{ transform:translateX(3px); }
+
+@media (max-width:767.98px){
+  .survey{
+    gap:14px;
+    padding:14px 14px 14px 20px;
+    flex-wrap:wrap;
+  }
+  .survey-icon{ width:48px; height:48px; border-radius:14px; }
+  .survey-pay{ font-size:23px; }
+  .survey-meta{ gap:3px 16px; font-size:13px; }
+  /* button drops to its own line rather than squeezing the facts into two words */
+  .survey-go{ order:3; margin-left:auto; padding:9px 13px 9px 15px; }
+}

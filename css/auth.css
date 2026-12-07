@@ -1,0 +1,665 @@
+/* Sign in / sign up only. Loaded after style.css.
+
+   Frosted white panel on the blue artwork in assets/auth-sky.svg. The panel is
+   white with navy type - a dark panel fights a bright ground, and white text on
+   frosted white is unreadable whatever the opacity.
+
+   How transparent it can be is set by contrast, not taste: the smallest grey
+   text has to stay above 4.5:1 over the most saturated corner of the artwork.
+   The values here were measured off the rendered page. */
+
+:root{
+  --glass-face:rgba(255,255,255,.66);
+  --glass-line:rgba(255,255,255,.85);
+  --glass-edge:rgba(225,124,120,.28);
+  /* body grey needs to be a bit darker with blue behind it. everything else
+     uses the shared tokens. */
+  --on-glass-dim:#575352;
+  --on-glass-faint:#656261;
+  --field-face:rgba(255,255,255,.74);
+  --field-line:rgba(215,103,98,.34);
+  --accent:#C21F17;
+  --bad:#C4382C;
+}
+
+/* ---- stage ---- */
+
+.auth-body{
+  min-height:100vh;
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  background:#F8D3D1;
+  color:var(--ink);
+  position:relative;
+  isolation:isolate;
+}
+
+/* fixed so a tall signup form scrolls over the artwork instead of dragging it.
+   cover is safe - every band runs off all four edges so it crops anywhere. */
+.auth-body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background:url("../assets/auth-sky.svg") center / cover no-repeat, #F8D3D1;
+}
+
+/* grain. ~2.5%, below where it reads as texture, enough to stop a wide pale
+   blue ramp banding on an 8-bit screen. soft-light or it greys the page. */
+.auth-body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.5;
+  mix-blend-mode:soft-light;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E") repeat 0 0 / 160px 160px;
+}
+
+/* ---- top bar ----
+   No bar as such; a band across the top would cut the artwork in half. The two
+   things that need to be up there just sit on the background. */
+
+.auth-bar{
+  flex:none;
+  padding:26px 0 0;
+}
+
+.auth-bar-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.auth-bar .brand-name{ color:var(--ink); }
+
+.auth-bar-aside{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  color:var(--on-glass-dim);
+  font-size:14.5px;
+}
+
+/* same material as the panel so they read as one thing */
+.auth-bar-aside .btn-ghost{
+  background:var(--glass-face);
+  border:1px solid var(--glass-line);
+  color:var(--ink);
+  -webkit-backdrop-filter:blur(14px) saturate(170%);
+  backdrop-filter:blur(14px) saturate(170%);
+  box-shadow:0 6px 18px -8px rgba(136,27,22,.4);
+}
+
+.auth-bar-aside .btn-ghost:hover{
+  background:rgba(255,255,255,.9);
+  border-color:#fff;
+  color:var(--ink);
+}
+
+/* ---- layout ---- */
+
+.auth-main{
+  flex:1 0 auto;
+  display:flex;
+  align-items:center;
+  padding:44px 0 56px;
+}
+
+.auth-stage{
+  position:relative;
+  width:100%;
+  display:flex;
+  justify-content:center;
+}
+
+/* ---- the glass ---- */
+
+.glass{
+  position:relative;
+  z-index:1;
+  border-radius:30px;
+  /* white sheet with a diagonal fall, over a flat white floor. the floor is
+     what guarantees contrast, the gradient stops it looking like a plain
+     translucent rectangle. */
+  background:
+    linear-gradient(152deg, rgba(255,255,255,.3) 0%, rgba(255,255,255,0) 54%, rgba(255,255,255,.22) 100%),
+    linear-gradient(0deg, var(--glass-face), var(--glass-face));
+  border:1px solid var(--glass-line);
+  -webkit-backdrop-filter:blur(26px) saturate(180%);
+  backdrop-filter:blur(26px) saturate(180%);
+  /* blue shadow, not black. a grey shadow on a blue ground is what makes a
+     light panel look pasted on. */
+  box-shadow:
+    0 40px 90px -30px rgba(127,24,19,.42),
+    0 2px 10px -4px rgba(127,24,19,.18),
+    inset 0 1px 0 rgba(255,255,255,.92);
+}
+
+/* lit rim on the top corner - real glass isn't evenly lit */
+.glass::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background:radial-gradient(120% 72% at 14% -10%, rgba(255,255,255,.55), transparent 56%);
+}
+
+.glass > *{ position:relative; }
+
+/* no backdrop-filter: transparency is a liability, the bands would run
+   through the labels. falls back to a plain white card. */
+@supports not ((-webkit-backdrop-filter:blur(2px)) or (backdrop-filter:blur(2px))){
+  .glass{ background:rgba(255,255,255,.96); }
+  .auth-bar-aside .btn-ghost{ background:rgba(255,255,255,.95); }
+}
+
+/* honour the preference: same layout, same colours, opaque */
+@media (prefers-reduced-transparency: reduce){
+  .glass{
+    background:rgba(255,255,255,.97);
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+  }
+}
+
+.auth-card{
+  width:100%;
+  max-width:482px;
+  padding:46px 44px 38px;
+}
+
+/* ---- type ---- */
+
+.auth-title{
+  color:var(--ink);
+  font-size:clamp(30px, 1.5rem + 1.2vw, 40px);
+  line-height:1.12;
+  letter-spacing:-.034em;
+}
+
+.auth-sub{
+  color:var(--on-glass-dim);
+  font-size:15.5px;
+  line-height:1.65;
+  margin-top:13px;
+}
+
+.auth-card.is-centred{ text-align:center; }
+.auth-card.is-centred .field,
+.auth-card.is-centred .consent{ text-align:left; }
+.auth-card.is-centred .auth-sub{ max-width:26em; margin-inline:auto; }
+
+.auth-form{ margin-top:30px; }
+
+.auth-switch{
+  margin:26px 0 0;
+  padding-top:22px;
+  border-top:1px solid var(--glass-edge);
+  color:var(--on-glass-faint);
+  font-size:14.5px;
+  text-align:center;
+}
+
+.auth-link{
+  color:var(--accent);
+  font-weight:600;
+  transition:color .2s ease;
+}
+
+.auth-link:hover{ color:var(--red-btn-hover); text-decoration:underline; }
+
+.auth-forgot{
+  display:block;
+  text-align:right;
+  font-size:13.5px;
+  margin:14px 0 22px;
+}
+
+/* ---- fields ---- */
+
+.fields{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0,1fr));
+  gap:17px 16px;
+}
+
+.field{ display:block; }
+.field.is-full{ grid-column:1 / -1; }
+
+.field-label{
+  display:block;
+  color:var(--on-glass-dim);
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.012em;
+  margin-bottom:8px;
+}
+
+.field-wrap{ display:block; position:relative; }
+
+.field-input{
+  width:100%;
+  min-height:52px;
+  font:inherit;
+  font-size:15px;
+  color:var(--ink);
+  background-color:var(--field-face);
+  border:1px solid var(--field-line);
+  border-radius:14px;
+  padding:13px 15px;
+  transition:border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+
+.field-input::placeholder{ color:#8E8A89; }
+
+.field-input:focus{
+  outline:none;
+  background-color:#fff;
+  border-color:var(--red);
+  box-shadow:0 0 0 3.5px rgba(234,35,26,.18);
+}
+
+.field-input:hover:not(:focus){ border-color:rgba(207,83,77,.5); }
+
+/* a different icon on every field. nine identical boxes is what makes a signup
+   feel long; this lets the eye find the one it wants without reading labels. */
+.field-icon{
+  position:absolute;
+  top:50%;
+  left:15px;
+  transform:translateY(-50%);
+  color:#9C9796;
+  pointer-events:none;
+  transition:color .2s ease;
+}
+
+.field-wrap .field-input{ padding-left:45px; }
+.field-wrap:focus-within .field-icon{ color:var(--red); }
+.field.is-bad .field-icon{ color:#C4786F; }
+
+.field-wrap:has(.field-eye) .field-input{ padding-right:48px; }
+
+.field-eye{
+  position:absolute;
+  top:50%;
+  right:7px;
+  transform:translateY(-50%);
+  width:36px;
+  height:36px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:0;
+  border-radius:10px;
+  background:transparent;
+  color:#94908E;
+  cursor:pointer;
+  transition:color .2s ease, background-color .2s ease;
+}
+
+.field-eye:hover{ color:var(--red); background:rgba(234,35,26,.1); }
+.field-eye:focus-visible{ outline:2px solid var(--red); outline-offset:1px; }
+
+/* our own chevron instead of the browser's. background-COLOR below, never the
+   shorthand - the shorthand resets the chevron's repeat/position/size too. */
+select.field-input{
+  -webkit-appearance:none;
+  appearance:none;
+  padding-right:36px;
+  cursor:pointer;
+  text-overflow:ellipsis;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238092B2' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 13px center;
+  background-size:15px 15px;
+}
+
+select.field-input:focus{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230874FC' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+.field.is-bad select.field-input{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C4786F' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+select.field-input:disabled{ cursor:not-allowed; opacity:.62; }
+
+/* nothing chosen yet should read as a placeholder. :invalid is true for a
+   required control exactly while it's empty. */
+select.field-input:invalid,
+input[type="date"].field-input:invalid{ color:#8E8A89; }
+
+.field-input::-webkit-calendar-picker-indicator{
+  opacity:.5;
+  cursor:pointer;
+  transition:opacity .2s ease;
+}
+
+.field-input::-webkit-calendar-picker-indicator:hover,
+.field-input:focus::-webkit-calendar-picker-indicator{ opacity:.85; }
+
+.field-hint{
+  display:block;
+  color:var(--on-glass-faint);
+  font-size:12.5px;
+  margin-top:7px;
+}
+
+.field-error{
+  display:none;
+  color:var(--bad);
+  font-size:12.5px;
+  font-weight:500;
+  margin-top:7px;
+}
+
+.field.is-bad .field-input{
+  border-color:#DB9188;
+  background-color:rgba(255,241,239,.9);
+}
+
+.field.is-bad .field-input:focus{ box-shadow:0 0 0 3.5px rgba(205,53,43,.18); }
+.field.is-bad .field-error{ display:block; }
+.field.is-bad .field-hint{ display:none; }
+
+/* ---- consents + submit ---- */
+
+.consents{
+  display:flex;
+  flex-direction:column;
+  gap:11px;
+  margin-top:24px;
+}
+
+.consent{
+  display:flex;
+  align-items:flex-start;
+  gap:11px;
+  color:var(--on-glass-dim);
+  font-size:14px;
+  line-height:1.5;
+  cursor:pointer;
+}
+
+/* accent-color keeps the native control (right size, right keyboard) but ours */
+.consent input{
+  flex:none;
+  width:19px;
+  height:19px;
+  margin-top:1px;
+  accent-color:var(--red);
+  cursor:pointer;
+}
+
+.consent a{ color:var(--accent); font-weight:600; }
+.consent a:hover{ text-decoration:underline; }
+.consent.is-bad{ color:var(--bad); }
+
+.consents + .auth-submit{ margin-top:26px; }
+
+.auth-submit{
+  width:100%;
+  min-height:56px;
+  font-size:16px;
+  border-radius:15px;
+  margin-top:4px;
+  box-shadow:0 14px 30px -12px rgba(194,31,23,.72);
+}
+
+.auth-submit:hover{ box-shadow:0 18px 36px -12px rgba(194,31,23,.82); }
+
+.auth-done{
+  display:none;
+  align-items:flex-start;
+  gap:11px;
+  margin-bottom:20px;
+  padding:14px 16px;
+  border-radius:14px;
+  background:rgba(214,247,233,.88);
+  border:1px solid rgba(46,170,120,.4);
+  color:#0B543A;
+  font-size:13.5px;
+  line-height:1.55;
+}
+
+.auth-done.is-shown{ display:flex; }
+.auth-done svg{ flex:none; margin-top:1px; color:#17865E; }
+
+/* ---- wide card (signup) ----
+   620px isn't arbitrary. Fields sit two to a row and the longest thing a column
+   has to hold on one line is "Choose a country first" - 158px at 15px, and a
+   native select truncates rather than wrapping. +45 for the leading icon, +36
+   for the chevron = 239 per column; x2, +16 gap, +88 padding = 582. */
+
+.auth-card.is-wide{ max-width:620px; }
+
+/* ---- recruitment ----
+   Two steps on one sheet of glass. Wider than sign-in because step one is
+   prose and prose needs a measure. */
+
+.recruit{ max-width:680px; }
+.recruit .auth-title{ font-size:clamp(27px, 1.35rem + 1vw, 35px); }
+
+/* how far through you are. the live page says nothing at all, and a form you
+   cannot see the end of is a form people leave. */
+.steps-head{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-bottom:24px;
+}
+
+.steps-count{
+  flex:none;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:var(--accent);
+}
+
+.steps-bar{
+  flex:1;
+  height:5px;
+  border-radius:3px;
+  background:rgba(215,103,98,.26);
+  overflow:hidden;
+}
+
+.steps-fill{
+  display:block;
+  height:100%;
+  width:50%;
+  border-radius:3px;
+  background:linear-gradient(90deg,var(--red) 0%,var(--red-btn) 100%);
+  transition:width .45s cubic-bezier(.22,.8,.3,1);
+}
+
+/* the three selling points worth pulling out of the wall of text.
+   named .perk, not .fact - app.css already has a .fact, which is the little
+   chip on a survey row, and recruitment loads both stylesheets now. */
+.perks{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  margin:28px 0 0;
+}
+
+.perk{
+  display:flex;
+  align-items:flex-start;
+  gap:13px;
+  color:var(--on-glass-dim);
+  font-size:14px;
+  line-height:1.55;
+}
+
+.perk strong{
+  display:block;
+  color:var(--ink);
+  font-size:15px;
+  margin-bottom:2px;
+}
+
+.perk-mark{
+  flex:none;
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);
+}
+
+.perk-mark.is-blue { background:linear-gradient(145deg,#F3F3F3,#EBEAE9); color:#C21F17; }
+.perk-mark.is-green{ background:linear-gradient(145deg,#E9F8F1,#D7F1E5); color:#0B7F58; }
+.perk-mark.is-amber{ background:linear-gradient(145deg,#FEF6E7,#FDECCF); color:#9D650A; }
+
+/* The two things to accept, set apart from the reading. On the live page they
+   are two checkboxes at the end of a long scroll with nothing marking them as
+   the thing that actually gates the button. */
+.consent-block{
+  margin-top:30px;
+  padding:24px 24px 22px;
+  border-radius:18px;
+  background:rgba(255,255,255,.5);
+  border:1px solid var(--glass-edge);
+}
+
+.consent-title{
+  font-size:17px;
+  font-weight:700;
+  color:var(--ink);
+  margin:0;
+}
+
+.consent-lead{
+  color:var(--on-glass-faint);
+  font-size:13.5px;
+  line-height:1.6;
+  margin:7px 0 0;
+}
+
+.consent-block .consents{ margin-top:16px; }
+
+/* a disabled submit has to look disabled, or it reads as a broken button */
+.auth-submit:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+  box-shadow:none;
+}
+
+/* back to log in, under the reset form. inline-flex so the chevron sits on
+   the text baseline rather than hanging off it. */
+.back-to-signin{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+}
+
+/* ---- survey finished ----
+   One file, two outcomes. The <html> class is set by an inline script before
+   first paint, so neither version is ever briefly visible as the other. */
+
+.only-done, .only-screened{ display:none; }
+.is-done .only-done{ display:block; }
+.is-screened .only-screened{ display:block; }
+.is-done .earned.only-done,
+.earned.is-shown{ display:inline-flex; }
+
+.result{ max-width:540px; }
+.result .auth-title{ font-size:clamp(26px, 1.3rem + 1vw, 34px); }
+.result .auth-sub + .auth-sub{ margin-top:10px; }
+.result .auth-submit{ margin-top:28px; }
+
+/* the big badge at the top. two of them in the markup, one shown. */
+.result-mark{
+  display:none;
+  width:76px;
+  height:76px;
+  margin:0 auto 24px;
+  border-radius:50%;
+  place-items:center;
+  color:#fff;
+}
+
+.is-done .result-mark.is-good,
+.is-screened .result-mark.is-screen{ display:grid; }
+
+.result-mark.is-good{
+  background:linear-gradient(145deg,#2BC48A 0%,#0E8F63 100%);
+  box-shadow:0 14px 30px -12px rgba(14,143,99,.75), inset 0 1px 0 rgba(255,255,255,.4);
+}
+
+/* Not a failure, so not red. Amber would read as a warning and grey as an
+   error page; this is the brand blue saying the survey simply wasn't looking
+   for them. */
+.result-mark.is-screen{
+  background:linear-gradient(145deg,#F26E68 0%,#E4332B 100%);
+  box-shadow:0 14px 30px -12px rgba(228,51,43,.7), inset 0 1px 0 rgba(255,255,255,.4);
+}
+
+/* the points, stated rather than left to the dashboard */
+.earned{
+  align-items:center;
+  gap:9px;
+  margin:18px auto 14px;
+  padding:9px 16px 9px 13px;
+  border-radius:100px;
+  background:rgba(214,247,233,.9);
+  border:1px solid rgba(46,170,120,.38);
+  color:#0B543A;
+  font-size:14.5px;
+}
+
+.earned svg{ flex:none; color:#17865E; }
+.earned strong{ font-weight:700; }
+
+/* ---- footer (belongs to the stage, not the page it came from) ---- */
+
+.auth-body .app-footer{
+  background:rgba(255,255,255,.55);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  backdrop-filter:blur(18px) saturate(160%);
+  border-top:1px solid rgba(255,255,255,.7);
+}
+
+.auth-body .app-footer .brand-name{ color:var(--ink); }
+.auth-body .app-footer-nav a{ color:var(--on-glass-dim); }
+.auth-body .app-footer-nav a:hover{ color:var(--ink); }
+.auth-body .app-footer-copy{
+  border-top-color:var(--glass-edge);
+  color:var(--on-glass-faint);
+}
+
+/* ---- narrow ---- */
+
+
+@media (max-width:767.98px){
+  .auth-main{ padding:30px 0 40px; }
+  .auth-card{ padding:36px 26px 30px; border-radius:26px; }
+  .fields{ grid-template-columns:1fr; }
+  .field.is-full{ grid-column:auto; }
+}
+
+@media (max-width:575.98px){
+  .auth-bar{ padding-top:18px; }
+  .auth-bar-aside{ font-size:13.5px; gap:10px; }
+  .auth-card{ padding:30px 20px 26px; border-radius:22px; }
+  /* blur is the most expensive thing here and phones feel it most, so halve it.
+     both layers restated - the shorthand replaces the whole stack, and listing
+     only the sheen drops the white floor that carries the contrast. */
+  .glass{
+    -webkit-backdrop-filter:blur(16px) saturate(165%);
+    backdrop-filter:blur(16px) saturate(165%);
+    background:
+      linear-gradient(152deg, rgba(255,255,255,.26) 0%, rgba(255,255,255,0) 54%, rgba(255,255,255,.2) 100%),
+      linear-gradient(0deg, rgba(255,255,255,.78), rgba(255,255,255,.78));
+  }
+}

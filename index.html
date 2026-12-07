@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gavenze — Share your opinion, win rewards</title>
+<meta name="description" content="Take part in short online surveys, earn points for every one you complete, and exchange them for gift cards and cash. Free to join, no bank details required.">
+<link rel="icon" href="assets/logo-mark.png">
+<!-- what a link to this page looks like when it is pasted somewhere.
+     title and description are taken from the two tags above rather than
+     written again, so they cannot drift apart. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gavenze">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://helexdev1004.github.io/gavenze/">
+<meta property="og:title" content="Gavenze — Share your opinion, win rewards">
+<meta property="og:description" content="Take part in short online surveys, earn points for every one you complete, and exchange them for gift cards and cash. Free to join, no bank details required.">
+<meta property="og:image" content="https://helexdev1004.github.io/gavenze/assets/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gavenze - answer surveys, earn points, exchange them for rewards">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gavenze — Share your opinion, win rewards">
+<meta name="twitter:description" content="Take part in short online surveys, earn points for every one you complete, and exchange them for gift cards and cash. Free to join, no bank details required.">
+<meta name="twitter:image" content="https://helexdev1004.github.io/gavenze/assets/og-card.jpg">
+<link rel="canonical" href="https://helexdev1004.github.io/gavenze/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  /* hide what's about to animate before anything paints. animations.js drops
+     the class as soon as it takes over; the timeout is the failsafe for when
+     it never does (blocked CDN, script error) so the page still renders. */
+  (function () {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var root = document.documentElement;
+    root.classList.add('sd-anim');
+    window.setTimeout(function () {
+      if (!root.classList.contains('sd-anim-ready')) root.classList.remove('sd-anim');
+    }, 2500);
+  })();
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#top">Skip to the main content</a>
+
+<!-- ---- header ---- -->
+<header class="site-header" id="siteHeader">
+  <div class="container">
+    <nav class="navbar navbar-expand-lg p-0">
+      <a class="navbar-brand brand-lockup p-0 m-0" href="#top">
+        <img src="assets/logo-mark.png" alt="" class="brand-mark">
+        <span class="brand-name">Gavenze</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#primaryNav"
+              aria-controls="primaryNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="primaryNav">
+        <!-- document order. Rewards sits above How it works in the page, so with
+             these two the other way round the second link jumped you back up
+             and the lit underline hopped backwards as you scrolled. -->
+        <ul class="navbar-nav primary-nav mx-auto">
+          <li class="nav-item"><a class="nav-link" href="#rewards">Rewards</a></li>
+          <li class="nav-item"><a class="nav-link" href="#how">How it works</a></li>
+          <li class="nav-item"><a class="nav-link" href="#topics">Topics</a></li>
+          <li class="nav-item"><a class="nav-link" href="#testimonials">Reviews</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+        </ul>
+        <div class="header-actions">
+          <a href="signin.html" class="login-link">Log in</a>
+          <a href="signup.html" class="btn btn-brand btn-nav-cta">Get started free <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ---- hero ---- -->
+<section class="hero-section">
+  <div class="container">
+    <div class="hero-row">
+
+      <div class="hero-copy-col">
+        <span class="eyebrow" data-anim="stamp">QUICK AND EASY REGISTRATION</span>
+
+        <h1 class="hero-heading" data-anim="chars" data-anim-delay="0.14">
+          Share your opinion<br>
+          and <span class="text-accent">win rewards</span>
+        </h1>
+
+        <p class="hero-sub" data-anim="stamp" data-anim-delay="0.72">
+          By taking part in surveys, you help researchers and organizations better
+          understand what people think, need, and experience.
+        </p>
+
+        <div class="hero-cta-row" data-anim="stamp" data-anim-delay="0.92" data-anim-stagger="0.09" data-anim-group>
+          <a href="signup.html" class="btn btn-brand btn-lg-cta">Get started for free <span class="arrow" aria-hidden="true">→</span></a>
+          <a href="signin.html" class="btn btn-ghost btn-lg-cta">
+            <span class="play-badge" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 20 20" fill="none">
+                <circle cx="10" cy="6.6" r="3.4" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M3.8 17c0-3.4 2.8-5.6 6.2-5.6s6.2 2.2 6.2 5.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </span>
+            Log in
+          </a>
+        </div>
+
+        <ul class="hero-points list-unstyled" data-anim="stamp" data-anim-delay="1.06" data-anim-stagger="0.07" data-anim-group>
+          <li class="hero-point">
+            <span class="point-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+                <rect x="2" y="4.5" width="16" height="11" rx="2.6" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M2 8.4h16" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+            </span>
+            <span>No bank details <br>required</span>
+          </li>
+          <li class="hero-point">
+            <span class="point-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+                <rect x="2.6" y="8.4" width="14.8" height="9" rx="1.8" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M1.8 8.4h16.4M10 8.4v9" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M10 8.4S8.9 3.3 6.7 3.3a2 2 0 0 0 0 4M10 8.4s1.1-5.1 3.3-5.1a2 2 0 0 1 0 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span>Great <br>rewards</span>
+          </li>
+          <li class="hero-point">
+            <span class="point-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+                <circle cx="8.2" cy="6.8" r="3.3" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M2.4 16.6c0-3.2 2.6-5.2 5.8-5.2 1.2 0 2.3.3 3.2.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M14.6 11.6v5M12.1 14.1h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span>Free <br>registration</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="hero-visual-col" data-anim="fade" data-anim-delay="0.18" aria-hidden="true">
+        <img src="assets/hero-main.jpg" alt="" class="hero-visual-img">
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ---- rewards ---- -->
+<section class="rewards-section" id="rewards">
+  <div class="container">
+    <div class="section-head text-center" data-anim="mask" data-anim-stagger="0.12" data-anim-group>
+      <span class="eyebrow">REWARDS</span>
+      <h2 class="section-title">Trusted by the best companies around the world</h2>
+      <p class="section-sub">
+        For each successfully completed survey you will earn survey points. You will be
+        able to exchange these points for rewards. Click below to see a list of all
+        possible rewards.
+      </p>
+    </div>
+
+    <ul class="rewards-grid list-unstyled" data-anim="flip" data-anim-stagger="0.07" data-anim-group>
+      <li class="reward-card">
+        <span class="reward-logo">
+          <svg class="reward-mark" viewBox="0 0 24 24" role="img" aria-label="Uber Eats"><path d="M0 2.8645v4.9972c0 1.8834 1.3315 3.1297 3.0835 3.1297a2.9652 2.9652 0 0 0 2.1502-.876v.7425H6.445V2.8645H5.223v4.9339c0 1.2642-.8696 2.1198-1.9954 2.122-1.1386-.0023-1.997-.834-1.997-2.122V2.8645zm7.3625 0v7.9934h1.163v-.7318a2.9915 2.9915 0 0 0 2.1177.876c1.714.048 3.1295-1.3283 3.1295-3.0429s-1.4155-3.091-3.1295-3.0429a2.9674 2.9674 0 0 0-2.107.876V2.8645zm9.8857 2.0561c-1.6752-.0074-3.0369 1.3492-3.0356 3.0245 0 1.7366 1.3732 3.0373 3.1537 3.0373a3.123 3.123 0 0 0 2.5578-1.2438l-.8495-.6177a2.0498 2.0498 0 0 1-1.7083.8585c-.9763.0126-1.8147-.6915-1.971-1.6553h4.818v-.379c0-1.734-1.254-3.0238-2.9638-3.0245zm6.1632.0667a1.5943 1.5943 0 0 0-1.376.7657v-.7186h-1.163v5.8235h1.1741V7.5465c0-.9023.5581-1.4847 1.3268-1.4847h.4949V4.9886c-.1576.0013-.3186-.0009-.4568-.0013zm-6.2034.944a1.844 1.844 0 0 1 1.8337 1.486H15.424a1.844 1.844 0 0 1 1.784-1.486zm-6.6589.0056c1.1223-.0084 2.0365.8992 2.0364 2.0215-.0026 1.1203-.914 2.0258-2.0343 2.021a2.0151 2.0151 0 0 1-1.4159-.5987A2.0152 2.0152 0 0 1 8.55 7.9592a2.0152 2.0152 0 0 1 .5838-1.422 2.0152 2.0152 0 0 1 1.4153-.6003zM0 12.9864v7.9716h5.7222v-1.3666H1.5458v-1.971h4.0647v-1.314H1.5458v-1.9556h4.1764v-1.3644zm14.5608.4097v1.6861h-1.1519v1.338h1.1545v3.143c0 .7927.5712 1.4209 1.6005 1.4209h1.6425L17.8 19.646h-1.1412c-.3482 0-.5714-.1509-.5714-.464v-2.7683H17.8v-1.3316h-1.7062v-1.686zm-5.2974 1.5275c-1.7348-.0103-3.141 1.4035-3.1214 3.1382.0196 1.7346 1.4575 3.1163 3.1915 3.0668a2.9915 2.9915 0 0 0 1.912-.6655v.532h1.5175v-5.9129h-1.509v.5257a3.0047 3.0047 0 0 0-1.9205-.6835c-.0244-.0007-.0492-.0006-.0701-.0008zm11.771.0077c-1.5855 0-2.7002.6437-2.7002 1.8854 0 .8607.6132 1.4213 1.936 1.695l1.4478.3286c.5694.1095.7224.2585.7224.4906 0 .3701-.438.6022-1.1279.6022-.876 0-1.3774-.1907-1.5723-.8477h-1.533c.219 1.2307 1.1563 2.05 3.0484 2.05h.0022c1.752 0 2.7422-.819 2.7422-1.9534 0-.8059-.5847-1.4084-1.8089-1.6668l-1.2943-.2605c-.7511-.1358-.988-.2738-.988-.5454 0-.357.3616-.5757 1.0295-.5757.7227 0 1.2527.1925 1.406.8473h1.5175c-.0854-1.2286-.9899-2.0497-2.8273-2.0497zM9.467 16.1815c1.0092.0096 1.8188.8369 1.8067 1.8461.0014 1.0046-.8198 1.816-1.8243 1.8025-1.0075-.0048-1.8203-.8256-1.8155-1.833.0048-1.0076.8255-1.8204 1.833-1.8156z" fill="#06C167"/></svg>
+        </span>
+        <span class="reward-kind">Gift card</span>
+      </li>
+
+      <li class="reward-card">
+        <span class="reward-logo">
+          <svg class="reward-mark" viewBox="0 0 24 24" role="img" aria-label="Zalando"><path d="M5.27 24c-.88 0-1.36-.2-1.62-.36-.36-.21-1.02-.75-1.62-2.33A27.06 27.06 0 01.49 12c.02-3.66.59-6.76 1.54-9.3C2.63 1.1 3.29.56 3.65.35 3.91.21 4.39 0 5.27 0c.33 0 .72.03 1.18.1a26.1 26.1 0 018.7 3.3h.01a26.4 26.4 0 017.16 6.01c1.06 1.32 1.19 2.17 1.19 2.59 0 .42-.13 1.27-1.19 2.59a26.4 26.4 0 01-7.16 6h-.01a26.03 26.03 0 01-8.7 3.3c-.46.08-.85.11-1.18.11z" fill="#FF6900"/></svg>
+        </span>
+        <span class="reward-kind">Gift card</span>
+      </li>
+
+      <li class="reward-card">
+        <span class="reward-logo">
+          <svg class="reward-mark" viewBox="0 0 24 24" role="img" aria-label="adidas"><path d="m24 19.535-8.697-15.07-4.659 2.687 7.145 12.383Zm-8.287 0L9.969 9.59 5.31 12.277l4.192 7.258ZM4.658 14.723l2.776 4.812H1.223L0 17.41Z" fill="#111111"/></svg>
+        </span>
+        <span class="reward-kind">Gift card</span>
+      </li>
+
+      <li class="reward-card">
+        <span class="reward-logo">
+          <svg class="reward-mark" viewBox="0 0 24 24" role="img" aria-label="PayPal"><path d="M7.016 19.198h-4.2a.562.562 0 0 1-.555-.65L5.093.584A.692.692 0 0 1 5.776 0h7.222c3.417 0 5.904 2.488 5.846 5.5-.006.25-.027.5-.066.747A6.794 6.794 0 0 1 12.071 12H8.743a.69.69 0 0 0-.682.583l-.325 2.056-.013.083-.692 4.39-.015.087zM19.79 6.142c-.01.087-.01.175-.023.261a7.76 7.76 0 0 1-7.695 6.598H9.007l-.283 1.795-.013.083-.692 4.39-.134.843-.014.088H6.86l-.497 3.15a.562.562 0 0 0 .555.65h3.612c.34 0 .63-.249.683-.585l.952-6.031a.692.692 0 0 1 .683-.584h2.126a6.793 6.793 0 0 0 6.707-5.752c.306-1.95-.466-3.744-1.89-4.906z" fill="#003087"/></svg>
+        </span>
+        <span class="reward-kind">Gift card</span>
+      </li>
+
+      <li class="reward-card">
+        <span class="reward-logo">
+          <svg class="reward-mark" viewBox="0 0 24 24" role="img" aria-label="Visa"><path d="M9.112 8.262L5.97 15.758H3.92L2.374 9.775c-.094-.368-.175-.503-.461-.658C1.447 8.864.677 8.627 0 8.479l.046-.217h3.3a.904.904 0 01.894.764l.817 4.338 2.018-5.102zm8.033 5.049c.008-1.979-2.736-2.088-2.717-2.972.006-.269.262-.555.822-.628a3.66 3.66 0 011.913.336l.34-1.59a5.207 5.207 0 00-1.814-.333c-1.917 0-3.266 1.02-3.278 2.479-.012 1.079.963 1.68 1.698 2.04.756.367 1.01.603 1.006.931-.005.504-.602.725-1.16.734-.975.015-1.54-.263-1.992-.473l-.351 1.642c.453.208 1.289.39 2.156.398 2.037 0 3.37-1.006 3.377-2.564m5.061 2.447H24l-1.565-7.496h-1.656a.883.883 0 00-.826.55l-2.909 6.946h2.036l.405-1.12h2.488zm-2.163-2.656l1.02-2.815.588 2.815zm-8.16-4.84l-1.603 7.496H8.34l1.605-7.496z" fill="#1A1F71"/></svg>
+        </span>
+        <span class="reward-kind">Virtual card</span>
+      </li>
+
+      <li class="reward-card">
+        <span class="reward-logo">
+          <svg class="reward-mark" viewBox="0 0 22 24" role="img" aria-label="Google Play">
+            <path d="M1.4 1.1 12.6 12 1.4 22.9a1.8 1.8 0 0 1-.6-1.3V2.4c0-.5.2-1 .6-1.3Z" fill="#00A0FF"/>
+            <path d="M16.8 8.2 12.6 12 1.4 1.1l.3-.1 15.1 7.2Z" fill="#00E27A"/>
+            <path d="M16.8 15.8 12.6 12l4.2-3.8 3.7 1.8c1.2.6 1.2 2.4 0 3l-3.7 1.8Z" fill="#FFC900"/>
+            <path d="m1.7 23 .1-.1L12.6 12l4.2 3.8L1.7 23Z" fill="#FF3A44"/>
+          </svg>
+        </span>
+        <span class="reward-kind">Gift card</span>
+      </li>
+
+      <li class="reward-card">
+        <span class="reward-logo">
+          <svg class="reward-mark" viewBox="0 0 24 24" role="img" aria-label="H&M"><path d="M16.866 4.565c.871-.429 1.303-.372 1.313.061.012.565-.071 1.313-.131 1.857-.323 2.947-.864 5.356-.906 8.383 1.424-3.686 2.619-6.248 4.156-9.403.488-1.004.799-.818 1.2-.996 1.563-.695 1.622-.268 1.417.581-.758 3.15-2.695 13.068-2.992 14.595-.086.442-.566.255-.691.082-.556-.769-1.183-.781-1.112-1.293.348-2.546 1.603-8.934 1.93-10.439-1.669 3.42-3.398 7.694-4.286 10.118-.189.515-.531.477-.745.1-.3-.529-.883-.799-.979-1.424-.306-1.987.348-5.776.439-8.172-.908 2.618-2.433 7.701-3.101 9.997-.276.95-1.193.795-.949-.131 1.015-3.854 3.201-10.67 4.148-13.121.222-.576.805-.556 1.289-.795Zm-5.535-.474c.276.067.254.393.085.838-.499 1.314-1.19 3.04-1.981 5.076.497-.057.767-.076.767-.076.713-.088.846.269.645.648-.16.303-.353.101-1.02 1.096-.376.561-.99.709-1.332.784-.821 2.175-1.702 4.602-2.557 7.188-.125.377-.489.295-.598.142-.402-.562-.698-.58-1.01-1.034-.037-.074-.11-.173-.066-.354.229-.936.837-2.859 1.762-5.392-1.165.253-2.426.524-2.947.645-.624 1.651-1.234 3.308-1.811 4.944-.358 1.015-1.29.819-.963-.141.521-1.528 1.096-3.115 1.673-4.654-.646-.069-.864-.525-1.225-.906-.139-.147-.443-.126-.592-.332-.267-.371-.241-.536.377-.714.806-.233 1.617-.449 2.432-.649 1.044-2.694 1.987-5.006 2.49-6.239.388-.951 1.387-.862 1.008.075-.772 1.906-1.563 3.885-2.344 5.893.963-.217 1.931-.409 2.904-.576.713-1.831 1.462-3.648 2.247-5.449.055-.126.215-.304.381-.332.525-.09 1.379-.552 1.675-.481ZM9.543 16.426c.082-.05.163-.111.244-.178-.062-.183-.123-.366-.183-.55-.061.078-.12.157-.179.237-.349.479-.142.65.118.491Zm.465-2.275c.433-.489-.423-.693-.226.054.011.042.025.092.04.146.063-.065.125-.132.186-.2Zm.45 1.473c.429-.372.838-.003.414.624a6.955 6.955 0 0 1-.307.424c.045.128.091.255.14.381.219.562-.357.703-.542.237a7.29 7.29 0 0 1-.05-.129c-.35.31-.754.505-1.186.37-.711-.221-.892-1.222-.228-1.993.266-.309.466-.524.634-.695-.041-.133-.081-.267-.118-.401-.087-.312-.164-.675.148-1.046.586-.695 1.945-.078 1.257.992-.165.258-.359.501-.561.748.07.221.14.441.212.661.061-.06.123-.117.187-.173Z" fill="#E50010"/></svg>
+        </span>
+        <span class="reward-kind">Gift card</span>
+      </li>
+
+      <li class="reward-card">
+        <span class="reward-logo reward-logo--pill">
+          <svg class="reward-mark" viewBox="0 0 24 24" role="img" aria-label="IKEA"><path d="M0 7.2v9.6h24V7.2H0zm12.002 9.12C5.308 16.32.48 14.36.48 12s4.831-4.32 11.522-4.32c6.69 0 11.518 1.96 11.518 4.32s-4.824 4.32-11.518 4.32zm-.225-6.062h4.176v.964c-.103-.047-.203-.047-.306-.047h-1.758v.46h1.689v.732h-1.689v.457h1.758c.103 0 .203 0 .306-.05v.967h-4.176c.052-.101.052-.198.052-.299V10.56c0-.101 0-.198-.052-.302zm-7.076.302v2.881c0 .101 0 .198.052.299H2.4c.052-.101.052-.198.052-.299V10.56c0-.101 0-.198-.052-.299h2.353c-.052.101-.052.198-.052.299zm6.447 2.881c.076.107.158.208.255.299H8.805c0-.101-.1-.306-.21-.467-.11-.161-.705-1.044-.705-1.044v1.212c0 .101 0 .198.052.299H5.778c.052-.101.052-.198.052-.299V10.56c0-.101 0-.198-.052-.299h2.164c-.052.101-.052.198-.052.299v1.259s.691-.88.85-1.085c.12-.154.268-.373.268-.473h2.257c-.155.101-.327.282-.468.45l-.826.984s1.039 1.548 1.177 1.746zm10.546-3.005a.178.178 0 0 0-.175-.178h-.21v.551h.083v-.195h.12l.11.195h.093l-.12-.212a.184.184 0 0 0 .099-.161zm-.189.101h-.114v-.191h.124c.055 0 .093.047.093.101 0 .053-.048.093-.103.09zm-.021-.457h-.031a.444.444 0 0 0-.437.457c0 .007 0 .017-.003.023a.466.466 0 0 0 .482.447.464.464 0 0 0 .458-.47v-.017a.454.454 0 0 0-.469-.44zm0 .823a.372.372 0 0 1-.375-.366v-.027a.357.357 0 0 1 .375-.339c.206 0 .375.165.375.366s-.168.366-.375.366zm-.877-.339c-.038-.101-.093-.198-.065-.299h-3.017c.014.101-.024.198-.062.299l-1.07 2.881a.852.852 0 0 1-.162.299h1.785c-.014-.101.024-.198.058-.299.034-.101.072-.198.072-.198l.021-.054h1.304l.021.05c.048.118.083.198.083.198.041.101.079.198.069.299h2.263a.837.837 0 0 1-.169-.299 690.277 690.277 0 0 0-1.131-2.877zm-2.167 1.893c.155-.42.289-.772.299-.806.028-.074.048-.151.062-.228.017.077.041.154.069.228l.316.806h-.746z" fill="#0058A3"/></svg>
+        </span>
+        <span class="reward-kind">Gift card</span>
+      </li>
+
+      <li class="reward-card">
+        <span class="reward-logo">
+          <svg class="reward-mark" viewBox="0 0 24 24" role="img" aria-label="Deliveroo"><path d="M16.861 0l-1.127 10.584L13.81 1.66 7.777 2.926l1.924 8.922-8.695 1.822 1.535 7.127L17.832 24l3.498-7.744L22.994.636 16.861 0zM11.39 13.61a.755.755 0 01.322.066c.208.093.56.29.63.592.103.434.004.799-.312 1.084v.002c-.315.284-.732.258-1.174.113-.441-.145-.637-.672-.47-1.309.124-.473.71-.544 1.004-.549zm4.142.548c.447-.012.832.186 1.05.543.217.357.107.75-.122 1.143h-.002c-.229.392-.83.445-1.422.16-.399-.193-.397-.684-.353-.983a.922.922 0 01.193-.447c.142-.177.381-.408.656-.416Z" fill="#00CCBC"/></svg>
+        </span>
+        <span class="reward-kind">Gift card</span>
+      </li>
+
+      <li class="reward-card">
+        <span class="reward-logo">
+          <svg class="reward-mark" viewBox="0 0 24 24" role="img" aria-label="Nike"><path d="M24 7.8L6.442 15.276c-1.456.616-2.679.925-3.668.925-1.12 0-1.933-.392-2.437-1.177-.317-.504-.41-1.143-.28-1.918.13-.775.476-1.6 1.036-2.478.467-.71 1.232-1.643 2.297-2.8a6.122 6.122 0 00-.784 1.848c-.28 1.195-.028 2.072.756 2.632.373.261.886.392 1.54.392.522 0 1.11-.084 1.764-.252L24 7.8z" fill="#111111"/></svg>
+        </span>
+        <span class="reward-kind">Gift card</span>
+      </li>
+    </ul>
+
+    <div class="rewards-cta text-center">
+      <a href="payout-methods.html" class="btn btn-brand btn-lg-cta">See all rewards <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ---- how it works ---- -->
+<section class="how-section" id="how">
+  <div class="container">
+    <div class="how-row">
+
+      <div class="how-copy-col">
+        <span class="eyebrow" data-anim="up">HOW IT WORKS</span>
+        <h2 class="section-title how-title" data-anim="mask" data-anim-delay="0.1">3 steps</h2>
+        <p class="how-sub" data-anim="mask" data-anim-delay="0.2">
+          No hidden costs, no complications — just sign up, share your opinion,
+          and get rewarded.
+        </p>
+
+        <ol class="steps list-unstyled" data-anim="up" data-anim-delay="0.14" data-anim-stagger="0.1" data-anim-group>
+          <li class="step">
+            <span class="step-num">1</span>
+            <div class="step-body">
+              <h3 class="step-title">Sign up for free</h3>
+              <p class="step-text">Create your free account and start enjoying all the benefits.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num">2</span>
+            <div class="step-body">
+              <h3 class="step-title">Take the surveys</h3>
+              <p class="step-text">Join quick surveys and share your opinion.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num">3</span>
+            <div class="step-body">
+              <h3 class="step-title">Receive rewards</h3>
+              <p class="step-text">Earn exclusive rewards for completing surveys.</p>
+            </div>
+          </li>
+        </ol>
+
+        <a href="signup.html" class="btn btn-brand btn-lg-cta how-cta">Get started for free <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="how-visual-col" data-anim="focus" data-anim-delay="0.2">
+        <div class="how-visual-wrap">
+          <img src="assets/how-it-works-main.jpg" alt="A satisfaction survey open on a laptop, surrounded by floating analytics cards" class="how-main-img">
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ---- survey topics ---- -->
+<section class="usecases-section" id="topics">
+  <div class="container">
+    <div class="section-head text-center" data-anim="mask" data-anim-stagger="0.12" data-anim-group>
+      <span class="eyebrow">SURVEY TOPICS</span>
+      <h2 class="section-title">Questions on things you already know</h2>
+      <p class="section-sub">
+        Shopping, technology, new products, study and plenty more. Every survey takes
+        a few minutes, and every one you finish adds points to your balance.
+      </p>
+    </div>
+
+    <div class="row g-4 usecase-grid" data-anim="tilt" data-anim-stagger="0.1" data-anim-group>
+      <div class="col-sm-6 col-lg-3">
+        <article class="usecase-card">
+          <div class="usecase-media">
+            <img src="assets/usecase-customer-feedback.jpg" alt="Shopping bags">
+          </div>
+          <div class="usecase-body">
+            <h3 class="usecase-title">Shopping and brands</h3>
+            <p class="usecase-text">Tell brands what you buy and why you picked it.</p>
+          </div>
+        </article>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <article class="usecase-card">
+          <div class="usecase-media">
+            <img src="assets/usecase-employee-engagement.jpg" alt="A laptop on a bright desk">
+          </div>
+          <div class="usecase-body">
+            <h3 class="usecase-title">Everyday technology</h3>
+            <p class="usecase-text">Share the apps, sites and devices you actually use.</p>
+          </div>
+        </article>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <article class="usecase-card">
+          <div class="usecase-media">
+            <img src="assets/usecase-market-research.jpg" alt="A glowing lightbulb">
+          </div>
+          <div class="usecase-body">
+            <h3 class="usecase-title">New ideas</h3>
+            <p class="usecase-text">See products before they launch and say what you would change.</p>
+          </div>
+        </article>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <article class="usecase-card">
+          <div class="usecase-media">
+            <img src="assets/usecase-education.jpg" alt="A graduation cap on a stack of books">
+          </div>
+          <div class="usecase-body">
+            <h3 class="usecase-title">Learning and study</h3>
+            <p class="usecase-text">Answer questions about courses, study and everyday learning.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ---- impact ---- -->
+<section class="impact-section">
+  <div class="container">
+    <div class="section-head text-center" data-anim="mask" data-anim-stagger="0.12" data-anim-group>
+      <span class="eyebrow">OUR COMMUNITY</span>
+      <h2 class="section-title">Thousands of members are already earning</h2>
+      <p class="section-sub">Every survey you finish adds points to your balance. Here is what that comes to across the panel so far.</p>
+    </div>
+
+    <ul class="row g-4 stats-row list-unstyled mb-0" data-anim="zoom" data-anim-stagger="0.12" data-anim-group>
+      <li class="col-12 col-md-4">
+        <article class="stat stat--members">
+          <img src="assets/icon-users.svg" alt="" class="stat-icon">
+          <strong class="stat-value" data-count>55K+</strong>
+          <span class="stat-label">Members taking part in surveys</span>
+        </article>
+      </li>
+      <li class="col-12 col-md-4">
+        <article class="stat stat--surveys">
+          <img src="assets/icon-surveys.svg" alt="" class="stat-icon">
+          <strong class="stat-value" data-count>500K+</strong>
+          <span class="stat-label">Surveys completed</span>
+        </article>
+      </li>
+      <li class="col-12 col-md-4">
+        <article class="stat stat--free">
+          <img src="assets/icon-uptime.svg" alt="" class="stat-icon">
+          <strong class="stat-value" data-count>100%</strong>
+          <span class="stat-label">Free to take part in surveys in your spare time</span>
+        </article>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ---- testimonials ---- -->
+<section class="testimonials-section" id="testimonials">
+  <div class="container">
+    <div class="section-head text-center" data-anim="mask" data-anim-stagger="0.12" data-anim-group>
+      <span class="eyebrow">WHAT OUR MEMBERS SAY</span>
+      <h2 class="section-title">Real people. <span class="text-accent">Real rewards.</span></h2>
+      <p class="section-sub">
+        Thousands of members answer a few surveys a week and turn the points<br>
+        into vouchers and cash. Here is how it has gone for some of them.
+      </p>
+    </div>
+
+    <div class="testimonial-track" data-anim="mask" data-anim-stagger="0.12" data-anim-group id="testimonialTrack">
+      <article class="testimonial-card">
+        <p class="stars" aria-label="Rated 5 out of 5">★★★★★</p>
+        <blockquote class="testimonial-quote">I fill one in on the train home most evenings. Cashed out for the first time after about six weeks — the voucher landed in my inbox three days later.</blockquote>
+
+        <div class="testimonial-person">
+          <img src="assets/testimonial-sophia.jpg" alt="" class="testimonial-avatar" style="object-position:52% 14%">
+          <div>
+            <p class="person-name">Sophia</p>
+          </div>
+        </div>
+
+        <span class="redeemed-chip">
+          <svg class="redeemed-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.27 24c-.88 0-1.36-.2-1.62-.36-.36-.21-1.02-.75-1.62-2.33A27.06 27.06 0 01.49 12c.02-3.66.59-6.76 1.54-9.3C2.63 1.1 3.29.56 3.65.35 3.91.21 4.39 0 5.27 0c.33 0 .72.03 1.18.1a26.1 26.1 0 018.7 3.3h.01a26.4 26.4 0 017.16 6.01c1.06 1.32 1.19 2.17 1.19 2.59 0 .42-.13 1.27-1.19 2.59a26.4 26.4 0 01-7.16 6h-.01a26.03 26.03 0 01-8.7 3.3c-.46.08-.85.11-1.18.11z" fill="#FF6900"/></svg>
+          Redeemed a €25 Zalando card
+        </span>
+      </article>
+
+      <article class="testimonial-card">
+        <p class="stars" aria-label="Rated 5 out of 5">★★★★★</p>
+        <blockquote class="testimonial-quote">Honestly did not expect much, but the points add up quicker than I thought. Two payouts so far and both went through without any fuss.</blockquote>
+
+        <div class="testimonial-person">
+          <img src="assets/portrait-daniel.jpg" alt="" class="testimonial-avatar" style="object-position:50% 16%">
+          <div>
+            <p class="person-name">Thomas</p>
+          </div>
+        </div>
+
+        <span class="redeemed-chip">
+          <svg class="redeemed-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.016 19.198h-4.2a.562.562 0 0 1-.555-.65L5.093.584A.692.692 0 0 1 5.776 0h7.222c3.417 0 5.904 2.488 5.846 5.5-.006.25-.027.5-.066.747A6.794 6.794 0 0 1 12.071 12H8.743a.69.69 0 0 0-.682.583l-.325 2.056-.013.083-.692 4.39-.015.087zM19.79 6.142c-.01.087-.01.175-.023.261a7.76 7.76 0 0 1-7.695 6.598H9.007l-.283 1.795-.013.083-.692 4.39-.134.843-.014.088H6.86l-.497 3.15a.562.562 0 0 0 .555.65h3.612c.34 0 .63-.249.683-.585l.952-6.031a.692.692 0 0 1 .683-.584h2.126a6.793 6.793 0 0 0 6.707-5.752c.306-1.95-.466-3.744-1.89-4.906z" fill="#003087"/></svg>
+          Redeemed €40 to PayPal
+        </span>
+      </article>
+
+      <article class="testimonial-card">
+        <p class="stars" aria-label="Rated 5 out of 5">★★★★★</p>
+        <blockquote class="testimonial-quote">The surveys are short, which is what matters to me. Some are about food shopping, some about apps I use anyway. Nothing feels like a chore.</blockquote>
+
+        <div class="testimonial-person">
+          <img src="assets/portrait-olivia.jpg" alt="" class="testimonial-avatar" style="object-position:46% 14%">
+          <div>
+            <p class="person-name">Claire</p>
+          </div>
+        </div>
+
+        <span class="redeemed-chip">
+          <svg class="redeemed-mark redeemed-mark--ikea" viewBox="0 0 24 24" aria-hidden="true"><path d="M0 7.2v9.6h24V7.2H0zm12.002 9.12C5.308 16.32.48 14.36.48 12s4.831-4.32 11.522-4.32c6.69 0 11.518 1.96 11.518 4.32s-4.824 4.32-11.518 4.32zm-.225-6.062h4.176v.964c-.103-.047-.203-.047-.306-.047h-1.758v.46h1.689v.732h-1.689v.457h1.758c.103 0 .203 0 .306-.05v.967h-4.176c.052-.101.052-.198.052-.299V10.56c0-.101 0-.198-.052-.302zm-7.076.302v2.881c0 .101 0 .198.052.299H2.4c.052-.101.052-.198.052-.299V10.56c0-.101 0-.198-.052-.299h2.353c-.052.101-.052.198-.052.299zm6.447 2.881c.076.107.158.208.255.299H8.805c0-.101-.1-.306-.21-.467-.11-.161-.705-1.044-.705-1.044v1.212c0 .101 0 .198.052.299H5.778c.052-.101.052-.198.052-.299V10.56c0-.101 0-.198-.052-.299h2.164c-.052.101-.052.198-.052.299v1.259s.691-.88.85-1.085c.12-.154.268-.373.268-.473h2.257c-.155.101-.327.282-.468.45l-.826.984s1.039 1.548 1.177 1.746zm10.546-3.005a.178.178 0 0 0-.175-.178h-.21v.551h.083v-.195h.12l.11.195h.093l-.12-.212a.184.184 0 0 0 .099-.161zm-.189.101h-.114v-.191h.124c.055 0 .093.047.093.101 0 .053-.048.093-.103.09zm-.021-.457h-.031a.444.444 0 0 0-.437.457c0 .007 0 .017-.003.023a.466.466 0 0 0 .482.447.464.464 0 0 0 .458-.47v-.017a.454.454 0 0 0-.469-.44zm0 .823a.372.372 0 0 1-.375-.366v-.027a.357.357 0 0 1 .375-.339c.206 0 .375.165.375.366s-.168.366-.375.366zm-.877-.339c-.038-.101-.093-.198-.065-.299h-3.017c.014.101-.024.198-.062.299l-1.07 2.881a.852.852 0 0 1-.162.299h1.785c-.014-.101.024-.198.058-.299.034-.101.072-.198.072-.198l.021-.054h1.304l.021.05c.048.118.083.198.083.198.041.101.079.198.069.299h2.263a.837.837 0 0 1-.169-.299 690.277 690.277 0 0 0-1.131-2.877zm-2.167 1.893c.155-.42.289-.772.299-.806.028-.074.048-.151.062-.228.017.077.041.154.069.228l.316.806h-.746z" fill="#0058A3"/></svg>
+          Redeemed a €30 IKEA card
+        </span>
+      </article>
+    </div>
+
+    <!-- filled in by main.js, one per review. only does anything where the
+         track swipes - above 992 the three sit side by side. -->
+    <div class="testimonial-dots" id="testimonialDots" role="group" aria-label="Choose a review"></div>
+
+  </div>
+</section>
+
+<!-- ---- FAQ ---- -->
+<section class="faq-section" id="faq">
+  <div class="container">
+    <div class="section-head text-center" data-anim="mask" data-anim-stagger="0.12" data-anim-group>
+      <span class="eyebrow">FAQ</span>
+      <h2 class="section-title">Questions and answers</h2>
+      <p class="section-sub">Everything you need to know before you start. Still stuck? Our support team is a message away.</p>
+    </div>
+
+    <div class="faq-list" data-anim="up" data-anim-stagger="0.07" data-anim-group>
+      <details class="faq-item">
+        <summary class="faq-q">
+          Does it really work?
+          <span class="faq-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="faq-a">
+          <p>Yes. Take short surveys from trusted partners and earn points for every survey you complete successfully. Exchange those points for gift cards and the other rewards shown on this page.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          What do I need to do to start earning rewards?
+          <span class="faq-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="faq-a">
+          <p>Create a free account, complete your profile, and start answering the surveys available to you. The more you take part, the faster your points add up.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          Where will I receive survey invitations?
+          <span class="faq-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="faq-a">
+          <p>Invitations arrive by email — do check your junk or spam folder in case ours lands there. Surveys are also available here on the Gavenze website.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          How often will I be invited to take surveys?
+          <span class="faq-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="faq-a">
+          <p>We share surveys as often as we can, and as soon as we have one for you we send the link straight over. Check your inbox daily, and your junk or spam folder too in case our email ends up there.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          What are the surveys about?
+          <span class="faq-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="faq-a">
+          <p>Topics vary widely — motoring, travel and leisure, food, drink and plenty more.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          What kinds of rewards can I get?
+          <span class="faq-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="faq-a">
+          <p>Depending on how many points you have collected, you can exchange them for a range of rewards. Among them you will find PayPal, Virtual Visa, and vouchers and gift cards for brands such as Adidas, Google Play, IKEA and H&amp;M, among many others.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">
+          How long does it take for my reward to arrive?
+          <span class="faq-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="faq-a">
+          <p>Once you have exchanged your points for a reward, we need a few days to check your request manually and send the reward to you by email.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ---- closing CTA ---- -->
+<section class="cta-section">
+  <div class="cta-band">
+    <img src="assets/cta-waves.svg" alt="" class="cta-shape">
+    <div class="container cta-inner text-center">
+      <h2 class="cta-title">Ready to start earning?</h2>
+      <p class="cta-text">
+        Join thousands of members turning a few spare minutes into gift cards and cash.<br>
+        Free to join, and we never ask for your bank details.
+      </p>
+      <a href="signup.html" class="btn btn-white-cta btn-lg-cta">Get started for free <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ---- footer ---- -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-row">
+
+      <div class="footer-brand">
+        <div class="brand-lockup footer-lockup">
+          <img src="assets/logo-mark.png" alt="" class="brand-mark">
+          <span class="brand-name">Gavenze</span>
+        </div>
+        <p class="footer-tagline">Share your opinion. Earn rewards.</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer">
+        <ul class="list-unstyled mb-0">
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#rewards">Rewards</a></li>
+          <li><a href="#faq">Questions and answers</a></li>
+          <li><a href="terms-conditions.html">Terms and conditions</a></li>
+          <li><a href="privacy-policy.html">Privacy policy</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-company">
+        <p class="footer-company-line">Gavenze is a brand by</p>
+        <p class="footer-company-name">Main Frame Ltd</p>
+        <p class="footer-company-year">&copy; 2026 Gavenze</p>
+      </div>
+
+    </div>
+  </div>
+</footer>
+
+<button type="button" class="to-top" id="toTop" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+    <path d="M10 16V4.8M10 4.2 4.6 9.6M10 4.2l5.4 5.4" stroke="currentColor" stroke-width="1.9"
+          stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/animations.js"></script>
+</body>
+</html>

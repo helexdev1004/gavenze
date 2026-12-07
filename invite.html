@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invite a friend — Gavenze</title>
+<meta name="description" content="Share your Gavenze link. When someone joins through it and finishes three surveys, you earn a euro.">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="assets/logo-mark.png">
+<!-- what a link to this page looks like when it is pasted somewhere.
+     title and description are taken from the two tags above rather than
+     written again, so they cannot drift apart. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gavenze">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://helexdev1004.github.io/gavenze/invite.html">
+<meta property="og:title" content="Invite a friend — Gavenze">
+<meta property="og:description" content="Share your Gavenze link. When someone joins through it and finishes three surveys, you earn a euro.">
+<meta property="og:image" content="https://helexdev1004.github.io/gavenze/assets/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gavenze - answer surveys, earn points, exchange them for rewards">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Invite a friend — Gavenze">
+<meta name="twitter:description" content="Share your Gavenze link. When someone joins through it and finishes three surveys, you earn a euro.">
+<meta name="twitter:image" content="https://helexdev1004.github.io/gavenze/assets/og-card.jpg">
+<link rel="canonical" href="https://helexdev1004.github.io/gavenze/invite.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/app.css">
+<script>
+  /* hide what's about to animate before anything paints. animations.js drops
+     the class as soon as it takes over; the timeout is the failsafe for when
+     it never does (blocked CDN, script error) so the page still renders. */
+  (function () {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var root = document.documentElement;
+    root.classList.add('sd-anim');
+    window.setTimeout(function () {
+      if (!root.classList.contains('sd-anim-ready')) root.classList.remove('sd-anim');
+    }, 2500);
+  })();
+</script>
+</head>
+<body class="app-body">
+
+<a class="skip-link" href="#main">Skip to the main content</a>
+
+<!-- Icon sprite. Geometry from Lucide 0.544 (ISC licence).
+     Inlined rather than fetched - one sprite, no extra request, no flash of
+     missing icons.
+
+     No stroke-width in here on purpose: it's set in css/app.css, heavier for
+     the small sizes, because one weight in a 24-unit box can't serve 14px to
+     26px. stroke-width is inherited in SVG so a value on the <svg> reaches
+     into the shadow tree <use> builds - but only while no shape carries the
+     attribute itself.
+
+     Eight of these have a second shape filled with --ic-2 for the coloured
+     tiles. Elsewhere --ic-2 is unset and resolves to transparent. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" stroke="var(--ic-1,currentColor)" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="var(--ic-1,currentColor)" /></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" stroke="var(--ic-1,currentColor)" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" stroke="var(--ic-1,currentColor)" /></symbol>
+  <symbol id="i-invite" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4" fill="var(--ic-2,transparent)" stroke="none" /><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" stroke="var(--ic-1,currentColor)" /><circle cx="9" cy="7" r="4" stroke="var(--ic-1,currentColor)" /><line x1="19" x2="19" y1="8" y2="14" stroke="var(--ic-1,currentColor)" /><line x1="22" x2="16" y1="11" y2="11" stroke="var(--ic-1,currentColor)" /></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4" fill="var(--ic-2,transparent)" stroke="none" /><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" stroke="var(--ic-1,currentColor)" /><circle cx="12" cy="7" r="4" stroke="var(--ic-1,currentColor)" /></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0" stroke="var(--ic-1,currentColor)" /><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" stroke="var(--ic-1,currentColor)" /></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" fill="var(--ic-2,transparent)" stroke="none" /><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" stroke="var(--ic-1,currentColor)" /><path d="M14 2v4a2 2 0 0 0 2 2h4" stroke="var(--ic-1,currentColor)" /><path d="M10 9H8" stroke="var(--ic-1,currentColor)" /><path d="M16 13H8" stroke="var(--ic-1,currentColor)" /><path d="M16 17H8" stroke="var(--ic-1,currentColor)" /></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v6l4 2" stroke="var(--ic-1,currentColor)" /><circle cx="12" cy="12" r="10" stroke="var(--ic-1,currentColor)" /></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" stroke="var(--ic-1,currentColor)" /></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" fill="var(--ic-2,transparent)" stroke="none" /><circle cx="12" cy="12" r="10" stroke="var(--ic-1,currentColor)" /><path d="m9 12 2 2 4-4" stroke="var(--ic-1,currentColor)" /></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" stroke="var(--ic-1,currentColor)" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" stroke="var(--ic-1,currentColor)" /></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" stroke="var(--ic-1,currentColor)" /><path d="m21.854 2.147-10.94 10.939" stroke="var(--ic-1,currentColor)" /></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1" fill="var(--ic-2,transparent)" stroke="none" /><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" fill="var(--ic-2,transparent)" stroke="none" /><rect x="3" y="8" width="18" height="4" rx="1" stroke="var(--ic-1,currentColor)" /><path d="M12 8v13" stroke="var(--ic-1,currentColor)" /><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" stroke="var(--ic-1,currentColor)" /><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" stroke="var(--ic-1,currentColor)" /></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2" fill="var(--ic-2,transparent)" stroke="none" /><rect width="20" height="14" x="2" y="5" rx="2" stroke="var(--ic-1,currentColor)" /><line x1="2" x2="22" y1="10" y2="10" stroke="var(--ic-1,currentColor)" /></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2" fill="var(--ic-2,transparent)" stroke="none" /><rect width="20" height="12" x="2" y="6" rx="2" stroke="var(--ic-1,currentColor)" /><circle cx="12" cy="12" r="2" stroke="var(--ic-1,currentColor)" /><path d="M6 12h.01M18 12h.01" stroke="var(--ic-1,currentColor)" /></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h6v6" stroke="var(--ic-1,currentColor)" /><path d="m22 7-8.5 8.5-5-5L2 17" stroke="var(--ic-1,currentColor)" /></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" stroke="var(--ic-1,currentColor)" /></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" stroke="var(--ic-1,currentColor)" /></symbol>
+  <symbol id="i-chev-d" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" stroke="var(--ic-1,currentColor)" /></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke="var(--ic-1,currentColor)" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" stroke="var(--ic-1,currentColor)" /><path d="M12 17h.01" stroke="var(--ic-1,currentColor)" /></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="m16 17 5-5-5-5" stroke="var(--ic-1,currentColor)" /><path d="M21 12H9" stroke="var(--ic-1,currentColor)" /><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" stroke="var(--ic-1,currentColor)" /></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" fill="var(--ic-2,transparent)" stroke="none" /><polyline points="22 12 16 12 14 15 10 15 8 12 2 12" stroke="var(--ic-1,currentColor)" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" stroke="var(--ic-1,currentColor)" /></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" stroke="var(--ic-1,currentColor)" /><path d="m15 5 4 4" stroke="var(--ic-1,currentColor)" /></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 11v6" fill="var(--ic-2,transparent)" stroke="none" /><path d="M10 11v6" stroke="var(--ic-1,currentColor)" /><path d="M14 11v6" stroke="var(--ic-1,currentColor)" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" stroke="var(--ic-1,currentColor)" /><path d="M3 6h18" stroke="var(--ic-1,currentColor)" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="var(--ic-1,currentColor)" /></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" stroke="var(--ic-1,currentColor)" /><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8" stroke="var(--ic-1,currentColor)" /></symbol>
+</defs></svg>
+
+<!-- ---- app bar ---- -->
+<header class="site-header" id="siteHeader">
+  <div class="container">
+    <nav class="navbar navbar-expand-lg p-0">
+      <a class="navbar-brand brand-lockup p-0 m-0" href="dashboard.html">
+        <img src="assets/logo-mark.png" alt="" class="brand-mark">
+        <span class="brand-name">Gavenze</span>
+      </a>
+
+      <!-- before the toggler in the document so these stay on the top row with
+           the brand on a phone instead of vanishing into the collapsed menu.
+           the order utility puts them back on the right once it expands. -->
+      <div class="app-actions order-lg-3">
+        <button type="button" class="icon-btn" aria-label="Notifications">
+          <svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-bell"/></svg>
+          <span class="dot" aria-hidden="true"></span>
+        </button>
+        <div class="dropdown">
+          <button type="button" class="account-btn" data-bs-toggle="dropdown" data-bs-offset="0,14" aria-expanded="false" aria-label="Your account">
+            <span class="avatar" aria-hidden="true">AC</span>
+            <svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chev-d"/></svg>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end account-menu">
+            <div class="who">
+              <span class="avatar" aria-hidden="true">AC</span>
+              <span>
+                <strong>Alex Carter</strong>
+                <span>alex.carter@example.com</span>
+              </span>
+            </div>
+            <a class="menu-item" href="profile.html"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-user"/></svg>My profile</a>
+            <a class="menu-item" href="wallet.html"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wallet"/></svg>My wallet</a>
+            <a class="menu-item" href="index.html#faq"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-help"/></svg>Help</a>
+            <hr class="menu-rule">
+            <a class="menu-item is-out" href="signin.html"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg>Log out</a>
+          </div>
+        </div>
+      </div>
+
+      <button class="navbar-toggler order-lg-3" type="button" data-bs-toggle="collapse" data-bs-target="#primaryNav"
+              aria-controls="primaryNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse order-lg-2" id="primaryNav">
+        <ul class="navbar-nav primary-nav mx-auto">
+          <li class="nav-item"><a class="nav-link" href="dashboard.html"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-home"/></svg>Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="wallet.html"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wallet"/></svg>Wallet</a></li>
+          <li class="nav-item"><a class="nav-link active" href="invite.html"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-invite"/></svg>Invite</a></li>
+          <li class="nav-item"><a class="nav-link" href="profile.html"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-user"/></svg>Profile</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="app-main">
+  <div class="container screen">
+
+    <div class="screen-head" data-anim="up">
+      <h1 class="screen-title">Invite a friend</h1>
+      <p class="screen-sub">Everyone you bring who stays is worth 25 points to you.</p>
+    </div>
+
+    <section class="panel balance-hero" data-anim="up" data-anim-delay="0.08" style="flex-direction:column;align-items:stretch;gap:0">
+      <span class="balance-label">Your invitation link</span>
+      <h2 style="color:var(--white);font-size:27px;margin-top:8px;max-width:560px">
+        Share Gavenze with your friends
+      </h2>
+      <p style="color:rgba(255,255,255,.86);font-size:14.5px;line-height:1.7;margin-top:10px;max-width:560px">
+        Once someone joins through your link and completes 3 surveys, you earn
+        25 points for that person. Profiling surveys do not count toward the three.
+      </p>
+
+      <div class="linkbox" style="max-width:560px">
+        <code id="inviteLink">https://gavenze.com/signup?ref=K7M2QX</code>
+        <button class="copy-btn" type="button" data-copy="inviteLink">
+          <svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-copy"/></svg>
+          <span data-copy-label>Copy</span>
+        </button>
+      </div>
+
+      <div class="balance-actions" style="margin-top:18px">
+        <a href="mailto:?subject=Get%2025%20points%20to%20start%20on%20Gavenze&body=I%27ve%20been%20answering%20surveys%20on%20Gavenze%20and%20getting%20paid%20in%20points.%0A%0ASign%20up%20with%20my%20link%20and%20you%20start%20with%2025%20points%3A%0Ahttps%3A%2F%2Fgavenze.com%2Fsignup%3Fref%3DK7M2QX%0A%0ASurveys%20pay%205%20to%2030%20points%20and%20275%20points%20gets%20you%20a%20gift%20card%2C%20PayPal%20or%20a%20virtual%20Visa." class="btn btn-white-cta btn-lg-cta">
+          <svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-send"/></svg>Send to a friend
+        </a>
+      </div>
+    </section>
+
+    <div class="bento" style="margin-top:18px" data-anim="up" data-anim-delay="0.14" data-anim-stagger="0.07" data-anim-group>
+      <article class="panel stat third">
+        <span class="stat-label">Invited</span>
+        <span class="stat-value" data-count="3">3</span>
+        <span class="stat-note">Friends who signed up through your link</span>
+      </article>
+      <article class="panel stat third">
+        <span class="stat-label">Qualified</span>
+        <span class="stat-value" data-count="1">1</span>
+        <span class="stat-note">Those who finished their 3 surveys</span>
+      </article>
+      <article class="panel stat third">
+        <span class="stat-label">Earned</span>
+        <span class="stat-value"><span data-count="25">25</span><span class="unit">points</span></span>
+        <span class="stat-note">Paid into the same balance</span>
+      </article>
+    </div>
+
+    <section class="section-block">
+      <div class="block-head">
+        <h2 class="block-title">How it works</h2>
+      </div>
+
+      <!-- same route the homepage uses for its three steps, markers and rail. one
+           pattern for "here is a sequence" across both halves of the site. -->
+      <ol class="steps list-unstyled" style="margin:0" data-anim="up" data-anim-stagger="0.1" data-anim-group>
+        <li class="step">
+          <span class="step-num">1</span>
+          <div class="step-body">
+            <h3 class="step-title">Share your link</h3>
+            <p class="step-text">Copy it, or use the button above to send it in whatever app you already use.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num">2</span>
+          <div class="step-body">
+            <h3 class="step-title">They join and answer</h3>
+            <p class="step-text">Your friend signs up through the link and completes 3 surveys. Profiling surveys do not count toward the three.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num">3</span>
+          <div class="step-body">
+            <h3 class="step-title">You earn 25 points</h3>
+            <p class="step-text">For each person who gets there, paid into your balance alongside your own work.</p>
+          </div>
+        </li>
+      </ol>
+
+      <p class="fineprint">Referral earnings follow the same payout rules as the rest of your balance.</p>
+    </section>
+
+    <section class="section-block" data-anim="up">
+      <div class="block-head">
+        <h2 class="block-title">Friends who joined</h2>
+        <span class="block-note">3 friends</span>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="data-table">
+            <caption class="visually-hidden">Everyone who signed up through your link, how far through their three surveys they are, and what each has earned you.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Username</th>
+                <th scope="col">Joined</th>
+                <th scope="col">Surveys taken</th>
+                <th scope="col" class="cell-end">Your bonus</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="who"><span class="avatar" aria-hidden="true">RG</span>rgarnen<span aria-label=", last five characters hidden">&ast;&ast;&ast;&ast;&ast;</span></span></td>
+                <td>22 September 2026</td>
+                <td><span class="tag is-good">3 of 3</span></td>
+                <td class="cell-end">25 <span class="unit">points</span></td>
+              </tr>
+              <tr>
+                <td><span class="who"><span class="avatar" aria-hidden="true">ML</span>mlopez<span aria-label=", last five characters hidden">&ast;&ast;&ast;&ast;&ast;</span></span></td>
+                <td>19 September 2026</td>
+                <td><span class="tag is-wait">2 of 3</span></td>
+                <td class="cell-end">0 <span class="unit">points</span></td>
+              </tr>
+              <tr>
+                <td><span class="who"><span class="avatar" aria-hidden="true">KD</span>kdeboer<span aria-label=", last five characters hidden">&ast;&ast;&ast;&ast;&ast;</span></span></td>
+                <td>15 September 2026</td>
+                <td><span class="tag is-wait">0 of 3</span></td>
+                <td class="cell-end">0 <span class="unit">points</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="app-footer">
+  <div class="container app-footer-inner">
+    <a class="brand-lockup" href="index.html">
+      <img src="assets/logo-mark.png" alt="" class="brand-mark">
+      <span class="brand-name">Gavenze</span>
+    </a>
+    <nav class="app-footer-nav" aria-label="Footer">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#faq">Help</a>
+      <a href="terms-conditions.html">Terms</a>
+      <a href="privacy-policy.html">Privacy</a>
+      <a href="mailto:support@gavenze.com">Contact</a>
+    </nav>
+    <p class="app-footer-copy">
+      &copy; 2026 Gavenze &mdash; a brand by Main Frame Ltd, registered in Sofia, Bulgaria.
+    </p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

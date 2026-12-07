@@ -1,0 +1,1748 @@
+/* Gavenze - shared styles
+
+   Three colours: black, red, white. The red is #CE332C, sampled straight out
+   of the logo artwork. Red is the accent and nothing else - it marks the one
+   thing to press, the links and the live state. Everything carrying the page
+   is black, white or a true grey, which is why the greys here have no cast of
+   their own. */
+
+:root{
+  --ink:#17191E;
+  --red:#CE332C;
+  --red-deep:#A8251F;
+
+  /* The brand red works as a solid button face unmodified: white on #CE332C
+     is 5.08:1, past the 4.5 a 16px label needs. The blue it replaces did not
+     and had to be taken down two steps first. */
+  --red-btn:#CE332C;
+  --red-btn-hover:#A8251F;
+  --tint:#FBEAE9;
+  --bg-soft:#F8F8F9;
+  --body:#5C5B5E;
+  --border:#E4E5E8;
+  --white:#fff;
+
+  --shadow-soft:0 12px 40px rgba(18,18,20,.08);
+  --shadow-card:0 6px 24px rgba(18,18,20,.06);
+  --shadow-float:0 18px 50px rgba(18,18,20,.14);
+
+  --r-card:22px;
+  --r-media:26px;
+  --r-btn:14px;
+}
+
+*,
+*::before,
+*::after{ box-sizing:border-box; }
+
+/* anchor jumps glide; [id]{scroll-margin-top} below keeps them off the sticky header */
+html{ scroll-behavior:smooth; }
+
+body{
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  color:var(--ink);
+  background:var(--white);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+img{ max-width:100%; }
+
+h1,h2,h3,h4{
+  font-weight:800;
+  letter-spacing:-.02em;
+  color:var(--ink);
+  margin:0;
+}
+
+p{ margin:0; }
+
+a{ text-decoration:none; }
+
+.container{
+  max-width:1220px;
+  padding-inline:24px;
+}
+
+/* The first thing in the tab order on every page, and invisible until it has
+   focus. Without it a keyboard or screen reader user walks the brand, four
+   nav links, the bell and the account menu before reaching the page itself,
+   on every page.
+
+   Moved into view with top rather than hidden with display:none or
+   visibility:hidden, because neither of those is focusable - the link has to
+   be in the tab order while it is out of sight for any of this to work. */
+.skip-link{
+  position:fixed;
+  top:-100px;
+  left:16px;
+  z-index:2000;
+  padding:12px 20px;
+  border-radius:0 0 12px 12px;
+  background:var(--red-btn);
+  color:var(--white);
+  font-size:14.5px;
+  font-weight:600;
+  box-shadow:0 10px 30px -8px rgba(194,31,23,.7);
+  transition:top .18s ease;
+}
+
+.skip-link:focus{ top:0; color:var(--white); outline:2px solid #fff; outline-offset:-5px; }
+
+/* ---- shared components ---- */
+
+.eyebrow{
+  display:inline-block;
+  background:var(--tint);
+  color:var(--red);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  padding:7px 16px;
+  border-radius:100px;
+  line-height:1.2;
+}
+
+.section-head{
+  max-width:760px;
+  margin:0 auto 56px;
+}
+
+.section-title{
+  font-size:44px;
+  line-height:1.15;
+  margin-top:20px;
+}
+
+.section-sub{
+  color:var(--body);
+  font-size:16px;
+  line-height:1.7;
+  margin-top:16px;
+}
+
+.arrow{
+  display:inline-block;
+  font-size:1.05em;
+  line-height:1;
+  transform:translateY(1px);
+  transition:transform .2s ease;
+}
+
+.btn{
+  --bs-btn-focus-box-shadow:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  font-weight:600;
+  font-size:15px;
+  border-radius:var(--r-btn);
+  border:1px solid transparent;
+  padding:12px 22px;
+  transition:background-color .2s ease, color .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.btn:focus-visible{
+  outline:3px solid rgba(234,35,26,.35);
+  outline-offset:2px;
+}
+
+.btn-brand{
+  background:var(--red-btn);
+  color:var(--white);
+  box-shadow:0 8px 22px rgba(194,31,23,.28);
+}
+
+/* darker on hover, not lighter. the old hover was --red-deep, which is
+   brighter than the new face - pointing at the button would have lifted it back
+   toward the colour we just took it off. */
+.btn-brand:hover{
+  background:var(--red-btn-hover);
+  color:var(--white);
+  box-shadow:0 10px 26px rgba(158,26,20,.34);
+}
+
+.btn-brand:hover .arrow{ transform:translate(3px,1px); }
+
+.btn-ghost{
+  background:var(--white);
+  color:var(--ink);
+  border-color:var(--border);
+  box-shadow:var(--shadow-card);
+}
+
+.btn-ghost:hover{
+  color:var(--red);
+  border-color:#F2C7C5;
+}
+
+.btn-white-cta{
+  background:var(--white);
+  color:var(--red);
+  box-shadow:0 14px 34px rgba(40,38,38,.18);
+}
+
+.btn-white-cta:hover{
+  background:var(--white);
+  color:var(--red-deep);
+}
+
+.btn-white-cta:hover .arrow{ transform:translate(3px,1px); }
+
+.btn-lg-cta{
+  height:56px;
+  padding-inline:28px;
+  font-size:15.5px;
+  border-radius:16px;
+}
+
+.text-accent{ color:var(--red-deep); }
+
+/* ---- header ---- */
+
+/* Frosted, and tinted rather than white.
+
+   Opacity has to stay low enough for the blur to have something to do. At .88
+   the bar was near solid and the backdrop-filter was doing nothing you could
+   see while still costing.
+
+   Tint is the page's cool white, not #fff. Pure white over a page whose every
+   surface is faintly blue reads as a separate sheet laid on top. */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:1030;
+  background:rgba(249,248,248,.68);
+  backdrop-filter:saturate(190%) blur(20px);
+  -webkit-backdrop-filter:saturate(190%) blur(20px);
+  transition:box-shadow .25s ease, background-color .25s ease;
+}
+
+.site-header.is-stuck{
+  background:rgba(250,250,250,.80);
+  /* tight and blue-cast, not a grey halo - reads as the bar sitting just above
+     the page rather than floating over it */
+  box-shadow:0 8px 28px -10px rgba(135,26,21,.22);
+}
+
+/* hairline under the bar, faded out at both ends. a full-width rule cuts the
+   page in two. drawn as a pseudo-element so it can carry a gradient and so
+   there's no 1px of layout to animate. */
+.site-header::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:1px;
+  background:linear-gradient(90deg,
+    rgba(229,148,145,0) 0%,
+    rgba(229,148,145,.5) 16%,
+    rgba(229,148,145,.5) 84%,
+    rgba(229,148,145,0) 100%);
+  opacity:0;
+  transition:opacity .25s ease;
+  pointer-events:none;
+}
+
+.site-header.is-stuck::after{ opacity:1; }
+
+/* with the menu open the bar is a panel, not a bar, and you shouldn't see the
+   page through a panel. glass is right for a 76px strip and wrong for half a
+   screen. browsers without :has() keep the translucent one, which the blur
+   already makes legible. */
+.site-header:has(#primaryNav.show){
+  background:rgba(249,252,255,.97);
+}
+
+.site-header .navbar{ min-height:76px; }
+
+/* anchored sections would land under the sticky bar */
+[id]{ scroll-margin-top:96px; }
+
+.brand-lockup{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+
+.brand-mark{
+  width:30px;
+  height:30px;
+  display:block;
+  flex:none;
+}
+
+.brand-name{
+  font-size:19px;
+  font-weight:700;
+  letter-spacing:-.025em;
+  color:var(--ink);
+  line-height:1;
+}
+
+/* One sliding indicator for the whole menu. Five separate underlines fading in
+   and out don't connect to each other; one pill travelling from the link you
+   left to the one you're on makes the menu read as a single control. */
+.primary-nav{
+  position:relative;
+  gap:4px;
+}
+
+.primary-nav .nav-link{
+  position:relative;
+  z-index:1;
+  color:var(--body);
+  font-size:14.5px;
+  font-weight:500;
+  padding:9px 15px;
+  border-radius:11px;
+  transition:color .2s ease;
+}
+
+.primary-nav .nav-link:hover,
+.primary-nav .nav-link:focus-visible{ color:var(--ink); }
+
+/* .active is set by main.js */
+.primary-nav .nav-link.active{
+  color:var(--ink);
+  font-weight:600;
+}
+
+/* Built by main.js so a no-script page gets no stray element. Sized and placed
+   from whichever link it's following - this is only how it looks and travels.
+
+   transform for position, width for size, rather than animating left/right:
+   one compositor property and one layout one instead of two layout ones. */
+.nav-pill{
+  position:absolute;
+  top:0;
+  left:0;
+  border-radius:11px;
+  background:rgba(234,35,26,.10);
+  opacity:0;
+  pointer-events:none;
+  z-index:0;
+  transition:transform .34s cubic-bezier(.22,.8,.3,1),
+             width .34s cubic-bezier(.22,.8,.3,1),
+             opacity .2s ease;
+}
+
+/* first placement must not animate or the pill flies in from the corner on
+   load. the class goes on once it's been put somewhere. */
+.primary-nav:not(.pill-ready) .nav-pill{ transition:none; }
+
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:26px;
+}
+
+.login-link{
+  color:var(--ink);
+  font-size:14.5px;
+  font-weight:500;
+}
+
+.login-link:hover{ color:var(--red); }
+
+.btn-nav-cta{
+  height:44px;
+  padding-inline:20px;
+  font-size:14px;
+  border-radius:12px;
+}
+
+.navbar-toggler{
+  border-color:var(--border);
+  padding:6px 10px;
+}
+
+.navbar-toggler:focus{ box-shadow:none; }
+
+/* ---- hero ---- */
+
+.hero-section{
+  position:relative;
+  min-height:660px;
+  display:flex;
+  align-items:center;
+  padding:80px 0 84px;
+  background:
+    url("../assets/hero-wave-bg.svg") center / cover no-repeat,
+    linear-gradient(180deg,#F6F5F5 0%,#FBFAFA 100%);
+  overflow:hidden;
+}
+
+/* soft wash to lift the copy off the wave. no edge of its own, it only
+   brightens what's behind the text, so nothing reads as a panel. */
+.hero-section::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  bottom:0;
+  width:58%;
+  background:radial-gradient(72% 64% at 32% 50%, rgba(255,255,255,.8) 0%, rgba(255,255,255,.46) 48%, rgba(255,255,255,0) 80%);
+  z-index:0;
+  pointer-events:none;
+}
+
+.hero-row{
+  display:flex;
+  align-items:center;
+  gap:44px;
+}
+
+.hero-copy-col{
+  position:relative;
+  z-index:2;
+  flex:0 0 auto;
+  width:45%;
+  max-width:560px;
+}
+
+/* the photo is the band's right-hand background, not a panel: bleeds off the
+   right edge, left side masked away so it dissolves into the gradient */
+/* The frame the photo lives in. The dissolve is masked HERE, not on the <img>,
+   and that matters: the image drifts inside this frame on scroll, and a mask on
+   the image would drift with it - which pulled the bottom fade past the
+   section's overflow:hidden and left the photo ending in a hard sliced edge.
+   The frame never moves, so the fade never moves. */
+.hero-visual-col{
+  position:absolute;
+  top:0;
+  right:0;
+  bottom:0;
+  width:58%;
+  z-index:0;
+  overflow:hidden;
+  pointer-events:none;
+  -webkit-mask-image:
+    linear-gradient(to right,
+      rgba(0,0,0,0) 0%, rgba(0,0,0,.028) 4%, rgba(0,0,0,.104) 8%,
+      rgba(0,0,0,.216) 12%, rgba(0,0,0,.352) 16%, rgba(0,0,0,.5) 20%,
+      rgba(0,0,0,.648) 24%, rgba(0,0,0,.784) 28%, rgba(0,0,0,.896) 32%,
+      rgba(0,0,0,.972) 36%, #000 40%),
+    linear-gradient(to bottom,
+      rgba(0,0,0,0) 0%, rgba(0,0,0,.156) 2.25%, rgba(0,0,0,.5) 4.5%,
+      rgba(0,0,0,.844) 6.75%, #000 9%,
+      #000 90%, rgba(0,0,0,.844) 92.5%, rgba(0,0,0,.5) 95%,
+      rgba(0,0,0,.156) 97.5%, rgba(0,0,0,0) 100%);
+  mask-image:
+    linear-gradient(to right,
+      rgba(0,0,0,0) 0%, rgba(0,0,0,.028) 4%, rgba(0,0,0,.104) 8%,
+      rgba(0,0,0,.216) 12%, rgba(0,0,0,.352) 16%, rgba(0,0,0,.5) 20%,
+      rgba(0,0,0,.648) 24%, rgba(0,0,0,.784) 28%, rgba(0,0,0,.896) 32%,
+      rgba(0,0,0,.972) 36%, #000 40%),
+    linear-gradient(to bottom,
+      rgba(0,0,0,0) 0%, rgba(0,0,0,.156) 2.25%, rgba(0,0,0,.5) 4.5%,
+      rgba(0,0,0,.844) 6.75%, #000 9%,
+      #000 90%, rgba(0,0,0,.844) 92.5%, rgba(0,0,0,.5) 95%,
+      rgba(0,0,0,.156) 97.5%, rgba(0,0,0,0) 100%);
+  -webkit-mask-composite:source-in;
+  mask-composite:intersect;
+}
+
+.hero-heading{
+  font-size:57px;
+  line-height:1.03;
+  margin:24px 0 22px;
+  letter-spacing:-.03em;
+}
+
+.hero-sub{
+  color:var(--body);
+  font-size:16px;
+  line-height:1.72;
+  max-width:490px;
+  margin-bottom:34px;
+}
+
+.hero-cta-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px;
+  margin-bottom:40px;
+}
+
+.play-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  background:var(--tint);
+  color:var(--red);
+  flex:none;
+}
+
+.hero-points{
+  display:flex;
+  flex-wrap:wrap;
+  gap:34px;
+  margin:0;
+}
+
+.hero-point{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--body);
+  font-size:12.5px;
+  line-height:1.45;
+}
+
+.point-icon{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:34px;
+  height:34px;
+  border-radius:11px;
+  background:var(--tint);
+  color:var(--red);
+  flex:none;
+}
+
+.hero-visual-img{
+  width:100%;
+  /* taller than the frame on purpose. the photo drifts vertically on scroll and
+     at height:100% it exactly filled the frame, so any drift pulled an empty
+     edge into view. the extra 12%, pulled up by half, is the headroom. */
+  height:112%;
+  position:relative;
+  top:-6%;
+  object-fit:cover;
+  /* pinned right so the left-hand dissolve lands on plain wall and shelving
+     rather than on the potted plants further in. at 56% those plants sat in
+     the fade, and a contrasty green shape at 15% opacity reads as a smudge.
+     pinning also makes the crop deterministic at every width. */
+  object-position:100% 46%;
+  display:block;
+}
+
+/* ---- rewards ---- */
+
+/* tinted with a rule top and bottom - white cards on a white page left the
+   band with no edge at all */
+.rewards-section{
+  background:#F8F7F7;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:78px 0 84px;
+}
+
+/* the trusted-by line used to sit between the head and the cards and carried
+   the gap below it. with that gone the head owns the spacing. */
+.rewards-section .section-head{ margin-bottom:56px; }
+
+.rewards-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:16px;
+  max-width:920px;
+  margin:0 auto;
+}
+
+/* reference puts each brand on its own coloured card; on a light page that's
+   ten competing blocks, so the card is ours and the colour stays in the logo */
+.reward-card{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  aspect-ratio:1 / 0.82;
+  padding:14px 10px;
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:13px;
+  box-shadow:0 4px 14px rgba(158,36,30,.06);
+  transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+/* held, not lifted, and the same on every card on the page. used to be three
+   different things: a lift here, a different lift there, and a 3D tilt on top. */
+.reward-card:hover{
+  transform:scale(1.03);
+  border-color:#F5C0BD;
+  box-shadow:0 16px 36px rgba(158,36,30,.12);
+}
+
+.reward-logo{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* official single-path artwork on a 24x24 grid so they stay crisp at any size */
+.reward-mark{
+  width:46px;
+  height:46px;
+  display:block;
+}
+
+/* IKEA's wordmark only reads inside its yellow field */
+.reward-logo--pill{
+  background:#FFDA1A;
+  border-radius:8px;
+  padding:3px 9px;
+}
+
+.reward-kind{
+  font-size:9.5px;
+  font-weight:600;
+  letter-spacing:.11em;
+  text-transform:uppercase;
+  color:#9D9A99;
+}
+
+.rewards-cta{ margin-top:32px; }
+
+/* ---- how it works ---- */
+
+.how-section{
+  padding:112px 0 124px;
+  background:linear-gradient(180deg,#FFFFFF 0%,#F7F6F6 42%,#F0F0F0 100%);
+  overflow:hidden;
+}
+
+.how-row{
+  display:flex;
+  align-items:center;
+  gap:56px;
+}
+
+.how-copy-col{
+  flex:0 1 44%;
+  max-width:44%;
+}
+
+.how-visual-col{
+  flex:0 1 56%;
+  max-width:56%;
+}
+
+.how-title{
+  font-size:42px;
+  line-height:1.16;
+}
+
+.how-sub{
+  color:var(--body);
+  font-size:16px;
+  margin-top:18px;
+}
+
+.steps{
+  margin:42px 0 42px;
+  display:flex;
+  flex-direction:column;
+  gap:30px;
+}
+
+.step{
+  position:relative;
+  display:flex;
+  align-items:flex-start;
+  gap:20px;
+}
+
+/* The rail between one marker and the next. Three numbered paragraphs are three
+   facts; joined up they're one route.
+
+   Two pseudo-elements per step rather than one element down the whole list,
+   because the steps are different heights and only the step knows where its own
+   marker stops. ::before is the track, ::after the line drawn along it. */
+.step:not(:last-child)::before,
+.step:not(:last-child)::after{
+  content:"";
+  position:absolute;
+  left:20px;
+  top:50px;
+  bottom:-34px;
+  width:2px;
+  border-radius:2px;
+}
+
+.step:not(:last-child)::before{ background:var(--border); }
+
+.step:not(:last-child)::after{
+  background:linear-gradient(180deg,var(--red) 0%,var(--red-deep) 100%);
+  transform-origin:top;
+  transition:transform .55s cubic-bezier(.4,0,.2,1) .1s;
+}
+
+.step-num{
+  position:relative;
+  flex:none;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:var(--red);
+  color:var(--white);
+  font-weight:700;
+  font-size:16px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:inset 0 0 0 2px var(--red), 0 8px 20px rgba(234,35,26,.24);
+  transition:background-color .42s ease, color .42s ease, box-shadow .42s ease;
+}
+
+/* ring that blooms out of a marker as it lights. sized off the marker with
+   inset so it stays concentric at any size. */
+.step-num::after{
+  content:"";
+  position:absolute;
+  inset:-7px;
+  border-radius:50%;
+  border:2px solid rgba(234,35,26,.3);
+  transition:opacity .55s ease, transform .55s cubic-bezier(.22,.8,.3,1);
+}
+
+/* Everything above is the FINISHED state on purpose - if animations.js never
+   arrives you get a complete path. The unlit state below only applies while
+   something is there to light it. */
+.sd-anim-ready .step:not(.is-on) .step-num{
+  background:var(--white);
+  color:var(--red);
+  box-shadow:inset 0 0 0 2px #F6D1D0, 0 2px 8px rgba(234,35,26,.07);
+}
+
+.sd-anim-ready .step:not(.is-on) .step-num::after{
+  opacity:0;
+  transform:scale(.72);
+}
+
+.sd-anim-ready .step:not(.is-on)::after{ transform:scaleY(0); }
+
+/* light hold under the pointer. the body moves, the step doesn't - the rail is
+   drawn on the step and shifting it would pull the route out of line. */
+.step-body{ transition:transform .3s cubic-bezier(.22,.8,.3,1); }
+
+.step:hover .step-body{ transform:translateX(5px); }
+
+.step:hover .step-num{
+  box-shadow:inset 0 0 0 2px var(--red), 0 12px 26px rgba(234,35,26,.36);
+}
+
+.step-title{
+  font-size:18px;
+  font-weight:700;
+  margin-bottom:7px;
+}
+
+.step-text{
+  color:var(--body);
+  font-size:14.5px;
+  line-height:1.7;
+  max-width:400px;
+}
+
+.how-visual-wrap{
+  position:relative;
+  aspect-ratio:1100 / 966;
+}
+
+/* the illustration carries its own lavender backdrop, near enough the band's.
+   feather every edge and it sits in the section rather than on it. */
+.how-main-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  -webkit-mask-image:
+    linear-gradient(to right,transparent 0%,#000 14%,#000 86%,transparent 100%),
+    linear-gradient(to bottom,transparent 0%,#000 12%,#000 88%,transparent 100%);
+  mask-image:
+    linear-gradient(to right,transparent 0%,#000 14%,#000 86%,transparent 100%),
+    linear-gradient(to bottom,transparent 0%,#000 12%,#000 88%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-composite:intersect;
+}
+
+/* ---- use cases ---- */
+
+.usecases-section{
+  background:var(--bg-soft);
+  padding:82px 0 88px;
+}
+
+.usecase-grid{ --bs-gutter-x:26px; --bs-gutter-y:26px; }
+
+.usecase-card{
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:var(--r-card);
+  box-shadow:var(--shadow-card);
+  overflow:hidden;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+
+.usecase-card:hover{
+  transform:scale(1.03);
+  box-shadow:var(--shadow-soft);
+}
+
+.usecase-media{
+  position:relative;
+  aspect-ratio:3 / 2;
+  overflow:hidden;
+  background:var(--tint);
+}
+
+.usecase-media img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:50% 50%;
+  display:block;
+}
+
+.usecase-body{
+  padding:20px 24px 24px;
+  display:flex;
+  flex-direction:column;
+  flex:1 1 auto;
+}
+
+.usecase-title{
+  font-size:17px;
+  font-weight:700;
+  margin-bottom:10px;
+}
+
+.usecase-text{
+  color:var(--body);
+  font-size:14px;
+  line-height:1.7;
+}
+
+
+/* ---- impact / metrics ---- */
+
+.impact-section{
+  background:linear-gradient(180deg,#F4F3F3 0%,#F8F7F7 100%);
+  padding:88px 0 94px;
+}
+
+.stats-row{ --bs-gutter-x:24px; --bs-gutter-y:24px; }
+
+.stat{
+  --accent:var(--red);
+  --glow:rgba(234,35,26,.15);
+  position:relative;
+  height:100%;
+  overflow:hidden;
+  padding:30px 24px 28px;
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:var(--r-card);
+  box-shadow:0 10px 30px rgba(158,36,30,.05);
+  transition:border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+
+/* wash of the card's own accent bleeding in from the top corner */
+.stat::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(150px 130px at 100% 0%, var(--glow), transparent 72%);
+  pointer-events:none;
+}
+
+.stat:hover{
+  border-color:var(--accent);
+  box-shadow:0 20px 44px rgba(158,36,30,.14);
+  transform:scale(1.03);
+}
+
+.stat-icon{
+  position:relative;
+  display:block;
+  width:46px;
+  height:46px;
+  margin-bottom:20px;
+}
+
+.stat-value{
+  position:relative;
+  display:block;
+  font-size:34px;
+  font-weight:800;
+  letter-spacing:-.035em;
+  font-variant-numeric:tabular-nums;
+  color:var(--ink);
+  line-height:1.05;
+  margin-bottom:6px;
+}
+
+.stat-label{
+  position:relative;
+  display:block;
+  color:var(--body);
+  font-size:14.5px;
+  line-height:1.5;
+}
+
+.stat--members{ --accent:#EA231A; --glow:rgba(234,35,26,.15); }
+.stat--surveys{ --accent:#EE433C; --glow:rgba(238,67,60,.15); }
+.stat--answers{ --accent:#10B981; --glow:rgba(16,185,129,.15); }
+.stat--free   { --accent:#F59E0B; --glow:rgba(245,158,11,.17); }
+
+/* ---- testimonials ---- */
+
+.testimonials-section{
+  position:relative;
+  overflow:hidden;
+  padding:68px 0 74px;
+  background:
+    radial-gradient(680px 420px at 10% 16%, rgba(234,76,68,.22), transparent 62%),
+    radial-gradient(620px 420px at 90% 26%, rgba(228,51,43,.20), transparent 64%),
+    radial-gradient(860px 520px at 50% 112%, rgba(236,105,99,.18), transparent 62%),
+    linear-gradient(180deg,#F7F7F7 0%,#F0F0F0 100%);
+}
+
+.testimonial-track{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  align-items:stretch;
+}
+
+/* hidden up here - all three reviews are on screen so there's nothing to mark.
+   the breakpoint that makes the track swipeable turns these on. */
+.testimonial-dots{ display:none; }
+
+/* button is 26px for a real tap target; the dot you see is the 8px pill inside */
+.testimonial-dot{
+  width:26px;
+  height:26px;
+  padding:0;
+  border:0;
+  background:none;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+}
+
+.testimonial-dot::before{
+  content:"";
+  width:8px;
+  height:8px;
+  border-radius:100px;
+  background:#ECBBB9;
+  transition:width .25s ease, background-color .25s ease;
+}
+
+.testimonial-dot[aria-current="true"]::before{
+  width:22px;
+  background:var(--red);
+}
+
+.testimonial-dot:focus-visible{
+  outline:3px solid rgba(234,35,26,.35);
+  outline-offset:1px;
+  border-radius:100px;
+}
+
+.testimonial-card{
+  display:flex;
+  flex-direction:column;
+  height:100%;
+  padding:28px 28px 26px;
+  border-radius:22px;
+  border:1px solid rgba(255,255,255,.9);
+  background:rgba(255,255,255,.82);
+  box-shadow:0 14px 38px rgba(158,36,30,.10);
+}
+
+.testimonial-quote{
+  color:var(--ink);
+  font-size:15px;
+  line-height:1.7;
+  font-weight:400;
+  margin:0 0 22px;
+}
+
+.stars{
+  color:#F5A623;
+  font-size:16px;
+  letter-spacing:2px;
+  line-height:1;
+  margin-bottom:14px;
+}
+
+/* round avatar beside the name, the way a review actually carries a face */
+.testimonial-person{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  margin-top:auto;
+}
+
+.testimonial-avatar{
+  width:48px;
+  height:48px;
+  flex:none;
+  border-radius:50%;
+  object-fit:cover;
+  background:var(--tint);
+  box-shadow:0 0 0 3px var(--white), 0 2px 8px rgba(158,36,30,.14);
+}
+
+.person-name{
+  font-size:15.5px;
+  font-weight:700;
+  color:var(--ink);
+  line-height:1.3;
+}
+
+/* what they walked away with - the point of the whole page */
+.redeemed-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  align-self:flex-start;
+  margin-top:18px;
+  padding:7px 13px;
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:99px;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--ink);
+  box-shadow:0 2px 8px rgba(158,36,30,.07);
+}
+
+.redeemed-mark{
+  width:15px;
+  height:15px;
+  flex:none;
+  display:block;
+}
+
+/* IKEA's mark is an outline that vanishes at this size without its field */
+.redeemed-mark--ikea{
+  background:#FFDA1A;
+  border-radius:3px;
+  padding:1px 2px;
+  box-sizing:content-box;
+}
+
+.testimonials-section .section-title{ font-size:46px; }
+.testimonials-section .section-sub{ font-size:16.5px; }
+
+/* ---- FAQ ---- */
+
+.faq-section{
+  background:var(--bg-soft);
+  padding:88px 0 96px;
+}
+
+.faq-list{
+  max-width:860px;
+  margin-inline:auto;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.faq-item{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:16px;
+  box-shadow:0 6px 20px rgba(158,36,30,.04);
+  transition:border-color .2s ease, box-shadow .2s ease;
+}
+
+.faq-item[open]{
+  border-color:#F5C0BD;
+  box-shadow:0 12px 34px rgba(158,36,30,.09);
+}
+
+.faq-q{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:22px 26px;
+  cursor:pointer;
+  list-style:none;
+  font-size:16.5px;
+  font-weight:600;
+  color:var(--ink);
+  line-height:1.5;
+  transition:color .2s ease;
+}
+
+/* Safari and Chrome each need their own opt-out of the default marker */
+.faq-q::-webkit-details-marker{ display:none; }
+.faq-q::marker{ content:""; }
+
+.faq-q:hover{ color:var(--red); }
+
+.faq-q:focus-visible{
+  outline:3px solid rgba(234,35,26,.35);
+  outline-offset:-3px;
+  border-radius:16px;
+}
+
+/* plus that becomes a minus, two bars so it can rotate */
+.faq-icon{
+  position:relative;
+  flex:none;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  background:var(--tint);
+  transition:background-color .2s ease;
+}
+
+.faq-icon::before,
+.faq-icon::after{
+  content:"";
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:12px;
+  height:2px;
+  border-radius:2px;
+  background:var(--red);
+  transform:translate(-50%,-50%);
+  transition:transform .25s ease, opacity .2s ease;
+}
+
+.faq-icon::after{ transform:translate(-50%,-50%) rotate(90deg); }
+
+.faq-item[open] .faq-icon{ background:var(--red); }
+.faq-item[open] .faq-icon::before,
+.faq-item[open] .faq-icon::after{ background:var(--white); }
+.faq-item[open] .faq-icon::after{ opacity:0; }
+
+.faq-a{
+  padding:0 26px 24px;
+  color:var(--body);
+  font-size:15px;
+  line-height:1.75;
+  max-width:70ch;
+}
+
+/* ---- closing CTA ---- */
+
+.cta-section{
+  background:var(--white);
+  padding:0 0 0;
+}
+
+.cta-band{
+  position:relative;
+  overflow:hidden;
+  min-height:300px;
+  display:flex;
+  align-items:center;
+  padding:64px 0 70px;
+  background:linear-gradient(120deg,#EA231A 0%,#E4332B 52%,#CE1A12 100%);
+}
+
+/* one drawing over the whole band rather than three sheets at three opacities -
+   every strand already carries its own weight and fade. object-fit so it keeps
+   its proportions (artwork is 4:1, the band isn't). max-width off or the global
+   img{max-width:100%} fights cover. */
+.cta-shape{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  max-width:none;
+  object-fit:cover;
+  pointer-events:none;
+}
+
+.cta-inner{
+  position:relative;
+  z-index:2;
+}
+
+.cta-title{
+  color:var(--white);
+  font-size:38px;
+  line-height:1.2;
+}
+
+.cta-text{
+  color:rgba(255,255,255,.86);
+  font-size:15px;
+  line-height:1.7;
+  margin:18px 0 32px;
+}
+
+/* ---- footer ---- */
+
+/* brand, link lists, company column, on a tinted wash. no app badges (there's
+   no app) and the third column is the company rather than social icons. */
+.site-footer{
+  background:linear-gradient(180deg, rgba(243,242,242,.55) 0%, rgba(243,242,242,.9) 100%);
+  border-top:1px solid var(--border);
+  padding:56px 0 48px;
+}
+
+.footer-row{
+  display:flex;
+  align-items:flex-start;
+  gap:48px;
+}
+
+.footer-brand{ flex:0 0 34%; }
+
+.footer-lockup .brand-mark{ width:28px; height:28px; }
+.footer-lockup .brand-name{ font-size:18px; }
+
+.footer-tagline{
+  margin-top:12px;
+  color:var(--body);
+  font-size:15px;
+  line-height:1.6;
+}
+
+/* the rule down the left is what makes this read as one footer rather than
+   three stacked blocks */
+.footer-nav{
+  flex:1 1 auto;
+  padding-left:56px;
+  border-left:1px solid var(--border);
+}
+
+.footer-nav li{ line-height:2.1; }
+
+.footer-nav a{
+  color:var(--body);
+  font-size:14.5px;
+  transition:color .2s ease;
+}
+
+.footer-nav a:hover,
+.footer-nav a:focus-visible{ color:var(--red); }
+
+.footer-company{
+  flex:0 0 24%;
+  text-align:right;
+}
+
+.footer-company-line{
+  color:var(--body);
+  font-size:13.5px;
+  line-height:1.6;
+}
+
+.footer-company-name{
+  margin-top:2px;
+  color:var(--ink);
+  font-size:15px;
+  font-weight:600;
+}
+
+.footer-company-year{
+  margin-top:14px;
+  color:var(--body);
+  font-size:13.5px;
+}
+
+/* ---- responsive: large desktop ----
+   Reference is a 1440 design. Past ~1500 the page scales with the viewport
+   instead of stranding a 1220 column in the middle. */
+
+@media (min-width:1500px){
+  .container{ max-width:min(92vw, 1440px); }
+
+  .hero-copy-col{ max-width:640px; }
+  .hero-heading{ font-size:64px; }
+  .hero-sub{ max-width:540px; font-size:17px; }
+
+  .section-title{ font-size:46px; }
+  .how-title{ font-size:44px; }
+}
+
+/* ---- responsive: tablet ---- */
+
+@media (max-width:1199.98px){
+  .hero-heading{ font-size:48px; }
+  .hero-copy-col{ width:47%; }
+  .section-title{ font-size:38px; }
+  .how-title{ font-size:36px; }
+  .cta-title{ font-size:34px; }
+  /* tighten by closing the gap AND the links' own padding - most of the space
+     between two links is padding now, so that's what has to give */
+  .primary-nav{ gap:0; }
+  .primary-nav .nav-link{ padding-inline:11px; }
+  .header-actions{ gap:18px; }
+  .rewards-grid{ grid-template-columns:repeat(4,1fr); }
+  .hero-points{ gap:22px; }
+}
+
+@media (max-width:991.98px){
+  .site-header .navbar{ min-height:70px; }
+
+  .navbar-collapse{
+    padding:18px 0 22px;
+    border-top:1px solid var(--border);
+    margin-top:14px;
+  }
+
+  .primary-nav{
+    gap:4px;
+    margin:0 0 18px !important;
+  }
+
+  .primary-nav .nav-link{ padding:11px 14px; font-size:16px; }
+
+  /* stacked, a pill sliding between rows is travelling vertically through a
+     list, not along a bar. down here the current row just wears the tint. */
+  .nav-pill{ display:none; }
+
+  .primary-nav .nav-link.active{ background:rgba(234,35,26,.10); }
+
+  .header-actions{
+    gap:16px;
+    flex-wrap:wrap;
+  }
+
+  .hero-section{
+    display:block;
+    min-height:0;
+    padding:56px 0 68px;
+  }
+
+  .hero-row,
+  .how-row{
+    flex-direction:column;
+    gap:46px;
+  }
+
+  .hero-copy-col,
+  .hero-visual-col,
+  .how-copy-col,
+  .how-visual-col{
+    flex:1 1 100%;
+    max-width:100%;
+  }
+
+  .hero-copy-col{ width:100%; }
+
+  /* stacked: the photo goes back into the flow as a normal image, so the
+     blurred echo behind the copy isn't needed */
+  .hero-section::before{ display:none; }
+
+  /* back in the flow, so the frame gives up the mask and the drift headroom */
+  .hero-visual-col{
+    position:static;
+    width:100%;
+    overflow:visible;
+    -webkit-mask-image:none;
+    mask-image:none;
+  }
+
+  .hero-visual-img{
+    height:auto;
+    top:0;
+    aspect-ratio:16 / 10;
+    border-radius:var(--r-media);
+  }
+
+  .hero-heading{ font-size:48px; }
+  .hero-sub{ max-width:640px; }
+
+  .how-visual-wrap{ max-width:620px; margin-inline:auto; }
+
+  .rewards-section,
+  .usecases-section,
+  .testimonials-section{ padding:78px 0 84px; }
+
+  .how-section{ padding:80px 0 88px; }
+  .impact-section{ padding:70px 0 76px; }
+
+  .section-head{ margin-bottom:42px; }
+
+  /* three cards don't fit side by side - swipe one at a time */
+  .testimonial-track{
+    display:flex;
+    grid-template-columns:none;
+    gap:16px;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    scrollbar-width:none;
+    padding-bottom:4px;
+  }
+
+  .testimonial-track::-webkit-scrollbar{ display:none; }
+
+  .testimonial-card{
+    flex:0 0 min(420px, 86%);
+    scroll-snap-align:center;
+  }
+
+  /* scrollbar is hidden just above and a card and a half fills the screen, so
+     without these nothing says there are two more reviews off to the right */
+  .testimonial-dots{
+    display:flex;
+    justify-content:center;
+    gap:4px;
+    margin-top:22px;
+  }
+
+  .cta-band{ min-height:0; padding:60px 0 64px; }
+}
+
+/* ---- responsive: mobile ---- */
+
+@media (max-width:767.98px){
+  .container{ padding-inline:20px; }
+
+  .hero-section{ padding:40px 0 56px; }
+  .hero-heading{ font-size:40px; margin:20px 0 18px; }
+  .hero-sub{ font-size:15px; margin-bottom:28px; }
+
+  .hero-cta-row{ flex-direction:column; align-items:stretch; gap:12px; }
+  .hero-cta-row .btn{ width:100%; }
+
+  .hero-points{
+    flex-direction:column;
+    gap:16px;
+  }
+
+  .hero-point{ font-size:13.5px; }
+  .hero-point br{ display:none; }
+
+  .hero-visual-img{ border-radius:20px; }
+
+  .rewards-section{ padding:58px 0 64px; }
+  .rewards-grid{ grid-template-columns:repeat(3,1fr); gap:12px; }
+  .reward-mark{ width:40px; height:40px; }
+  .logo-mark{ width:19px; height:19px; }
+
+  .section-title{ font-size:30px; }
+  .section-sub{ font-size:15px; }
+  .section-sub br{ display:none; }
+
+  .usecases-section,
+  .testimonials-section{ padding:62px 0 66px; }
+
+  .testimonial-card{ padding:24px 22px 22px; }
+
+  .how-section{ padding:62px 0 70px; }
+  .how-title{ font-size:30px; }
+  .how-title br{ display:none; }
+  .steps{ margin:32px 0 32px; gap:24px; }
+  .how-cta{ width:100%; }
+  .impact-section{ padding:58px 0 64px; }
+  .stat{ padding:24px 18px 22px; }
+  .stat-icon{ width:40px; height:40px; margin-bottom:16px; }
+  .stat-value{ font-size:28px; }
+  .stat-label{ font-size:13.5px; }
+
+  .cta-band{ padding:52px 0 56px; }
+
+  /* band is near square on a phone and the artwork is 4:1, so cover zooms deep
+     in - and dead centre is the part drawn empty to keep the desktop heading
+     legible. pull the crop left and it lands on the fold out of the bottom
+     corner instead. */
+  .cta-shape{ object-position:18% 50%; }
+
+  .cta-title{ font-size:27px; }
+  .cta-text br{ display:none; }
+  .cta-inner .btn{ width:100%; max-width:320px; }
+
+  /* centred and stacked at this width - the rule down the side of the links
+     only makes sense beside something */
+  .site-footer{ padding:46px 0 40px; text-align:center; }
+  .footer-row{ flex-direction:column; align-items:center; gap:30px; }
+  .footer-brand,
+  .footer-company{ flex:1 1 auto; text-align:center; }
+  .footer-lockup{ justify-content:center; }
+  .footer-nav{ padding-left:0; border-left:0; }
+}
+
+@media (max-width:575.98px){
+  .rewards-grid{ grid-template-columns:repeat(2,1fr); }
+  .hero-heading{ font-size:34px; }
+  .hero-heading br{ display:none; }
+  .section-title{ font-size:27px; }
+}
+
+/* ---- animation support ---- */
+
+
+/* start state only applies while .sd-anim is on <html>. the inline script in
+   the head adds it, animations.js removes it as soon as it takes over, and a
+   2.5s failsafe drops it if GSAP never arrives. */
+.sd-anim [data-anim]:not([data-anim-group]),
+.sd-anim [data-anim-group] > *{
+  opacity:0;
+  visibility:hidden;
+}
+
+/* letters dropping into a headline. each word is a box that hides overflow, so
+   a letter is invisible until it's fallen past the top of its line. the padding
+   gives the mask room for ascenders/descenders and the matching negative margin
+   takes it back out of the layout, so the heading sets exactly as before. */
+/* the stamp brings each letter in oversized and a clipping box would cut its
+   corners on the way down - so clip only once the line has landed */
+.word{
+  display:inline-block;
+  overflow:visible;
+  vertical-align:top;
+  padding:.16em .04em .18em;
+  margin:-.16em -.04em -.18em;
+}
+
+.char{
+  display:inline-block;
+  will-change:transform;
+  transform-origin:50% 100%;
+}
+
+/* a rotation only reads as a hinge rather than a squash with a camera in front */
+[data-anim="tilt"],
+[data-anim="flip"]{ perspective:1200px; }
+
+/* the arriving lean and the pointer tilt only read as depth if the parent
+   supplies a vanishing point */
+.rewards-grid,
+.stats-row,
+.usecase-grid,
+.testimonial-track,
+.faq-list{ perspective:1200px; }
+
+.to-top{
+  position:fixed;
+  right:26px;
+  bottom:26px;
+  z-index:60;
+  width:46px;
+  height:46px;
+  display:grid;
+  place-items:center;
+  padding:0;
+  color:var(--white);
+  background:var(--red);
+  border:0;
+  border-radius:50%;
+  box-shadow:var(--shadow-float);
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(14px) scale(.9);
+  transition:opacity .25s ease, transform .25s ease, visibility .25s, background .2s ease;
+}
+
+.to-top.is-shown{
+  opacity:1;
+  visibility:visible;
+  transform:none;
+}
+
+.to-top:hover{ background:var(--red-deep); }
+.to-top:active{ transform:scale(.94); }
+
+.to-top:focus-visible{
+  outline:2px solid var(--ink);
+  outline-offset:3px;
+}
+
+@media (max-width:575.98px){
+  .to-top{ right:16px; bottom:16px; width:42px; height:42px; }
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto; }
+  *,
+  *::before,
+  *::after{
+    animation-duration:.001ms !important;
+    transition-duration:.001ms !important;
+  }
+}
+
+/* ---- legal pages ----
+   Terms and privacy. Continuous prose under plain headings, the way the source
+   documents are written: no numbered clauses, no index, no accordion. These get
+   read start to finish or searched with ctrl-F and chrome hinders both. The
+   only concessions are a narrow measure and visible headings. */
+
+.legal-main{
+  background:linear-gradient(180deg,var(--bg-soft) 0%,var(--white) 420px);
+  padding-bottom:90px;
+}
+
+.legal-head{
+  max-width:760px;
+  margin:0 auto;
+  padding:64px 0 0;
+}
+
+.legal-title{
+  font-size:42px;
+  line-height:1.15;
+  margin-top:20px;
+}
+
+.legal-updated{
+  color:var(--body);
+  font-size:14.5px;
+  margin-top:14px;
+}
+
+/* ~68 characters. past about 75 the eye loses the start of the next line on
+   the way back, and a document this long is where that tells. */
+.legal{
+  max-width:760px;
+  margin:0 auto;
+  padding-top:14px;
+}
+
+.legal h2{
+  font-size:21px;
+  line-height:1.3;
+  margin:44px 0 16px;
+  scroll-margin-top:110px;
+}
+
+.legal h2:first-child{ margin-top:36px; }
+
+.legal p{
+  color:var(--body);
+  font-size:15.5px;
+  line-height:1.8;
+  margin-bottom:18px;
+}
+
+.legal ul{
+  margin:0 0 18px;
+  padding-left:22px;
+}
+
+.legal li{
+  color:var(--body);
+  font-size:15.5px;
+  line-height:1.8;
+  margin-bottom:9px;
+}
+
+.legal li::marker{ color:#C1BFBE; }
+
+.legal strong{ color:var(--ink); font-weight:600; }
+
+.legal a{
+  color:var(--red);
+  text-decoration:underline;
+  text-decoration-color:rgba(234,35,26,.3);
+  text-underline-offset:3px;
+  transition:text-decoration-color .2s ease;
+}
+
+.legal a:hover{ text-decoration-color:var(--red); }
+
+/* the two documents refer to each other constantly, so each ends with the way
+   to the other instead of sending you back to the footer */
+.legal-switch{
+  margin-top:48px;
+  padding-top:26px;
+  border-top:1px solid var(--border);
+  font-size:15px;
+}
+
+@media (max-width:767.98px){
+  .legal-head{ padding-top:44px; }
+  .legal-title{ font-size:31px; }
+  .legal h2{ font-size:19px; margin:36px 0 14px; }
+  .legal p,
+  .legal li{ font-size:15px; }
+}
+
+/* ---- compact footer ----
+   Here rather than app.css because signin/signup use it too and they don't load
+   app.css - from their side the whole thing was unstyled, default purple links
+   under a line of serif. Both halves of the site load this file. */
+
+.app-footer{
+  flex:none;
+  border-top:1px solid var(--border);
+  background:var(--white);
+  padding:30px 0 26px;
+}
+
+/* two rows out of one grid: mark and links on the first, small print full
+   width on the second. a single flex row put the copyright and the links at
+   opposite ends of one line, which read as two unrelated things. */
+.app-footer-inner{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  align-items:center;
+  gap:18px 28px;
+}
+
+.app-footer .brand-mark{ width:26px; height:26px; }
+.app-footer .brand-name{ font-size:17px; }
+
+.app-footer-nav{
+  justify-self:end;
+  display:flex;
+  gap:28px;
+  flex-wrap:wrap;
+}
+
+/* the rule under a link grows from nothing rather than appearing whole - same
+   gesture as the top menu, at the size this one wants */
+.app-footer-nav a{
+  position:relative;
+  font-size:13.5px;
+  font-weight:500;
+  color:var(--body);
+  padding-bottom:2px;
+  transition:color .2s ease;
+}
+
+.app-footer-nav a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:1.5px;
+  border-radius:2px;
+  background:var(--red);
+  transform:scaleX(0);
+  transition:transform .22s ease;
+}
+
+.app-footer-nav a:hover{ color:var(--ink); }
+.app-footer-nav a:hover::after{ transform:scaleX(1); }
+
+.app-footer-copy{
+  grid-column:1 / -1;
+  padding-top:20px;
+  border-top:1px solid var(--border);
+  color:var(--body);
+  font-size:12.5px;
+  line-height:1.6;
+}
+
+@media (max-width:575.98px){
+  .app-footer-inner{
+    grid-template-columns:1fr;
+    justify-items:center;
+    text-align:center;
+    gap:16px;
+  }
+  .app-footer-nav{ justify-self:center; gap:20px; }
+  .app-footer-copy{ padding-top:16px; width:100%; }
+}
