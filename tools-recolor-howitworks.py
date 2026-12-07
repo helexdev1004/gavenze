@@ -1,24 +1,21 @@
-"""Turns the "3 steps" illustration from blue to the brand red, in place.
+"""Recolours the "3 steps" illustration in place. Blue source, brand red out.
 
     python tools-recolor-howitworks.py
 
-The picture came in as a blue rendering, and blue is not one of the three
-colours this site has. Repainting it was not worth it: measured over the
-image, 93% of its coloured pixels sit in a 15 degree band around hue 218 and
-99% within 180..270. One hue band in, one hue band out.
+The stock render arrived blue. Rotating the hue beat repainting it: 93% of
+the coloured pixels sit within 15 degrees of hue 218, so there is really only
+one colour in there to move.
 
-Collapsing the band rather than sliding it is the part that matters. A flat
--215 degree shift would carry the few pixels at 240 round to 25, which is
-orange, and the illustration would come out two-tone. Mapping 180..270 onto a
-narrow span centred on the brand red keeps the whole thing one colour, with
-just enough spread left that the shading still reads as shading.
+The catch is that a flat shift doesn't work. -215 degrees takes the few
+stragglers up at 240 round into orange and you end up with a two-tone
+picture. So the whole 180..270 band gets squeezed onto a narrow span either
+side of 0 instead, which keeps it one colour but leaves enough spread for the
+shading to still read.
 
-Saturation comes down slightly on the way through. Red at the saturation the
-blue was carrying reads hotter than the blue did, and the illustration is
-meant to sit quietly beside the text, not shout over it.
+SAT_SCALE knocks the saturation back a touch on the way through - red at the
+saturation the blue was carrying comes out hotter than the blue did.
 
-Idempotent: the output lands near hue 0, which is outside the input band, so
-running it twice changes nothing the second time.
+Safe to run twice; the output lands nowhere near the input band.
 """
 import numpy as np
 from PIL import Image

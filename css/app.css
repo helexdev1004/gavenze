@@ -360,9 +360,9 @@
   flex-wrap:wrap;
 }
 
-/* ghost button on a blue ground - .btn-ghost is white-on-light and would
-   disappear into the panel here */
-.btn-on-blue{
+/* .btn-ghost is white-on-light and vanishes against the dark panel, so the
+   secondary action gets its own face here */
+.btn-on-dark{
   background:rgba(255,255,255,.14);
   color:var(--white);
   border-color:rgba(255,255,255,.3);
@@ -370,7 +370,7 @@
   -webkit-backdrop-filter:blur(6px);
 }
 
-.btn-on-blue:hover{
+.btn-on-dark:hover{
   background:rgba(255,255,255,.22);
   color:var(--white);
   border-color:rgba(255,255,255,.46);
@@ -543,9 +543,9 @@ a.row-card:hover{
 }
 
 /* ---- icon tiles ----
-   Every row used to carry the same pale blue square with the same one-colour
-   line in it, so a referral, a survey and a gift card looked identical until
-   you read them. Each kind has its own hue now, drawn in two tones of it.
+   Every row used to carry the same pale square with the same one-colour line
+   in it, so a referral, a survey and a gift card looked identical until you
+   read them. Each kind has its own hue now, drawn in two tones of it.
 
    The tones are custom properties the sprite reads: --ic-1 for the line, --ic-2
    for the shape behind it. Both default to something that matters -
@@ -660,6 +660,8 @@ a.row-card:hover .row-icon{ transform:scale(1.07) rotate(-3deg); }
 
 .balance-value .unit{ color:inherit; opacity:.72; }
 
+/* no opacity on this one - dimming it on top of the green dropped the pair
+   under 3:1, and at half size it is subordinate enough anyway */
 .row-end.is-plus .unit{ color:inherit; }
 
 .row-title{
@@ -707,7 +709,7 @@ a.row-card:hover .row-go{ color:var(--red); transform:translateX(3px); }
 /* tag on a row - survey source, payment state */
 /* reads the same two custom properties the icon tiles do, so putting a hue
    class on a row's tag and its tile keeps them in step without either naming a
-   colour. bare, it falls back to brand blue. */
+   colour. bare, it falls back to the brand red. */
 .tag{
   display:inline-flex;
   align-items:center;
@@ -717,9 +719,9 @@ a.row-card:hover .row-go{ color:var(--red); transform:translateX(3px); }
   font-size:11.5px;
   font-weight:600;
   background:var(--ic-bg1,var(--tint));
-  /* --ic-ink, not --ic-1. the line in an icon is a graphic and clears at 3:1;
-     11.5px text needs 4.5:1, which none of these hues reached at the weight
-     the icons use - the old tag didn't either, at 3.85:1. */
+  /* --ic-ink, not --ic-1: an icon line is a graphic and gets away with 3:1,
+     but 11.5px of text wants 4.5 and none of these hues manage that at the
+     weight the icons are drawn in. the old tag didn't either (3.85). */
   color:var(--ic-ink,#BE1F17);
 }
 
@@ -1430,9 +1432,9 @@ a.row-card:hover .row-go{ color:var(--red); transform:translateX(3px); }
 .icon-btn svg{ stroke-width:1.85; }
 
 /* ---- the two panels at the top of the dashboard ----
-   First thing the screen says, and it was saying it on an empty white rectangle
-   and a flat blue one. Neither gains a word (the brief was to take copy OFF
-   this screen) so both get something to look at instead. */
+   First thing the screen says, and it was saying it on two empty rectangles.
+   Neither gains a word (the brief was to take copy OFF this screen) so both
+   get something to look at instead. */
 
 .welcome{
   position:relative;
@@ -1444,7 +1446,7 @@ a.row-card:hover .row-go{ color:var(--red); transform:translateX(3px); }
 }
 
 /* concentric rings off the top-right corner, masked so they fade before they
-   reach the text rather than stopping at an edge. brand blue at a few percent:
+   reach the text rather than stopping at an edge. brand red at a few percent:
    there when you look at the panel, gone when you read it. repeating gradient
    rather than markup - one pseudo-element, no DOM. */
 .welcome::after{
@@ -1813,7 +1815,7 @@ select.detail-input:focus{
 .survey:hover::before{ top:0; bottom:0; }
 
 /* filled, not tinted. the icon goes white - the two custom properties the
-   sprite reads are reset here, so the same symbol that's a blue line on a pale
+   sprite reads are reset here, so the same symbol that's a red line on a pale
    tile is a white line on a solid one, no second sprite. */
 .survey-icon{
   --ic-1:#FFFFFF;

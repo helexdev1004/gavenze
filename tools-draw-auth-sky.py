@@ -32,7 +32,9 @@ CLASS = {
     'line':  (2.0, 0.42, 40, 'stroke'),
 }
 
-# three inks, named rather than set per band so it keeps to a palette
+# three inks, named rather than set per band, so the whole thing keeps to a
+# palette. red only ever goes on the narrow bands - a 210px sheet of it at any
+# alpha dusts half the picture pink.
 INK = {
     'white': ('#FFFFFF', '#F6F6F7'),
     'red':   ('#D8453D', '#C2241D'),
@@ -139,8 +141,8 @@ def ribbon(points, half, steps):
 
 defs = ['<defs>']
 
-# ground: pale sky down to brand blue, two bright spots off the corners so the
-# field isn't an even ramp
+# ground: near-white down to a light grey, plus two bright spots off the
+# corners so the field isn't an even ramp
 defs.append(
     '<linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">'
     '<stop offset="0" stop-color="#F4F4F6"/>'

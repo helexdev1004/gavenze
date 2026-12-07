@@ -7,18 +7,17 @@ Brand colours
   #CE332C             red, sampled from the logo artwork
   #FFFFFF             white
 
-  Those three carry the whole site. The red is an accent only - it marks the
-  one thing to press, the links and the live state - and everything else is
-  black, white or a true grey with no colour cast of its own.
+  That's the whole palette. Red is the accent and nothing else; everything
+  doing the work of the page is black, white or a flat grey.
 
-  White on #CE332C is 5.08:1, so the red works as a solid button face at the
-  value it comes out of the logo at. On the dark panels it does not: red text
-  on #17191E is 3.46:1, and those use #E8554E (4.89:1) instead.
+  White on #CE332C measures 5.08:1, so the red can be a button face exactly
+  as it comes off the logo. On the dark panels it can't - red on #17191E is
+  only 3.46:1 - so those use #E8554E instead (4.89).
 
-  Two hues survive from the category system and are deliberately not brand
-  colour: indigo for profiling rows and teal for payout rows, in the wallet
-  and activity lists. They are what tells one kind of row from another at a
-  glance, and a three-colour site still needs that.
+  Two exceptions, on purpose: indigo on profiling rows and teal on payout
+  rows, in the wallet and activity lists. Those aren't brand colour, they're
+  how you tell one kind of row from another without reading it, and three
+  colours isn't enough to do that job.
 
 /assets
 

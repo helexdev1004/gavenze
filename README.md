@@ -85,13 +85,12 @@ declaring their own, so changing `--red` moves the whole site.
 
 ## Colour
 
-Three colours: black, red and white. The red is `#CE332C`, sampled out of the
-logo artwork, and it is an accent only &mdash; the one thing to press, the links,
-the live state. Everything carrying the page is black, white or a true grey,
-which is why the greys here have no cast of their own.
+Black, red, white. The red is `#CE332C`, taken off the logo, and it is only
+ever an accent - the thing to press, links, the live state. Nothing else on
+the page is coloured, so the greys are flat greys with no cast in them.
 
-`README_ASSETS.txt` has the contrast figures and the two category hues that
-are deliberately not brand colour.
+Contrast figures, plus the two row colours that are deliberately outside the
+brand, are in `README_ASSETS.txt`.
 
 ## Notes
 

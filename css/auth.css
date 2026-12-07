@@ -1,8 +1,8 @@
 /* Sign in / sign up only. Loaded after style.css.
 
-   Frosted white panel on the blue artwork in assets/auth-sky.svg. The panel is
-   white with navy type - a dark panel fights a bright ground, and white text on
-   frosted white is unreadable whatever the opacity.
+   Frosted white panel over the artwork in assets/auth-sky.svg. The panel is
+   white with near-black type - a dark panel fights a bright ground, and white
+   text on frosted white is unreadable whatever the opacity.
 
    How transparent it can be is set by contrast, not taste: the smallest grey
    text has to stay above 4.5:1 over the most saturated corner of the artwork.
@@ -12,10 +12,9 @@
   --glass-face:rgba(255,255,255,.66);
   --glass-line:rgba(255,255,255,.85);
   --glass-edge:rgba(225,124,120,.28);
-  /* darker than the shared body grey, because this one is read off the sky
-     as well as off the glass. the bar across the top has no panel under it,
-     and where a red band passes beneath it the shared grey came out at 3.8.
-     everything else here uses the shared tokens. */
+  /* darker than the shared body grey: this one gets read off the sky as well
+     as off the glass. nothing sits under the bar across the top, and where a
+     red band runs beneath it the shared grey came out at 3.8. */
   --on-glass-dim:#484443;
   --on-glass-faint:#656261;
   --field-face:rgba(255,255,255,.74);
@@ -48,7 +47,7 @@
 }
 
 /* grain. ~2.5%, below where it reads as texture, enough to stop a wide pale
-   blue ramp banding on an 8-bit screen. soft-light or it greys the page. */
+   ramp banding on an 8-bit screen. soft-light or it greys the page. */
 .auth-body::after{
   content:"";
   position:fixed;
@@ -134,8 +133,8 @@
   border:1px solid var(--glass-line);
   -webkit-backdrop-filter:blur(26px) saturate(180%);
   backdrop-filter:blur(26px) saturate(180%);
-  /* blue shadow, not black. a grey shadow on a blue ground is what makes a
-     light panel look pasted on. */
+  /* the shadow is cast in the ground's own colour, not black. a grey shadow
+     under a light panel is what makes it look pasted on. */
   box-shadow:
     0 40px 90px -30px rgba(127,24,19,.42),
     0 2px 10px -4px rgba(127,24,19,.18),
@@ -519,7 +518,7 @@ input[type="date"].field-input:invalid{ color:#8E8A89; }
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);
 }
 
-.perk-mark.is-blue { background:linear-gradient(145deg,#F3F3F3,#EBEAE9); color:#C21F17; }
+.perk-mark.is-red { background:linear-gradient(145deg,#F3F3F3,#EBEAE9); color:#C21F17; }
 .perk-mark.is-green{ background:linear-gradient(145deg,#E9F8F1,#D7F1E5); color:#0B7F58; }
 .perk-mark.is-amber{ background:linear-gradient(145deg,#FEF6E7,#FDECCF); color:#9D650A; }
 
@@ -599,9 +598,9 @@ input[type="date"].field-input:invalid{ color:#8E8A89; }
   box-shadow:0 14px 30px -12px rgba(14,143,99,.75), inset 0 1px 0 rgba(255,255,255,.4);
 }
 
-/* Not a failure, so not red. Amber would read as a warning and grey as an
-   error page; this is the brand blue saying the survey simply wasn't looking
-   for them. */
+/* Screened out is not an error. Amber would read as a warning and grey as a
+   dead end, so this takes the brand colour like anything else that is simply
+   a state - lighter at the top of the gradient than the form's error red. */
 .result-mark.is-screen{
   background:linear-gradient(145deg,#F26E68 0%,#E4332B 100%);
   box-shadow:0 14px 30px -12px rgba(228,51,43,.7), inset 0 1px 0 rgba(255,255,255,.4);

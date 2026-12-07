@@ -1,18 +1,16 @@
-"""Draws assets/og-card.jpg - the 1200x630 picture that shows up when a link
-to the site is pasted into Slack, WhatsApp, LinkedIn and the rest.
+"""Builds assets/og-card.jpg - the 1200x630 preview that turns up when someone
+pastes a link to the site into Slack, WhatsApp, LinkedIn and so on.
 
-Rendered through a headless browser rather than drawn with PIL, because the
-card has to be set in Inter at the same weights the site uses and getting that
-right by hand-placing glyphs is a lot of work for a worse result. The browser
-already has the font and the text engine.
+    python tools-draw-og-card.py        # from the project root
 
-Run it from the project root:
+Goes through a headless browser rather than PIL. The card is set in Inter at
+the site's own weights and hand-placing glyphs to match that is a lot of work
+for a worse result - Chromium already has the font and the text engine.
 
-    python tools-draw-og-card.py
+Needs playwright:  pip install playwright && playwright install chromium
 
-Needs playwright (pip install playwright && playwright install chromium).
-The ground is the same wash as the hero, so a shared link and the page it
-opens look like the same site.
+Background is the hero's wash, so a pasted link and the page behind it look
+like the same site.
 """
 import base64
 import pathlib

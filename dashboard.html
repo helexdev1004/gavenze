@@ -7,9 +7,6 @@
 <meta name="description" content="Your Gavenze dashboard: the surveys open to you right now, what you have earned this month, and your balance.">
 <meta name="robots" content="noindex, follow">
 <link rel="icon" href="assets/logo-mark.png">
-<!-- what a link to this page looks like when it is pasted somewhere.
-     title and description are taken from the two tags above rather than
-     written again, so they cannot drift apart. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gavenze">
 <meta property="og:locale" content="en_GB">
@@ -32,9 +29,7 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/app.css">
 <script>
-  /* hide what's about to animate before anything paints. animations.js drops
-     the class as soon as it takes over; the timeout is the failsafe for when
-     it never does (blocked CDN, script error) so the page still renders. */
+  /* see index.html - gate, plus a failsafe if animations.js never loads */
   (function () {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var root = document.documentElement;
@@ -162,7 +157,7 @@
         <span class="balance-value">103<span class="balance-cur">points</span></span>
         <span class="balance-bar" aria-hidden="true"><span style="width:37.5%"></span></span>
         <span class="balance-gap">172 more to reach the 275 point minimum</span>
-        <span class="btn btn-lg-cta btn-on-blue" style="margin-top:20px">
+        <span class="btn btn-lg-cta btn-on-dark" style="margin-top:20px">
           Open wallet <span class="arrow" aria-hidden="true">&rarr;</span>
         </span>
       </a>
