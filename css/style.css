@@ -1018,7 +1018,10 @@ a{ text-decoration:none; }
   display:flex;
   align-items:center;
   padding:64px 0 70px;
-  background:linear-gradient(120deg,#EA231A 0%,#E4332B 52%,#CE1A12 100%);
+  /* deeper than the button red. the band is the largest area of flat colour
+     on the page, and at the button's value it read orange rather than brand -
+     which the white glow in the artwork laid over it only lifted further. */
+  background:linear-gradient(120deg,#B52219 0%,#A3201A 52%,#7E130D 100%);
 }
 
 /* one drawing over the whole band rather than three sheets at three opacities -
