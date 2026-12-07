@@ -499,14 +499,15 @@
   function initParallax() {
     if (!desktop.matches) return;
 
-    // the photo drifts inside its frame, never the frame: the frame carries the mask
-    // that dissolves it into the page, and moving that dragged the bottom fade below
-    // the section and left a hard sliced edge.
+    // the photo drifts inside its frame, never the frame: the frame is what bleeds
+    // to the edges of the band, and moving that showed the page behind it.
+    // 3 rather than 5 because the frame's overshoot has to cover the drift, and
+    // every per cent of overshoot crops the top of the subject's head.
     // 'top top' because the hero is already on screen at load.
     var heroImg = document.querySelector('.hero-visual-img');
     if (heroImg) {
       gsap.fromTo(heroImg, { yPercent: 0 }, {
-        yPercent: 5, ease: 'none',
+        yPercent: 3, ease: 'none',
         scrollTrigger: { trigger: '.hero-section', start: 'top top', end: 'bottom top', scrub: 0.8 }
       });
     }
