@@ -12,9 +12,11 @@
   --glass-face:rgba(255,255,255,.66);
   --glass-line:rgba(255,255,255,.85);
   --glass-edge:rgba(225,124,120,.28);
-  /* body grey needs to be a bit darker with blue behind it. everything else
-     uses the shared tokens. */
-  --on-glass-dim:#575352;
+  /* darker than the shared body grey, because this one is read off the sky
+     as well as off the glass. the bar across the top has no panel under it,
+     and where a red band passes beneath it the shared grey came out at 3.8.
+     everything else here uses the shared tokens. */
+  --on-glass-dim:#484443;
   --on-glass-faint:#656261;
   --field-face:rgba(255,255,255,.74);
   --field-line:rgba(215,103,98,.34);
