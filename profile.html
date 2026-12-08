@@ -42,7 +42,7 @@
 </head>
 <body class="app-body">
 
-<a class="skip-link" href="#main">Skip to the main content</a>
+<a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to the main content</a>
 
 <!-- Lucide 0.544 (ISC), inlined. stroke-width lives in app.css, not here -
      see dashboard.html for why. -->
@@ -84,6 +84,12 @@
 
       <!-- ahead of the toggler so these stay on the top row on a phone -->
       <div class="app-actions order-lg-3">
+          <button type="button" class="lang-trigger" data-lang-trigger aria-label="Language: English. Choose another">
+            <span class="lang-trigger-flag"></span>
+            <span class="lang-current">English</span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+
         <button type="button" class="icon-btn" aria-label="Notifications">
           <svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-bell"/></svg>
           <span class="dot" aria-hidden="true"></span>
@@ -101,11 +107,11 @@
                 <span>alex.carter@example.com</span>
               </span>
             </div>
-            <a class="menu-item" href="profile.html"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-user"/></svg>My profile</a>
-            <a class="menu-item" href="wallet.html"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wallet"/></svg>My wallet</a>
-            <a class="menu-item" href="index.html#faq"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-help"/></svg>Help</a>
+            <a class="menu-item" href="profile.html" data-i18n="app.myProfile"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-user"/></svg>My profile</a>
+            <a class="menu-item" href="wallet.html" data-i18n="app.myWallet"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wallet"/></svg>My wallet</a>
+            <a class="menu-item" href="index.html#faq" data-i18n="foot.help"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-help"/></svg>Help</a>
             <hr class="menu-rule">
-            <a class="menu-item is-out" href="signin.html"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg>Log out</a>
+            <a class="menu-item is-out" href="signin.html" data-i18n="app.logout"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg>Log out</a>
           </div>
         </div>
       </div>
@@ -117,10 +123,10 @@
 
       <div class="collapse navbar-collapse order-lg-2" id="primaryNav">
         <ul class="navbar-nav primary-nav mx-auto">
-          <li class="nav-item"><a class="nav-link" href="dashboard.html"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-home"/></svg>Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="wallet.html"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wallet"/></svg>Wallet</a></li>
-          <li class="nav-item"><a class="nav-link" href="invite.html"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-invite"/></svg>Invite</a></li>
-          <li class="nav-item"><a class="nav-link active" href="profile.html"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-user"/></svg>Profile</a></li>
+          <li class="nav-item"><a class="nav-link" href="dashboard.html" data-i18n="app.home"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-home"/></svg>Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="wallet.html" data-i18n="app.wallet"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wallet"/></svg>Wallet</a></li>
+          <li class="nav-item"><a class="nav-link" href="invite.html" data-i18n="app.invite"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-invite"/></svg>Invite</a></li>
+          <li class="nav-item"><a class="nav-link active" href="profile.html" data-i18n="app.profile"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-user"/></svg>Profile</a></li>
         </ul>
       </div>
     </nav>
@@ -131,7 +137,7 @@
   <div class="container screen">
 
     <div class="screen-head" data-anim="up">
-      <h1 class="screen-title">My profile</h1>
+      <h1 class="screen-title" data-i18n="app.myProfile">My profile</h1>
       <p class="screen-sub">Who you are, what you have told us, and what that is worth.</p>
     </div>
 
@@ -158,7 +164,7 @@
         <span class="stat-note">Surveys and profiling surveys</span>
       </article>
       <article class="panel stat third">
-        <span class="stat-label">Lifetime</span>
+        <span class="stat-label" data-i18n="w.lifetime">Lifetime</span>
         <span class="stat-value"><span data-count="653">653</span><span class="unit">points</span></span>
         <span class="stat-note">Earned since you joined</span>
       </article>
@@ -178,80 +184,80 @@
         <li class="detail" data-edit data-field="first" data-kind="text"
             data-label="First name" data-value="Alex">
           <div class="detail-main">
-            <span class="detail-label">First name</span>
+            <span class="detail-label" data-i18n="f.first">First name</span>
             <span class="detail-value" data-value-text>Alex</span>
           </div>
-          <button class="detail-edit" type="button">
+          <button class="detail-edit" type="button" data-i18n="btn.edit">
             <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-edit"/></svg>Edit
           </button>
         </li>
         <li class="detail" data-edit data-field="last" data-kind="text"
             data-label="Last name" data-value="Carter">
           <div class="detail-main">
-            <span class="detail-label">Last name</span>
+            <span class="detail-label" data-i18n="f.last">Last name</span>
             <span class="detail-value" data-value-text>Carter</span>
           </div>
-          <button class="detail-edit" type="button">
+          <button class="detail-edit" type="button" data-i18n="btn.edit">
             <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-edit"/></svg>Edit
           </button>
         </li>
         <li class="detail" data-edit data-field="password" data-kind="password"
             data-label="Password" data-value="" data-hint="At least 10 characters. Changing it signs you out everywhere else.">
           <div class="detail-main">
-            <span class="detail-label">Password</span>
+            <span class="detail-label" data-i18n="f.password">Password</span>
             <span class="detail-value" data-value-text>••••••••</span>
           </div>
-          <button class="detail-edit" type="button">
+          <button class="detail-edit" type="button" data-i18n="btn.edit">
             <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-edit"/></svg>Edit
           </button>
         </li>
         <li class="detail" data-edit data-field="gender" data-kind="choice"
             data-label="Gender" data-value="Female" data-options="Female|Male|Another term|Prefer not to say">
           <div class="detail-main">
-            <span class="detail-label">Gender</span>
+            <span class="detail-label" data-i18n="f.gender">Gender</span>
             <span class="detail-value" data-value-text>Female</span>
           </div>
-          <button class="detail-edit" type="button">
+          <button class="detail-edit" type="button" data-i18n="btn.edit">
             <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-edit"/></svg>Edit
           </button>
         </li>
         <li class="detail" data-edit data-field="born" data-kind="date"
             data-label="Birth date" data-value="1994-03-14" data-hint="Surveys are matched on your age, so this one needs to be right.">
           <div class="detail-main">
-            <span class="detail-label">Birth date</span>
+            <span class="detail-label" data-i18n="f.birth">Birth date</span>
             <span class="detail-value" data-value-text>14 March 1994</span>
           </div>
-          <button class="detail-edit" type="button">
+          <button class="detail-edit" type="button" data-i18n="btn.edit">
             <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-edit"/></svg>Edit
           </button>
         </li>
         <li class="detail" data-edit data-field="country" data-kind="country"
             data-label="Country" data-value="Netherlands" data-hint="Your country decides which surveys you are offered.">
           <div class="detail-main">
-            <span class="detail-label">Country</span>
+            <span class="detail-label" data-i18n="f.country">Country</span>
             <span class="detail-value" data-value-text>Netherlands</span>
           </div>
-          <button class="detail-edit" type="button">
+          <button class="detail-edit" type="button" data-i18n="btn.edit">
             <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-edit"/></svg>Edit
           </button>
         </li>
         <li class="detail" data-edit data-field="region" data-kind="region"
             data-label="Region" data-value="Noord-Holland" data-hint="The regions on offer follow the country above.">
           <div class="detail-main">
-            <span class="detail-label">Region</span>
+            <span class="detail-label" data-i18n="f.region">Region</span>
             <span class="detail-value" data-value-text>Noord-Holland</span>
           </div>
-          <button class="detail-edit" type="button">
+          <button class="detail-edit" type="button" data-i18n="btn.edit">
             <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-edit"/></svg>Edit
           </button>
         </li>
         <li class="detail" data-edit data-field="post" data-kind="text"
             data-label="Postal code" data-value="1017 CV">
           <div class="detail-main">
-            <span class="detail-label">Postal code</span>
+            <span class="detail-label" data-i18n="f.postal">Postal code</span>
             <span class="detail-value" data-value-text>1017 CV</span>
           </div>
-          <button class="detail-edit" type="button">
+          <button class="detail-edit" type="button" data-i18n="btn.edit">
             <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-edit"/></svg>Edit
           </button>
         </li>
@@ -268,7 +274,7 @@
             <span class="detail-label">Signed in on this device</span>
             <span class="detail-value">Since 5 October, 09:14</span>
           </div>
-          <a href="signin.html" class="detail-edit">
+          <a href="signin.html" class="detail-edit" data-i18n="app.logout">
             <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg>Log out
           </a>
         </li>
@@ -293,7 +299,7 @@
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content app-modal">
       <span class="modal-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><use href="#i-edit"/></svg></span>
-      <h2 id="editTitle" data-edit-title>Edit</h2>
+      <h2 id="editTitle" data-edit-title data-i18n="btn.edit">Edit</h2>
       <p data-edit-sub>Change what we hold for this field.</p>
 
       <form data-edit-form>
@@ -341,11 +347,11 @@
       <span class="brand-name">Gavenze</span>
     </a>
     <nav class="app-footer-nav" aria-label="Footer">
-      <a href="index.html#how">How it works</a>
-      <a href="index.html#faq">Help</a>
-      <a href="terms-conditions.html">Terms</a>
-      <a href="privacy-policy.html">Privacy</a>
-      <a href="mailto:support@gavenze.com">Contact</a>
+      <a href="index.html#how" data-i18n="nav.how">How it works</a>
+      <a href="index.html#faq" data-i18n="foot.help">Help</a>
+      <a href="terms-conditions.html" data-i18n="foot.termsShort">Terms</a>
+      <a href="privacy-policy.html" data-i18n="foot.privacyShort">Privacy</a>
+      <a href="mailto:support@gavenze.com" data-i18n="foot.contact">Contact</a>
     </nav>
     <p class="app-footer-copy">
       &copy; 2026 Gavenze &mdash; a brand by Main Frame Ltd, registered in Sofia, Bulgaria.
@@ -359,5 +365,6 @@
 <script src="js/main.js"></script>
 <script src="js/animations.js"></script>
 <script src="js/app.js"></script>
+<script src="js/i18n.js"></script>
 </body>
 </html>

@@ -40,7 +40,7 @@
 </head>
 <body>
 
-<a class="skip-link" href="#main">Skip to the main content</a>
+<a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to the main content</a>
 
 <!-- ---- header ---- -->
 <header class="site-header" id="siteHeader">
@@ -61,14 +61,20 @@
              these two the other way round the second link jumped you back up
              and the lit underline hopped backwards as you scrolled. -->
         <ul class="navbar-nav primary-nav mx-auto">
-          <li class="nav-item"><a class="nav-link" href="index.html#rewards">Rewards</a></li>
-          <li class="nav-item"><a class="nav-link" href="index.html#how">How it works</a></li>
-          <li class="nav-item"><a class="nav-link" href="index.html#topics">Topics</a></li>
-          <li class="nav-item"><a class="nav-link" href="index.html#faq">FAQ</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#rewards" data-i18n="nav.rewards">Rewards</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#how" data-i18n="nav.how">How it works</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#topics" data-i18n="nav.topics">Topics</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#faq" data-i18n="nav.faq">FAQ</a></li>
         </ul>
         <div class="header-actions">
-          <a href="signin.html" class="login-link">Log in</a>
-          <a href="signup.html" class="btn btn-brand btn-nav-cta">Get started free <span class="arrow" aria-hidden="true">→</span></a>
+          <button type="button" class="lang-trigger" data-lang-trigger aria-label="Language: English. Choose another">
+            <span class="lang-trigger-flag"></span>
+            <span class="lang-current">English</span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+
+          <a href="signin.html" class="login-link" data-i18n="nav.login">Log in</a>
+          <a href="signup.html" class="btn btn-brand btn-nav-cta" data-i18n="nav.cta">Get started free <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
     </nav>
@@ -80,7 +86,7 @@
 
     <div class="legal-head">
       <span class="eyebrow">LEGAL</span>
-      <h1 class="legal-title">Privacy policy</h1>
+      <h1 class="legal-title" data-i18n="foot.privacy">Privacy policy</h1>
       <p class="legal-updated">Last updated on 30 September 2025</p>
     </div>
 
@@ -219,21 +225,21 @@
           <img src="assets/logo-mark.png" alt="" class="brand-mark">
           <span class="brand-name">Gavenze</span>
         </div>
-        <p class="footer-tagline">Share your opinion. Earn rewards.</p>
+        <p class="footer-tagline" data-i18n="foot.tagline">Share your opinion. Earn rewards.</p>
       </div>
 
       <nav class="footer-nav" aria-label="Footer">
         <ul class="list-unstyled mb-0">
-          <li><a href="index.html#how">How it works</a></li>
-          <li><a href="index.html#rewards">Rewards</a></li>
-          <li><a href="index.html#faq">Questions and answers</a></li>
-          <li><a href="terms-conditions.html">Terms and conditions</a></li>
-          <li><a href="privacy-policy.html">Privacy policy</a></li>
+          <li><a href="index.html#how" data-i18n="nav.how">How it works</a></li>
+          <li><a href="index.html#rewards" data-i18n="nav.rewards">Rewards</a></li>
+          <li><a href="index.html#faq" data-i18n="sec.faq.title">Questions and answers</a></li>
+          <li><a href="terms-conditions.html" data-i18n="foot.terms">Terms and conditions</a></li>
+          <li><a href="privacy-policy.html" data-i18n="foot.privacy">Privacy policy</a></li>
         </ul>
       </nav>
 
       <div class="footer-company">
-        <p class="footer-company-line">Gavenze is a brand by</p>
+        <p class="footer-company-line" data-i18n="foot.brandby">Gavenze is a brand by</p>
         <p class="footer-company-name">Main Frame Ltd</p>
         <p class="footer-company-year">&copy; 2026 Gavenze</p>
       </div>
@@ -254,5 +260,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="js/main.js"></script>
 <script src="js/animations.js"></script>
+<script src="js/i18n.js"></script>
 </body>
 </html>

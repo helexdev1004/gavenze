@@ -43,7 +43,7 @@
 </head>
 <body class="auth-body">
 
-<a class="skip-link" href="#main">Skip to the main content</a>
+<a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to the main content</a>
 
 <!-- just what these two pages use. Lucide 0.544 (ISC). stroke-width is on each
      symbol here rather than in CSS - they all draw at one size. -->
@@ -69,8 +69,14 @@
       <span class="brand-name">Gavenze</span>
     </a>
     <div class="auth-bar-aside">
-      <span class="d-none d-sm-inline">New to Gavenze?</span>
-      <a href="signup.html" class="btn btn-ghost">Create an account</a>
+          <button type="button" class="lang-trigger" data-lang-trigger aria-label="Language: English. Choose another">
+            <span class="lang-trigger-flag"></span>
+            <span class="lang-current">English</span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+
+      <span class="d-none d-sm-inline" data-i18n="auth.newhere">New to Gavenze?</span>
+      <a href="signup.html" class="btn btn-ghost" data-i18n="auth.createAccount">Create an account</a>
     </div>
   </div>
 </header>
@@ -81,7 +87,7 @@
 
 
       <div class="auth-card glass is-centred" data-anim="zoom">
-        <h1 class="auth-title">Welcome back</h1>
+        <h1 class="auth-title" data-i18n="auth.welcome">Welcome back</h1>
         <p class="auth-sub">Log in to see the surveys open to you and what you have earned.</p>
 
         <form class="auth-form" novalidate data-auth-form>
@@ -92,15 +98,15 @@
 
           <div class="fields">
             <label class="field is-full" data-field>
-              <span class="field-label">Email address</span>
+              <span class="field-label" data-i18n="f.email">Email address</span>
               <span class="field-wrap">
                 <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg>
                 <input class="field-input" id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required data-rule="email">
               </span>
-              <span class="field-error">Enter an email address in the form you@example.com.</span>
+              <span class="field-error" data-i18n="f.err.email">Enter an email address in the form you@example.com.</span>
             </label>
             <label class="field is-full" data-field>
-              <span class="field-label">Password</span>
+              <span class="field-label" data-i18n="f.password">Password</span>
               <span class="field-wrap">
                 <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg>
                 <input class="field-input" id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required data-rule="required">
@@ -110,15 +116,15 @@
             </label>
           </div>
 
-          <a href="forgot-password.html" class="auth-link auth-forgot">Forgot your password?</a>
+          <a href="forgot-password.html" class="auth-link auth-forgot" data-i18n="auth.forgot">Forgot your password?</a>
 
-          <button type="submit" class="btn btn-brand auth-submit">
+          <button type="submit" class="btn btn-brand auth-submit" data-i18n="nav.login">
             Log in <span class="arrow" aria-hidden="true">&rarr;</span>
           </button>
         </form>
 
-        <p class="auth-switch">
-          No account yet? <a href="signup.html" class="auth-link">Create one in a minute</a>
+        <p class="auth-switch" data-i18n="auth.noaccount">
+          No account yet? <a href="signup.html" class="auth-link" data-i18n="auth.createMinute">Create one in a minute</a>
         </p>
       </div>
 
@@ -133,11 +139,11 @@
       <span class="brand-name">Gavenze</span>
     </a>
     <nav class="app-footer-nav" aria-label="Footer">
-      <a href="index.html#how">How it works</a>
-      <a href="index.html#faq">Help</a>
-      <a href="terms-conditions.html">Terms</a>
-      <a href="privacy-policy.html">Privacy</a>
-      <a href="mailto:support@gavenze.com">Contact</a>
+      <a href="index.html#how" data-i18n="nav.how">How it works</a>
+      <a href="index.html#faq" data-i18n="foot.help">Help</a>
+      <a href="terms-conditions.html" data-i18n="foot.termsShort">Terms</a>
+      <a href="privacy-policy.html" data-i18n="foot.privacyShort">Privacy</a>
+      <a href="mailto:support@gavenze.com" data-i18n="foot.contact">Contact</a>
     </nav>
     <p class="app-footer-copy">
       &copy; 2026 Gavenze &mdash; a brand by Main Frame Ltd, registered in Sofia, Bulgaria.
@@ -150,5 +156,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="js/animations.js"></script>
 <script src="js/auth.js"></script>
+<script src="js/i18n.js"></script>
 </body>
 </html>

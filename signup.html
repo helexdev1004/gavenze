@@ -41,7 +41,7 @@
 </head>
 <body class="auth-body">
 
-<a class="skip-link" href="#main">Skip to the main content</a>
+<a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to the main content</a>
 
 <!-- just what these two pages use. Lucide 0.544 (ISC). stroke-width is on each
      symbol here rather than in CSS - they all draw at one size. -->
@@ -66,8 +66,14 @@
       <span class="brand-name">Gavenze</span>
     </a>
     <div class="auth-bar-aside">
-      <span class="d-none d-sm-inline">Already a member?</span>
-      <a href="signin.html" class="btn btn-ghost">Log in</a>
+          <button type="button" class="lang-trigger" data-lang-trigger aria-label="Language: English. Choose another">
+            <span class="lang-trigger-flag"></span>
+            <span class="lang-current">English</span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+
+      <span class="d-none d-sm-inline" data-i18n="auth.already">Already a member?</span>
+      <a href="signin.html" class="btn btn-ghost" data-i18n="nav.login">Log in</a>
     </div>
   </div>
 </header>
@@ -80,7 +86,7 @@
            has to hold "Choose a country first" on one line and a native select
            truncates rather than wrapping. -->
       <div class="auth-card glass is-wide" data-anim="up">
-          <h1 class="auth-title">Create your account</h1>
+          <h1 class="auth-title" data-i18n="auth.signupTitle">Create your account</h1>
           <p class="auth-sub">It takes a minute, costs nothing, and the first surveys are waiting.</p>
 
         <form class="auth-form" novalidate data-auth-form>
@@ -91,7 +97,7 @@
 
           <div class="fields">
             <label class="field" data-field>
-              <span class="field-label">First name</span>
+              <span class="field-label" data-i18n="f.first">First name</span>
               <span class="field-wrap">
                 <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg>
                 <input class="field-input" id="first" name="first" type="text" autocomplete="given-name" placeholder="Alex" required data-rule="required">
@@ -100,7 +106,7 @@
               <span class="field-error">Tell us your first name.</span>
             </label>
             <label class="field" data-field>
-              <span class="field-label">Last name</span>
+              <span class="field-label" data-i18n="f.last">Last name</span>
               <span class="field-wrap">
                 <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg>
                 <input class="field-input" id="last" name="last" type="text" autocomplete="family-name" placeholder="Carter" required data-rule="required">
@@ -109,16 +115,16 @@
               <span class="field-error">Tell us your last name.</span>
             </label>
             <label class="field is-full" data-field>
-              <span class="field-label">Email address</span>
+              <span class="field-label" data-i18n="f.email">Email address</span>
               <span class="field-wrap">
                 <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg>
                 <input class="field-input" id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required data-rule="email">
               </span>
               
-              <span class="field-error">Enter an email address in the form you@example.com.</span>
+              <span class="field-error" data-i18n="f.err.email">Enter an email address in the form you@example.com.</span>
             </label>
             <label class="field is-full" data-field>
-              <span class="field-label">Password</span>
+              <span class="field-label" data-i18n="f.password">Password</span>
               <span class="field-wrap">
                 <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg>
                 <input class="field-input" id="password" name="password" type="password" autocomplete="new-password" placeholder="At least 10 characters" required data-rule="password">
@@ -128,7 +134,7 @@
               <span class="field-error">Use at least 10 characters.</span>
             </label>
             <label class="field" data-field>
-              <span class="field-label">Gender</span>
+              <span class="field-label" data-i18n="f.gender">Gender</span>
               <span class="field-wrap">
                 <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-users"/></svg>
                 <select class="field-input" id="gender" name="gender" required data-rule="required"><option value="" selected disabled>Choose one</option><option>Female</option><option>Male</option><option>Another term</option><option>Prefer not to say</option></select>
@@ -137,7 +143,7 @@
               <span class="field-error">Choose one.</span>
             </label>
             <label class="field" data-field>
-              <span class="field-label">Birth date</span>
+              <span class="field-label" data-i18n="f.birth">Birth date</span>
               <span class="field-wrap">
                 <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg>
                 <input class="field-input" id="born" name="born" type="date" required data-rule="age16">
@@ -146,7 +152,7 @@
               <span class="field-error">You need to be at least 16 to join.</span>
             </label>
             <label class="field" data-field>
-              <span class="field-label">Country</span>
+              <span class="field-label" data-i18n="f.country">Country</span>
               <span class="field-wrap">
                 <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg>
                 <select class="field-input" id="country" name="country" required data-rule="required" data-country><option value="" selected disabled>Choose your country</option><option>Belgium</option><option>France</option><option>Germany</option><option>Italy</option><option>Netherlands</option><option>Portugal</option><option>Spain</option></select>
@@ -155,7 +161,7 @@
               <span class="field-error">Choose your country.</span>
             </label>
             <label class="field" data-field>
-              <span class="field-label">Region</span>
+              <span class="field-label" data-i18n="f.region">Region</span>
               <span class="field-wrap">
                 <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>
                 <select class="field-input" id="region" name="region" required data-rule="required" data-region disabled><option value="" selected disabled>Choose a country first</option></select>
@@ -164,7 +170,7 @@
               <span class="field-error">Choose your region.</span>
             </label>
             <label class="field is-full" data-field>
-              <span class="field-label">Postal code</span>
+              <span class="field-label" data-i18n="f.postal">Postal code</span>
               <span class="field-wrap">
                 <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hash"/></svg>
                 <input class="field-input" id="post" name="post" type="text" autocomplete="postal-code" placeholder="1017 CV" required data-rule="required">
@@ -177,11 +183,11 @@
           <div class="consents">
             <label class="consent" data-consent>
               <input type="checkbox" id="acceptTerms" required>
-              <span>I accept the <a href="terms-conditions.html">terms and conditions</a>.</span>
+              <span data-i18n="f.accept">I accept the <a href="terms-conditions.html">terms and conditions</a>.</span>
             </label>
             <label class="consent" data-consent>
               <input type="checkbox" id="acceptPrivacy" required>
-              <span>I accept the <a href="privacy-policy.html">privacy policy</a>.</span>
+              <span data-i18n="f.accept">I accept the <a href="privacy-policy.html">privacy policy</a>.</span>
             </label>
           </div>
 
@@ -191,7 +197,7 @@
         </form>
 
         <p class="auth-switch">
-          Already have an account? <a href="signin.html" class="auth-link">Log in</a>
+          Already have an account? <a href="signin.html" class="auth-link" data-i18n="nav.login">Log in</a>
         </p>
       </div>
 
@@ -206,11 +212,11 @@
       <span class="brand-name">Gavenze</span>
     </a>
     <nav class="app-footer-nav" aria-label="Footer">
-      <a href="index.html#how">How it works</a>
-      <a href="index.html#faq">Help</a>
-      <a href="terms-conditions.html">Terms</a>
-      <a href="privacy-policy.html">Privacy</a>
-      <a href="mailto:support@gavenze.com">Contact</a>
+      <a href="index.html#how" data-i18n="nav.how">How it works</a>
+      <a href="index.html#faq" data-i18n="foot.help">Help</a>
+      <a href="terms-conditions.html" data-i18n="foot.termsShort">Terms</a>
+      <a href="privacy-policy.html" data-i18n="foot.privacyShort">Privacy</a>
+      <a href="mailto:support@gavenze.com" data-i18n="foot.contact">Contact</a>
     </nav>
     <p class="app-footer-copy">
       &copy; 2026 Gavenze &mdash; a brand by Main Frame Ltd, registered in Sofia, Bulgaria.
@@ -223,5 +229,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="js/animations.js"></script>
 <script src="js/auth.js"></script>
+<script src="js/i18n.js"></script>
 </body>
 </html>

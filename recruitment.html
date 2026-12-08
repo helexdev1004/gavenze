@@ -42,7 +42,7 @@
 </head>
 <body class="app-body">
 
-<a class="skip-link" href="#main">Skip to the main content</a>
+<a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to the main content</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
   <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" stroke="var(--ic-1,currentColor)" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="var(--ic-1,currentColor)" /></symbol>
@@ -92,6 +92,12 @@
 
       <!-- ahead of the toggler so these stay on the top row on a phone -->
       <div class="app-actions order-lg-3">
+          <button type="button" class="lang-trigger" data-lang-trigger aria-label="Language: English. Choose another">
+            <span class="lang-trigger-flag"></span>
+            <span class="lang-current">English</span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+
         <button type="button" class="icon-btn" aria-label="Notifications">
           <svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-bell"/></svg>
           <span class="dot" aria-hidden="true"></span>
@@ -109,11 +115,11 @@
                 <span>alex.carter@example.com</span>
               </span>
             </div>
-            <a class="menu-item" href="profile.html"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-user"/></svg>My profile</a>
-            <a class="menu-item" href="wallet.html"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wallet"/></svg>My wallet</a>
-            <a class="menu-item" href="index.html#faq"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-help"/></svg>Help</a>
+            <a class="menu-item" href="profile.html" data-i18n="app.myProfile"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-user"/></svg>My profile</a>
+            <a class="menu-item" href="wallet.html" data-i18n="app.myWallet"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wallet"/></svg>My wallet</a>
+            <a class="menu-item" href="index.html#faq" data-i18n="foot.help"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-help"/></svg>Help</a>
             <hr class="menu-rule">
-            <a class="menu-item is-out" href="signin.html"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg>Log out</a>
+            <a class="menu-item is-out" href="signin.html" data-i18n="app.logout"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-out"/></svg>Log out</a>
           </div>
         </div>
       </div>
@@ -125,10 +131,10 @@
 
       <div class="collapse navbar-collapse order-lg-2" id="primaryNav">
         <ul class="navbar-nav primary-nav mx-auto">
-          <li class="nav-item"><a class="nav-link" href="dashboard.html"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-home"/></svg>Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="wallet.html"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wallet"/></svg>Wallet</a></li>
-          <li class="nav-item"><a class="nav-link" href="invite.html"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-invite"/></svg>Invite</a></li>
-          <li class="nav-item"><a class="nav-link" href="profile.html"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-user"/></svg>Profile</a></li>
+          <li class="nav-item"><a class="nav-link" href="dashboard.html" data-i18n="app.home"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-home"/></svg>Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="wallet.html" data-i18n="app.wallet"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-wallet"/></svg>Wallet</a></li>
+          <li class="nav-item"><a class="nav-link" href="invite.html" data-i18n="app.invite"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-invite"/></svg>Invite</a></li>
+          <li class="nav-item"><a class="nav-link" href="profile.html" data-i18n="app.profile"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-user"/></svg>Profile</a></li>
         </ul>
       </div>
     </nav>
@@ -150,7 +156,7 @@
 
         <!-- ---- step one: what this is, and the two things to accept ---- -->
         <section data-pane="info">
-          <h1 class="auth-title">Share your opinion. Earn rewards.</h1>
+          <h1 class="auth-title" data-i18n="foot.tagline">Share your opinion. Earn rewards.</h1>
           <p class="auth-sub">
             Gavenze puts you in touch with companies and organisations that want
             your opinion. By answering the surveys offered here you help them build new
@@ -195,18 +201,18 @@
               <div class="consents">
                 <label class="consent" data-consent>
                   <input type="checkbox" id="acceptPrivacy" required>
-                  <span>I accept the <a href="privacy-policy.html" target="_blank" rel="noopener">privacy policy</a>.</span>
+                  <span data-i18n="f.accept">I accept the <a href="privacy-policy.html" target="_blank" rel="noopener">privacy policy</a>.</span>
                 </label>
                 <label class="consent" data-consent>
                   <input type="checkbox" id="acceptTerms" required>
-                  <span>I accept the <a href="terms-conditions.html" target="_blank" rel="noopener">terms and conditions</a>.</span>
+                  <span data-i18n="f.accept">I accept the <a href="terms-conditions.html" target="_blank" rel="noopener">terms and conditions</a>.</span>
                 </label>
               </div>
 
               <!-- Disabled until both are ticked rather than failing after the
                    press. There are only two of them and they are right above
                    the button, so there is nothing to explain. -->
-              <button type="submit" class="btn btn-brand auth-submit" data-consent-go disabled>
+              <button type="submit" class="btn btn-brand auth-submit" data-consent-go disabled data-i18n="btn.continue">
                 Continue <span class="arrow" aria-hidden="true">&rarr;</span>
               </button>
             </form>
@@ -220,7 +226,7 @@
             Back
           </button>
 
-          <h1 class="auth-title">Create your account</h1>
+          <h1 class="auth-title" data-i18n="auth.signupTitle">Create your account</h1>
 
           <p class="earned is-shown">
             <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg>
@@ -240,7 +246,7 @@
 
             <div class="fields">
               <label class="field" data-field>
-                <span class="field-label">First name</span>
+                <span class="field-label" data-i18n="f.first">First name</span>
                 <span class="field-wrap">
                   <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg>
                   <input class="field-input" id="first" name="first" type="text" autocomplete="given-name" placeholder="Alex" required data-rule="required">
@@ -248,7 +254,7 @@
                 <span class="field-error">Tell us your first name.</span>
               </label>
               <label class="field" data-field>
-                <span class="field-label">Last name</span>
+                <span class="field-label" data-i18n="f.last">Last name</span>
                 <span class="field-wrap">
                   <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg>
                   <input class="field-input" id="last" name="last" type="text" autocomplete="family-name" placeholder="Carter" required data-rule="required">
@@ -256,16 +262,16 @@
                 <span class="field-error">Tell us your last name.</span>
               </label>
               <label class="field is-full" data-field>
-                <span class="field-label">Email address</span>
+                <span class="field-label" data-i18n="f.email">Email address</span>
                 <span class="field-wrap">
                   <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg>
                   <input class="field-input" id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required data-rule="email">
                 </span>
                 <span class="field-hint">This is where your surveys arrive, so use one you read.</span>
-                <span class="field-error">Enter an email address in the form you@example.com.</span>
+                <span class="field-error" data-i18n="f.err.email">Enter an email address in the form you@example.com.</span>
               </label>
               <label class="field is-full" data-field>
-                <span class="field-label">Password</span>
+                <span class="field-label" data-i18n="f.password">Password</span>
                 <span class="field-wrap">
                   <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg>
                   <input class="field-input" id="password" name="password" type="password" autocomplete="new-password" placeholder="At least 10 characters" required data-rule="password">
@@ -275,7 +281,7 @@
                 <span class="field-error">Use at least 10 characters.</span>
               </label>
               <label class="field" data-field>
-                <span class="field-label">Birth date</span>
+                <span class="field-label" data-i18n="f.birth">Birth date</span>
                 <span class="field-wrap">
                   <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg>
                   <input class="field-input" id="born" name="born" type="date" required data-rule="age16">
@@ -283,7 +289,7 @@
                 <span class="field-error">You need to be at least 16 to join.</span>
               </label>
               <label class="field" data-field>
-                <span class="field-label">Country</span>
+                <span class="field-label" data-i18n="f.country">Country</span>
                 <span class="field-wrap">
                   <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg>
                   <select class="field-input" id="country" name="country" required data-rule="required"><option value="" selected disabled>Choose your country</option><option>Belgium</option><option>France</option><option>Germany</option><option>Italy</option><option>Netherlands</option><option>Portugal</option><option>Spain</option></select>
@@ -291,7 +297,7 @@
                 <span class="field-error">Choose your country.</span>
               </label>
               <label class="field is-full" data-field>
-                <span class="field-label">Postal code</span>
+                <span class="field-label" data-i18n="f.postal">Postal code</span>
                 <span class="field-wrap">
                   <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hash"/></svg>
                   <input class="field-input" id="post" name="post" type="text" autocomplete="postal-code" placeholder="1017 CV" required data-rule="required">
@@ -306,7 +312,7 @@
           </form>
 
           <p class="auth-switch">
-            Already have an account? <a href="signin.html" class="auth-link">Log in</a>
+            Already have an account? <a href="signin.html" class="auth-link" data-i18n="nav.login">Log in</a>
           </p>
         </section>
 
@@ -322,11 +328,11 @@
       <span class="brand-name">Gavenze</span>
     </a>
     <nav class="app-footer-nav" aria-label="Footer">
-      <a href="index.html#how">How it works</a>
-      <a href="index.html#faq">Help</a>
-      <a href="terms-conditions.html">Terms</a>
-      <a href="privacy-policy.html">Privacy</a>
-      <a href="mailto:support@gavenze.com">Contact</a>
+      <a href="index.html#how" data-i18n="nav.how">How it works</a>
+      <a href="index.html#faq" data-i18n="foot.help">Help</a>
+      <a href="terms-conditions.html" data-i18n="foot.termsShort">Terms</a>
+      <a href="privacy-policy.html" data-i18n="foot.privacyShort">Privacy</a>
+      <a href="mailto:support@gavenze.com" data-i18n="foot.contact">Contact</a>
     </nav>
     <p class="app-footer-copy">
       &copy; 2026 Gavenze &mdash; a brand by Main Frame Ltd, registered in Sofia, Bulgaria.
@@ -340,5 +346,6 @@
 <script src="js/main.js"></script>
 <script src="js/animations.js"></script>
 <script src="js/auth.js"></script>
+<script src="js/i18n.js"></script>
 </body>
 </html>

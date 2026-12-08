@@ -40,7 +40,7 @@
 </head>
 <body>
 
-<a class="skip-link" href="#main">Skip to the main content</a>
+<a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to the main content</a>
 
 <!-- ---- header ---- -->
 <header class="site-header" id="siteHeader">
@@ -61,14 +61,20 @@
              these two the other way round the second link jumped you back up
              and the lit underline hopped backwards as you scrolled. -->
         <ul class="navbar-nav primary-nav mx-auto">
-          <li class="nav-item"><a class="nav-link" href="index.html#rewards">Rewards</a></li>
-          <li class="nav-item"><a class="nav-link" href="index.html#how">How it works</a></li>
-          <li class="nav-item"><a class="nav-link" href="index.html#topics">Topics</a></li>
-          <li class="nav-item"><a class="nav-link" href="index.html#faq">FAQ</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#rewards" data-i18n="nav.rewards">Rewards</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#how" data-i18n="nav.how">How it works</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#topics" data-i18n="nav.topics">Topics</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#faq" data-i18n="nav.faq">FAQ</a></li>
         </ul>
         <div class="header-actions">
-          <a href="signin.html" class="login-link">Log in</a>
-          <a href="signup.html" class="btn btn-brand btn-nav-cta">Get started free <span class="arrow" aria-hidden="true">→</span></a>
+          <button type="button" class="lang-trigger" data-lang-trigger aria-label="Language: English. Choose another">
+            <span class="lang-trigger-flag"></span>
+            <span class="lang-current">English</span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+
+          <a href="signin.html" class="login-link" data-i18n="nav.login">Log in</a>
+          <a href="signup.html" class="btn btn-brand btn-nav-cta" data-i18n="nav.cta">Get started free <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
     </nav>
@@ -80,7 +86,7 @@
 
     <div class="legal-head">
       <span class="eyebrow">LEGAL</span>
-      <h1 class="legal-title">Terms and conditions</h1>
+      <h1 class="legal-title" data-i18n="foot.terms">Terms and conditions</h1>
       <p class="legal-updated">Last updated on 30 September 2025</p>
     </div>
 
@@ -139,7 +145,7 @@
       <p>The Website and our services may contain links to other websites or services available on the internet that are neither owned nor controlled by Gavenze. Links to these websites or services are provided solely for your convenience, and you access or use them at your own risk.</p>
       <h2>Disclaimer</h2>
       <p>The information we provide on the Website is general in nature. All information is provided &ldquo;as is&rdquo;, without warranty of any kind, express, implied or statutory, except where explicitly stated otherwise. This disclaimer includes, without limitation, all warranties of merchantability, fitness for a particular purpose and non-infringement. We strive to provide you with the most accurate information possible, but we make no representation, promise or warranty as to the accuracy or completeness of the information we provide on the Website. We reserve the right to modify, revise or change the Website or any information available at any time without notice. As a visitor and user, you use the Website and our services at your own risk. We are not responsible for the accuracy, usefulness or availability of the information transmitted or made available on the Website.</p>
-      <h2>Privacy</h2>
+      <h2 data-i18n="foot.privacyShort">Privacy</h2>
       <p>The privacy of visitors to and users of the Website is extremely important to us. Our privacy policy describes our information handling practices when you access the Website or use any of our services available on the Website. Please read our privacy policy carefully before using the Website or any of our services available on the Website.</p>
       <h2>User communications</h2>
       <p>Any comment, document, information or other communication that you publish, upload or submit on the Website, or that is displayed on the Website at your request, will be considered non-confidential and non-proprietary, and we will not be required to preserve the confidentiality of such communications. You are responsible for your communications. You must ensure that your communications do not infringe any copyright or registered trademark concerning any person, entity, product or service, nor violate any other right of any other person or entity. You will be solely responsible for any claim, damage or other liability arising from your use of the Website or from the uploading, publication or submission of any communication or the content of any of your communications. The opinions, advice, statements or other information contained in communications are those of their author and not ours. We do not endorse or guarantee the accuracy, completeness or usefulness of communications. Please do your best to ensure that the communications you publish, upload or submit on the Website are accurate.</p>
@@ -167,21 +173,21 @@
           <img src="assets/logo-mark.png" alt="" class="brand-mark">
           <span class="brand-name">Gavenze</span>
         </div>
-        <p class="footer-tagline">Share your opinion. Earn rewards.</p>
+        <p class="footer-tagline" data-i18n="foot.tagline">Share your opinion. Earn rewards.</p>
       </div>
 
       <nav class="footer-nav" aria-label="Footer">
         <ul class="list-unstyled mb-0">
-          <li><a href="index.html#how">How it works</a></li>
-          <li><a href="index.html#rewards">Rewards</a></li>
-          <li><a href="index.html#faq">Questions and answers</a></li>
-          <li><a href="terms-conditions.html">Terms and conditions</a></li>
-          <li><a href="privacy-policy.html">Privacy policy</a></li>
+          <li><a href="index.html#how" data-i18n="nav.how">How it works</a></li>
+          <li><a href="index.html#rewards" data-i18n="nav.rewards">Rewards</a></li>
+          <li><a href="index.html#faq" data-i18n="sec.faq.title">Questions and answers</a></li>
+          <li><a href="terms-conditions.html" data-i18n="foot.terms">Terms and conditions</a></li>
+          <li><a href="privacy-policy.html" data-i18n="foot.privacy">Privacy policy</a></li>
         </ul>
       </nav>
 
       <div class="footer-company">
-        <p class="footer-company-line">Gavenze is a brand by</p>
+        <p class="footer-company-line" data-i18n="foot.brandby">Gavenze is a brand by</p>
         <p class="footer-company-name">Main Frame Ltd</p>
         <p class="footer-company-year">&copy; 2026 Gavenze</p>
       </div>
@@ -202,5 +208,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="js/main.js"></script>
 <script src="js/animations.js"></script>
+<script src="js/i18n.js"></script>
 </body>
 </html>

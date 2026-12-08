@@ -45,7 +45,7 @@
 </head>
 <body>
 
-<a class="skip-link" href="#top">Skip to the main content</a>
+<a class="skip-link" href="#top" data-i18n="a11y.skip">Skip to the main content</a>
 
 <!-- ---- header ---- -->
 <header class="site-header" id="siteHeader">
@@ -66,14 +66,20 @@
              these two the other way round the second link jumped you back up
              and the lit underline hopped backwards as you scrolled. -->
         <ul class="navbar-nav primary-nav mx-auto">
-          <li class="nav-item"><a class="nav-link" href="#rewards">Rewards</a></li>
-          <li class="nav-item"><a class="nav-link" href="#how">How it works</a></li>
-          <li class="nav-item"><a class="nav-link" href="#topics">Topics</a></li>
-          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#rewards" data-i18n="nav.rewards">Rewards</a></li>
+          <li class="nav-item"><a class="nav-link" href="#how" data-i18n="nav.how">How it works</a></li>
+          <li class="nav-item"><a class="nav-link" href="#topics" data-i18n="nav.topics">Topics</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq" data-i18n="nav.faq">FAQ</a></li>
         </ul>
         <div class="header-actions">
-          <a href="signin.html" class="login-link">Log in</a>
-          <a href="signup.html" class="btn btn-brand btn-nav-cta">Get started free <span class="arrow" aria-hidden="true">→</span></a>
+          <button type="button" class="lang-trigger" data-lang-trigger aria-label="Language: English. Choose another">
+            <span class="lang-trigger-flag"></span>
+            <span class="lang-current">English</span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+
+          <a href="signin.html" class="login-link" data-i18n="nav.login">Log in</a>
+          <a href="signup.html" class="btn btn-brand btn-nav-cta" data-i18n="nav.cta">Get started free <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
     </nav>
@@ -88,7 +94,7 @@
     <div class="hero-row">
 
       <div class="hero-copy-col">
-        <span class="eyebrow" data-anim="stamp">QUICK AND EASY REGISTRATION</span>
+        <span class="eyebrow" data-anim="stamp" data-i18n="hero.eyebrow">QUICK AND EASY REGISTRATION</span>
 
         <h1 class="hero-heading" data-anim="chars" data-anim-delay="0.14">
           Share your opinion<br>
@@ -101,8 +107,8 @@
         </p>
 
         <div class="hero-cta-row" data-anim="stamp" data-anim-delay="0.92" data-anim-stagger="0.09" data-anim-group>
-          <a href="signup.html" class="btn btn-brand btn-lg-cta">Get started for free <span class="arrow" aria-hidden="true">→</span></a>
-          <a href="signin.html" class="btn btn-ghost btn-lg-cta">
+          <a href="signup.html" class="btn btn-brand btn-lg-cta" data-i18n="hero.cta">Get started for free <span class="arrow" aria-hidden="true">→</span></a>
+          <a href="signin.html" class="btn btn-ghost btn-lg-cta" data-i18n="nav.login">
             <span class="play-badge" aria-hidden="true">
               <svg width="13" height="13" viewBox="0 0 20 20" fill="none">
                 <circle cx="10" cy="6.6" r="3.4" stroke="currentColor" stroke-width="1.8"/>
@@ -121,7 +127,7 @@
                 <path d="M2 8.4h16" stroke="currentColor" stroke-width="1.6"/>
               </svg>
             </span>
-            <span>No bank details <br>required</span>
+            <span data-i18n-html="hero.p1">No bank details <br>required</span>
           </li>
           <li class="hero-point">
             <span class="point-icon" aria-hidden="true">
@@ -131,7 +137,7 @@
                 <path d="M10 8.4S8.9 3.3 6.7 3.3a2 2 0 0 0 0 4M10 8.4s1.1-5.1 3.3-5.1a2 2 0 0 1 0 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
               </svg>
             </span>
-            <span>Great <br>rewards</span>
+            <span data-i18n-html="hero.p2">Great <br>rewards</span>
           </li>
           <li class="hero-point">
             <span class="point-icon" aria-hidden="true">
@@ -141,7 +147,7 @@
                 <path d="M14.6 11.6v5M12.1 14.1h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
               </svg>
             </span>
-            <span>Free <br>registration</span>
+            <span data-i18n-html="hero.p3">Free <br>registration</span>
           </li>
         </ul>
       </div>
@@ -158,8 +164,8 @@
 <section class="rewards-section" id="rewards">
   <div class="container">
     <div class="section-head text-center" data-anim="mask" data-anim-stagger="0.12" data-anim-group>
-      <span class="eyebrow">REWARDS</span>
-      <h2 class="section-title">Trusted by the best companies around the world</h2>
+      <span class="eyebrow" data-i18n="sec.rewards.eyebrow">REWARDS</span>
+      <h2 class="section-title" data-i18n="sec.rewards.title">Trusted by the best companies around the world</h2>
       <p class="section-sub">
         For each successfully completed survey you will earn survey points. You will be
         able to exchange these points for rewards. Click below to see a list of all
@@ -245,7 +251,7 @@
     </ul>
 
     <div class="rewards-cta text-center">
-      <a href="payout-methods.html" class="btn btn-brand btn-lg-cta">See all rewards <span class="arrow" aria-hidden="true">→</span></a>
+      <a href="payout-methods.html" class="btn btn-brand btn-lg-cta" data-i18n="sec.rewards.cta">See all rewards <span class="arrow" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -256,8 +262,8 @@
     <div class="how-row">
 
       <div class="how-copy-col">
-        <span class="eyebrow" data-anim="up">HOW IT WORKS</span>
-        <h2 class="section-title how-title" data-anim="mask" data-anim-delay="0.1">3 steps</h2>
+        <span class="eyebrow" data-anim="up" data-i18n="sec.how.eyebrow">HOW IT WORKS</span>
+        <h2 class="section-title how-title" data-anim="mask" data-anim-delay="0.1" data-i18n="sec.how.title">3 steps</h2>
         <p class="how-sub" data-anim="mask" data-anim-delay="0.2">
           No hidden costs, no complications — just sign up, share your opinion,
           and get rewarded.
@@ -267,27 +273,27 @@
           <li class="step">
             <span class="step-num">1</span>
             <div class="step-body">
-              <h3 class="step-title">Sign up for free</h3>
+              <h3 class="step-title" data-i18n="sec.how.s1">Sign up for free</h3>
               <p class="step-text">Create your free account and start enjoying all the benefits.</p>
             </div>
           </li>
           <li class="step">
             <span class="step-num">2</span>
             <div class="step-body">
-              <h3 class="step-title">Take the surveys</h3>
+              <h3 class="step-title" data-i18n="sec.how.s2">Take the surveys</h3>
               <p class="step-text">Join quick surveys and share your opinion.</p>
             </div>
           </li>
           <li class="step">
             <span class="step-num">3</span>
             <div class="step-body">
-              <h3 class="step-title">Receive rewards</h3>
+              <h3 class="step-title" data-i18n="sec.how.s3">Receive rewards</h3>
               <p class="step-text">Earn exclusive rewards for completing surveys.</p>
             </div>
           </li>
         </ol>
 
-        <a href="signup.html" class="btn btn-brand btn-lg-cta how-cta">Get started for free <span class="arrow" aria-hidden="true">→</span></a>
+        <a href="signup.html" class="btn btn-brand btn-lg-cta how-cta" data-i18n="hero.cta">Get started for free <span class="arrow" aria-hidden="true">→</span></a>
       </div>
 
       <div class="how-visual-col" data-anim="focus" data-anim-delay="0.2">
@@ -304,7 +310,7 @@
 <section class="usecases-section" id="topics">
   <div class="container">
     <div class="section-head text-center" data-anim="mask" data-anim-stagger="0.12" data-anim-group>
-      <span class="eyebrow">SURVEY TOPICS</span>
+      <span class="eyebrow" data-i18n="sec.topics.eyebrow">SURVEY TOPICS</span>
       <h2 class="section-title">Questions on things you already know</h2>
       <p class="section-sub">
         Shopping, technology, new products, study and plenty more. Every survey takes
@@ -365,7 +371,7 @@
 <section class="impact-section">
   <div class="container">
     <div class="section-head text-center" data-anim="mask" data-anim-stagger="0.12" data-anim-group>
-      <span class="eyebrow">OUR COMMUNITY</span>
+      <span class="eyebrow" data-i18n="sec.community.eyebrow">OUR COMMUNITY</span>
       <h2 class="section-title">Thousands of members are already earning</h2>
       <p class="section-sub">Every survey you finish adds points to your balance. Here is what that comes to across the panel so far.</p>
     </div>
@@ -400,8 +406,8 @@
 <section class="faq-section" id="faq">
   <div class="container">
     <div class="section-head text-center" data-anim="mask" data-anim-stagger="0.12" data-anim-group>
-      <span class="eyebrow">FAQ</span>
-      <h2 class="section-title">Questions and answers</h2>
+      <span class="eyebrow" data-i18n="nav.faq">FAQ</span>
+      <h2 class="section-title" data-i18n="sec.faq.title">Questions and answers</h2>
       <p class="section-sub">Everything you need to know before you start. Still stuck? Our support team is a message away.</p>
     </div>
 
@@ -484,12 +490,12 @@
   <div class="cta-band">
     <img src="assets/cta-waves.svg" alt="" class="cta-shape">
     <div class="container cta-inner text-center">
-      <h2 class="cta-title">Ready to start earning?</h2>
+      <h2 class="cta-title" data-i18n="sec.cta.title">Ready to start earning?</h2>
       <p class="cta-text">
         Join thousands of members turning a few spare minutes into gift cards and cash.<br>
         Free to join, and we never ask for your bank details.
       </p>
-      <a href="signup.html" class="btn btn-white-cta btn-lg-cta">Get started for free <span class="arrow" aria-hidden="true">→</span></a>
+      <a href="signup.html" class="btn btn-white-cta btn-lg-cta" data-i18n="hero.cta">Get started for free <span class="arrow" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -506,21 +512,21 @@
           <img src="assets/logo-mark.png" alt="" class="brand-mark">
           <span class="brand-name">Gavenze</span>
         </div>
-        <p class="footer-tagline">Share your opinion. Earn rewards.</p>
+        <p class="footer-tagline" data-i18n="foot.tagline">Share your opinion. Earn rewards.</p>
       </div>
 
       <nav class="footer-nav" aria-label="Footer">
         <ul class="list-unstyled mb-0">
-          <li><a href="#how">How it works</a></li>
-          <li><a href="#rewards">Rewards</a></li>
-          <li><a href="#faq">Questions and answers</a></li>
-          <li><a href="terms-conditions.html">Terms and conditions</a></li>
-          <li><a href="privacy-policy.html">Privacy policy</a></li>
+          <li><a href="#how" data-i18n="nav.how">How it works</a></li>
+          <li><a href="#rewards" data-i18n="nav.rewards">Rewards</a></li>
+          <li><a href="#faq" data-i18n="sec.faq.title">Questions and answers</a></li>
+          <li><a href="terms-conditions.html" data-i18n="foot.terms">Terms and conditions</a></li>
+          <li><a href="privacy-policy.html" data-i18n="foot.privacy">Privacy policy</a></li>
         </ul>
       </nav>
 
       <div class="footer-company">
-        <p class="footer-company-line">Gavenze is a brand by</p>
+        <p class="footer-company-line" data-i18n="foot.brandby">Gavenze is a brand by</p>
         <p class="footer-company-name">Main Frame Ltd</p>
         <p class="footer-company-year">&copy; 2026 Gavenze</p>
       </div>
@@ -541,5 +547,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="js/main.js"></script>
 <script src="js/animations.js"></script>
+<script src="js/i18n.js"></script>
 </body>
 </html>

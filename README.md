@@ -83,6 +83,30 @@ Colours, radii, shadows and buttons are all CSS custom properties declared at
 the top of `style.css`. `app.css` and `auth.css` build on those rather than
 declaring their own, so changing `--red` moves the whole site.
 
+## Language
+
+Thirty-three languages in the picker in the header. The interface is
+translated - navigation, buttons, field labels, validation messages, the
+signed-in screens. The long marketing copy and the two legal pages are not,
+on purpose: those want a translator with the contract in front of them.
+
+```
+js/i18n.js           the picker, the flags, and the string swapping
+i18n/<code>.js       one dictionary per language, generated
+tools-build-i18n.py  the table they are generated from - edit this
+```
+
+Anything carrying a `data-i18n` attribute gets swapped. English is not a
+dictionary: it is read out of the markup on load and kept as the baseline, so
+English can never drift from what the pages actually say, and any key a
+dictionary is missing falls back to it.
+
+The chosen language is remembered in `localStorage` and `?lang=xx` overrides
+it, which is also how you link someone straight into a language.
+
+To add or fix a string, edit `tools-build-i18n.py` and re-run it. Editing a
+file in `i18n/` directly works until the next build overwrites it.
+
 ## Colour
 
 Black, red, white. The red is `#CE332C`, taken off the logo, and it is only
