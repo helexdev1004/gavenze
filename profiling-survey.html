@@ -138,7 +138,7 @@
   <div class="container screen">
 
     <div class="screen-head">
-      <a class="back-link" href="dashboard.html">
+      <a class="back-link" href="dashboard.html" data-i18n="t.backToSurveys">
         <svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chev-l"/></svg>
         Back to surveys
       </a>
@@ -146,13 +146,13 @@
       <div class="screen-head-split">
         <div>
           <h1 class="screen-title">Profiling survey #3100845</h1>
-          <p class="screen-sub">
+          <p class="screen-sub" data-i18n="t.threeQuestionsAboutYour">
             Three questions about your household. Nobody buying a survey sees your
             name &mdash; these only decide which surveys you are offered.
           </p>
         </div>
         <span class="quiz-pay">
-          <span class="quiz-pay-figure">9 <span class="unit">points</span></span>
+          <span class="quiz-pay-figure">9 <span class="unit" data-i18n="t.points2">points</span></span>
           <span class="quiz-pay-note"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg> about 6 minutes</span>
         </span>
       </div>
@@ -164,31 +164,31 @@
       <!-- single choice -->
       <fieldset class="panel question" data-question>
         <legend class="q-head">
-          <span class="q-num">Question 1 of 3</span>
-          <span class="q-text">Which of these best describes the household you live in?</span>
-          <span class="q-note">Choose one.</span>
+          <span class="q-num" data-i18n="t.questionOf">Question 1 of 3</span>
+          <span class="q-text" data-i18n="t.whichOfTheseBest">Which of these best describes the household you live in?</span>
+          <span class="q-note" data-i18n="t.chooseOne2">Choose one.</span>
         </legend>
 
         <div class="choices">
           <label class="choice">
             <input type="radio" name="household" value="alone" data-required>
-            <span class="choice-text">I live on my own</span>
+            <span class="choice-text" data-i18n="t.iLiveOnMy">I live on my own</span>
           </label>
           <label class="choice">
             <input type="radio" name="household" value="partner" data-required>
-            <span class="choice-text">With a partner, no children at home</span>
+            <span class="choice-text" data-i18n="t.withAPartnerNo">With a partner, no children at home</span>
           </label>
           <label class="choice">
             <input type="radio" name="household" value="children" data-required>
-            <span class="choice-text">With children living at home</span>
+            <span class="choice-text" data-i18n="t.withChildrenLivingAt">With children living at home</span>
           </label>
           <label class="choice">
             <input type="radio" name="household" value="shared" data-required>
-            <span class="choice-text">Shared with flatmates or other family</span>
+            <span class="choice-text" data-i18n="t.sharedWithFlatmatesOr">Shared with flatmates or other family</span>
           </label>
           <label class="choice">
             <input type="radio" name="household" value="na" data-required>
-            <span class="choice-text">Prefer not to say</span>
+            <span class="choice-text" data-i18n="t.preferNotToSay">Prefer not to say</span>
           </label>
         </div>
         <p class="q-error" data-q-error>Choose one of these to carry on.</p>
@@ -197,33 +197,33 @@
       <!-- multiple choice -->
       <fieldset class="panel question" data-question>
         <legend class="q-head">
-          <span class="q-num">Question 2 of 3</span>
-          <span class="q-text">Which of these have you bought in the last three months?</span>
-          <span class="q-note">Choose as many as apply, or none of them.</span>
+          <span class="q-num" data-i18n="t.questionOf2">Question 2 of 3</span>
+          <span class="q-text" data-i18n="t.whichOfTheseHave">Which of these have you bought in the last three months?</span>
+          <span class="q-note" data-i18n="t.chooseAsManyAs">Choose as many as apply, or none of them.</span>
         </legend>
 
         <div class="choices">
           <label class="choice">
             <input type="checkbox" name="bought" value="groceries" data-group="bought" data-required>
-            <span class="choice-text">Groceries delivered to your door</span>
+            <span class="choice-text" data-i18n="t.groceriesDeliveredToYour">Groceries delivered to your door</span>
           </label>
           <label class="choice">
             <input type="checkbox" name="bought" value="streaming" data-group="bought" data-required>
-            <span class="choice-text">A streaming or music subscription</span>
+            <span class="choice-text" data-i18n="t.aStreamingOrMusic">A streaming or music subscription</span>
           </label>
           <label class="choice">
             <input type="checkbox" name="bought" value="petfood" data-group="bought" data-required>
-            <span class="choice-text">Pet food or pet supplies</span>
+            <span class="choice-text" data-i18n="t.petFoodOrPet">Pet food or pet supplies</span>
           </label>
           <label class="choice">
             <input type="checkbox" name="bought" value="phone" data-group="bought" data-required>
-            <span class="choice-text">A phone, tablet or laptop</span>
+            <span class="choice-text" data-i18n="t.aPhoneTabletOr">A phone, tablet or laptop</span>
           </label>
           <!-- "none of these" has to clear the rest, or people tick it on top of
                an answer and the row contradicts itself. -->
           <label class="choice is-apart">
             <input type="checkbox" name="bought" value="none" data-group="bought" data-exclusive data-required>
-            <span class="choice-text">None of these</span>
+            <span class="choice-text" data-i18n="t.noneOfThese">None of these</span>
           </label>
         </div>
         <p class="q-error" data-q-error>Pick at least one, or &ldquo;None of these&rdquo;.</p>
@@ -232,13 +232,13 @@
       <!-- open text -->
       <fieldset class="panel question" data-question>
         <legend class="q-head">
-          <span class="q-num">Question 3 of 3</span>
-          <span class="q-text">Is there a brand you have stopped buying recently? Tell us which, and why.</span>
-          <span class="q-note">In your own words. Leave it blank if nothing comes to mind.</span>
+          <span class="q-num" data-i18n="t.questionOf3">Question 3 of 3</span>
+          <span class="q-text" data-i18n="t.isThereABrand">Is there a brand you have stopped buying recently? Tell us which, and why.</span>
+          <span class="q-note" data-i18n="t.inYourOwnWords">In your own words. Leave it blank if nothing comes to mind.</span>
         </legend>
 
         <label class="open">
-          <span class="visually-hidden">Your answer</span>
+          <span class="visually-hidden" data-i18n="t.yourAnswer">Your answer</span>
           <textarea class="open-input" name="brand" rows="4" maxlength="500"
                     placeholder="A sentence or two is plenty." data-count-max="500"></textarea>
         </label>
@@ -246,7 +246,7 @@
       </fieldset>
 
       <div class="quiz-foot panel">
-        <button type="submit" class="btn btn-brand quiz-submit">
+        <button type="submit" class="btn btn-brand quiz-submit" data-i18n="t.submitAnswers">
           Submit answers <span class="arrow" aria-hidden="true">&rarr;</span>
         </button>
       </div>
@@ -257,26 +257,26 @@
       <span class="result-mark is-good" aria-hidden="true">
         <svg width="32" height="32" viewBox="0 0 24 24"><use href="#i-check"/></svg>
       </span>
-      <h2 class="quiz-done-title">Thank you &mdash; that is all three</h2>
-      <p class="quiz-done-sub">
+      <h2 class="quiz-done-title" data-i18n="t.thankYouThatIs">Thank you &mdash; that is all three</h2>
+      <p class="quiz-done-sub" data-i18n="t.haveBeenAddedTo">
         <strong>9 points</strong> have been added to your balance. Your answers are in,
         and the surveys you are offered will start matching them from today.
       </p>
 
       <div class="quiz-done-sums">
         <span class="sum">
-          <span class="sum-label">Balance now</span>
-          <span class="sum-figure">112 <span class="unit">points</span></span>
+          <span class="sum-label" data-i18n="t.balanceNow">Balance now</span>
+          <span class="sum-figure">112 <span class="unit" data-i18n="t.points2">points</span></span>
         </span>
         <span class="sum">
-          <span class="sum-label">To your next reward</span>
-          <span class="sum-figure">163 <span class="unit">points</span></span>
+          <span class="sum-label" data-i18n="t.toYourNextReward">To your next reward</span>
+          <span class="sum-figure">163 <span class="unit" data-i18n="t.points2">points</span></span>
         </span>
       </div>
 
       <div class="quiz-done-go">
-        <a href="dashboard.html" class="btn btn-brand">See what else is open <span class="arrow" aria-hidden="true">&rarr;</span></a>
-        <a href="wallet.html" class="btn btn-ghost">Go to my wallet</a>
+        <a href="dashboard.html" class="btn btn-brand" data-i18n="t.seeWhatElseIs">See what else is open <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a href="wallet.html" class="btn btn-ghost" data-i18n="t.goToMyWallet">Go to my wallet</a>
       </div>
     </section>
 
@@ -296,7 +296,7 @@
       <a href="privacy-policy.html" data-i18n="foot.privacyShort">Privacy</a>
       <a href="mailto:support@gavenze.com" data-i18n="foot.contact">Contact</a>
     </nav>
-    <p class="app-footer-copy">
+    <p class="app-footer-copy" data-i18n="t.gavenzeABrandBy">
       &copy; 2026 Gavenze &mdash; a brand by Main Frame Ltd, registered in Sofia, Bulgaria.
     </p>
   </div>

@@ -204,8 +204,8 @@
   var baseline = null;
 
   function targets() {
-    return [].slice.call(
-      document.querySelectorAll('[data-i18n],[data-i18n-ph],[data-i18n-html]'));
+    return [].slice.call(document.querySelectorAll(
+      '[data-i18n],[data-i18n-ph],[data-i18n-html],[data-i18n-tail]'));
   }
 
   /* Replaces an element's own text and leaves its child elements alone.
@@ -225,6 +225,29 @@
     el.textContent = value;
   }
 
+  /* The other end of the same problem: a few paragraphs read
+     "text <strong>something</strong> more text", and the words after the
+     bold are a second text node. Keying the element only reaches the first.
+
+     Done this way rather than by replacing innerHTML because one of them
+     holds a <strong data-reward-name> that app.js grabbed a reference to at
+     startup - rebuilding the paragraph would leave it writing into an
+     element no longer in the page. */
+  function tailNode(el) {
+    for (var i = el.childNodes.length - 1; i >= 0; i--) {
+      var n = el.childNodes[i];
+      if (n.nodeType === 3 && n.nodeValue.trim()) return n;
+    }
+    return null;
+  }
+
+  function setTail(el, value) {
+    var n = tailNode(el);
+    if (!n) return;
+    var m = n.nodeValue.match(/^(\s*)[\s\S]*?(\s*)$/);
+    n.nodeValue = m[1] + value + m[2];
+  }
+
   function readText(el) {
     for (var i = 0; i < el.childNodes.length; i++) {
       var n = el.childNodes[i];
@@ -234,7 +257,7 @@
   }
 
   function snapshot() {
-    baseline = { text: {}, ph: {}, html: {}, title: document.title };
+    baseline = { text: {}, ph: {}, html: {}, tail: {}, title: document.title };
     targets().forEach(function (el) {
       var k = el.getAttribute('data-i18n');
       if (k && baseline.text[k] === undefined) baseline.text[k] = readText(el);
@@ -242,6 +265,11 @@
       if (p && baseline.ph[p] === undefined) baseline.ph[p] = el.getAttribute('placeholder') || '';
       var h = el.getAttribute('data-i18n-html');
       if (h && baseline.html[h] === undefined) baseline.html[h] = el.innerHTML.trim();
+      var tk = el.getAttribute('data-i18n-tail');
+      if (tk && baseline.tail[tk] === undefined) {
+        var tn = tailNode(el);
+        baseline.tail[tk] = tn ? tn.nodeValue.trim() : '';
+      }
     });
   }
 
@@ -264,6 +292,11 @@
       if (h) {
         var hv = dict && dict[h];
         el.innerHTML = hv != null ? hv : baseline.html[h];
+      }
+      var tk = el.getAttribute('data-i18n-tail');
+      if (tk) {
+        var tv = dict && dict[tk];
+        setTail(el, tv != null ? tv : baseline.tail[tk]);
       }
     });
     var t = document.querySelector('title[data-i18n]');

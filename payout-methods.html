@@ -138,24 +138,24 @@
 
     <div class="screen-head screen-head-split" data-anim="up">
       <div>
-        <a href="wallet.html" class="back-link">
+        <a href="wallet.html" class="back-link" data-i18n="t.backToYourWallet">
           <svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chev-l"/></svg>Back to your wallet
         </a>
         <h1 class="screen-title" data-i18n="w.cashout">Cash out</h1>
-        <p class="screen-sub">
+        <p class="screen-sub" data-i18n="t.pickHowYouWould">
           Pick how you would like to be paid. Every reward is worth the same, so
           the only choice here is which one suits you.
         </p>
       </div>
       <div class="panel" style="padding:16px 22px">
         <span class="stat-label" data-i18n="d.balance">Your balance</span>
-        <div class="stat-value" style="font-size:24px">103 <span class="unit">points</span></div>
+        <div class="stat-value" style="font-size:24px">103 <span class="unit" data-i18n="t.points2">points</span></div>
       </div>
     </div>
 
     <section class="section-block" style="margin-top:34px">
       <div class="block-head">
-        <h2 class="block-title">Available rewards</h2>
+        <h2 class="block-title" data-i18n="t.availableRewards">Available rewards</h2>
         <span class="block-note">7 options &middot; 275 points each</span>
       </div>
 
@@ -207,23 +207,23 @@
     <div class="modal-content app-modal">
       <div data-pane="confirm">
         <span class="modal-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><use href="#i-gift"/></svg></span>
-        <h2 id="confirmTitle">Confirm your choice</h2>
-        <p>You are requesting <strong data-reward-name>a reward</strong> for 275 points.
+        <h2 id="confirmTitle" data-i18n="t.confirmYourChoice">Confirm your choice</h2>
+        <p data-i18n="t.youAreRequesting">You are requesting <strong data-reward-name data-i18n="t.aReward">a reward</strong> for 275 points.
            We will send it to the address on your profile as soon as your balance covers it.</p>
         <div class="modal-actions">
-          <button type="button" class="btn btn-ghost btn-lg-cta" data-bs-dismiss="modal">Go back</button>
-          <button type="button" class="btn btn-brand btn-lg-cta" data-confirm-payout>
+          <button type="button" class="btn btn-ghost btn-lg-cta" data-bs-dismiss="modal" data-i18n="t.goBack">Go back</button>
+          <button type="button" class="btn btn-brand btn-lg-cta" data-confirm-payout data-i18n="t.requestIt">
             Request it <span class="arrow" aria-hidden="true">&rarr;</span>
           </button>
         </div>
       </div>
       <div data-pane="done" hidden>
         <span class="modal-mark is-green" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><use href="#i-check"/></svg></span>
-        <h2>Request received</h2>
-        <p>We have your request for <strong data-reward-name>a reward</strong>. You can
+        <h2 data-i18n="t.requestReceived">Request received</h2>
+        <p data-i18n="t.weHaveYourRequest" data-i18n-tail="t.youCanFollowIt">We have your request for <strong data-reward-name data-i18n="t.aReward">a reward</strong>. You can
            follow it under Payments in your wallet.</p>
         <div class="modal-actions">
-          <a href="wallet.html" class="btn btn-brand btn-lg-cta">Back to my wallet</a>
+          <a href="wallet.html" class="btn btn-brand btn-lg-cta" data-i18n="t.backToMyWallet">Back to my wallet</a>
         </div>
       </div>
     </div>
@@ -243,7 +243,7 @@
       <a href="privacy-policy.html" data-i18n="foot.privacyShort">Privacy</a>
       <a href="mailto:support@gavenze.com" data-i18n="foot.contact">Contact</a>
     </nav>
-    <p class="app-footer-copy">
+    <p class="app-footer-copy" data-i18n="t.gavenzeABrandBy">
       &copy; 2026 Gavenze &mdash; a brand by Main Frame Ltd, registered in Sofia, Bulgaria.
     </p>
   </div>

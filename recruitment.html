@@ -150,14 +150,14 @@
              is left, so the count is stated and the bar fills - the single
              cheapest thing you can do to stop people abandoning a form. -->
         <div class="steps-head">
-          <span class="steps-count" data-step-label>Step 1 of 2</span>
+          <span class="steps-count" data-step-label data-i18n="t.stepOf">Step 1 of 2</span>
           <span class="steps-bar" aria-hidden="true"><span class="steps-fill" data-step-fill></span></span>
         </div>
 
         <!-- ---- step one: what this is, and the two things to accept ---- -->
         <section data-pane="info">
           <h1 class="auth-title" data-i18n="foot.tagline">Share your opinion. Earn rewards.</h1>
-          <p class="auth-sub">
+          <p class="auth-sub" data-i18n="t.gavenzePutsYouIn">
             Gavenze puts you in touch with companies and organisations that want
             your opinion. By answering the surveys offered here you help them build new
             products and services, or improve the ones they already have. Topics vary
@@ -169,30 +169,30 @@
           <ul class="perks list-unstyled">
             <li class="perk">
               <span class="perk-mark is-red" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24"><use href="#i-coins"/></svg></span>
-              <span>
+              <span data-i18n="t.howManyDependsOn">
                 <strong>5 to 30 points a survey</strong>
                 How many depends on how long it takes. Most are under ten minutes.
               </span>
             </li>
             <li class="perk">
               <span class="perk-mark is-green" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24"><use href="#i-gift"/></svg></span>
-              <span>
+              <span data-i18n="t.aGiftCardPaypal">
                 <strong>275 points gets you a reward</strong>
                 A gift card, PayPal or a virtual Visa. Every reward costs the same.
               </span>
             </li>
             <li class="perk">
               <span class="perk-mark is-amber" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24"><use href="#i-inbox"/></svg></span>
-              <span>
-                <strong>Surveys arrive by email</strong>
+              <span data-i18n="t.weSendYouThe">
+                <strong data-i18n="t.surveysArriveByEmail">Surveys arrive by email</strong>
                 We send you the link each time. Check your spam folder, especially at first.
               </span>
             </li>
           </ul>
 
           <div class="consent-block">
-            <h2 class="consent-title">Two things to accept first</h2>
-            <p class="consent-lead">
+            <h2 class="consent-title" data-i18n="t.twoThingsToAccept">Two things to accept first</h2>
+            <p class="consent-lead" data-i18n="t.pleaseReadBothBefore">
               Please read both before you carry on. They open in a new tab, so you
               won&rsquo;t lose your place here.
             </p>
@@ -221,19 +221,19 @@
 
         <!-- ---- step two: the account itself ---- -->
         <section data-pane="form" hidden>
-          <button type="button" class="back-link" data-step-back>
+          <button type="button" class="back-link" data-step-back data-i18n="t.back">
             <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev-l"/></svg>
             Back
           </button>
 
           <h1 class="auth-title" data-i18n="auth.signupTitle">Create your account</h1>
 
-          <p class="earned is-shown">
+          <p class="earned is-shown" data-i18n="t.goInTheMoment">
             <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg>
             <strong>25 points</strong> go in the moment you finish
           </p>
 
-          <p class="auth-sub">
+          <p class="auth-sub" data-i18n="t.itTakesAMinute2">
             It takes a minute. We ask for a date of birth and a postcode because
             surveys are matched on them &mdash; nothing here is shared with anyone.
           </p>
@@ -241,7 +241,7 @@
           <form class="auth-form" novalidate data-auth-form>
             <div class="auth-done" data-done role="status">
               <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>
-              <span>Everything checks out. Accounts are not open yet, so nothing has been sent.</span>
+              <span data-i18n="t.everythingChecksOutAccounts">Everything checks out. Accounts are not open yet, so nothing has been sent.</span>
             </div>
 
             <div class="fields">
@@ -267,7 +267,7 @@
                   <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg>
                   <input class="field-input" id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required data-rule="email">
                 </span>
-                <span class="field-hint">This is where your surveys arrive, so use one you read.</span>
+                <span class="field-hint" data-i18n="t.thisIsWhereYour">This is where your surveys arrive, so use one you read.</span>
                 <span class="field-error" data-i18n="f.err.email">Enter an email address in the form you@example.com.</span>
               </label>
               <label class="field is-full" data-field>
@@ -277,7 +277,7 @@
                   <input class="field-input" id="password" name="password" type="password" autocomplete="new-password" placeholder="At least 10 characters" required data-rule="password">
                   <button class="field-eye" type="button" data-eye="password" aria-label="Show password" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-eye"/></svg></button>
                 </span>
-                <span class="field-hint">Longer is better than complicated.</span>
+                <span class="field-hint" data-i18n="t.longerIsBetterThan">Longer is better than complicated.</span>
                 <span class="field-error">Use at least 10 characters.</span>
               </label>
               <label class="field" data-field>
@@ -292,7 +292,7 @@
                 <span class="field-label" data-i18n="f.country">Country</span>
                 <span class="field-wrap">
                   <svg class="field-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg>
-                  <select class="field-input" id="country" name="country" required data-rule="required"><option value="" selected disabled>Choose your country</option><option>Belgium</option><option>France</option><option>Germany</option><option>Italy</option><option>Netherlands</option><option>Portugal</option><option>Spain</option></select>
+                  <select class="field-input" id="country" name="country" required data-rule="required"><option value="" selected disabled data-i18n="t.chooseYourCountry">Choose your country</option><option>Belgium</option><option>France</option><option>Germany</option><option>Italy</option><option>Netherlands</option><option>Portugal</option><option>Spain</option></select>
                 </span>
                 <span class="field-error">Choose your country.</span>
               </label>
@@ -306,12 +306,12 @@
               </label>
             </div>
 
-            <button type="submit" class="btn btn-brand auth-submit">
+            <button type="submit" class="btn btn-brand auth-submit" data-i18n="t.createAccount">
               Create account <span class="arrow" aria-hidden="true">&rarr;</span>
             </button>
           </form>
 
-          <p class="auth-switch">
+          <p class="auth-switch" data-i18n="t.alreadyHaveAnAccount">
             Already have an account? <a href="signin.html" class="auth-link" data-i18n="nav.login">Log in</a>
           </p>
         </section>
@@ -334,7 +334,7 @@
       <a href="privacy-policy.html" data-i18n="foot.privacyShort">Privacy</a>
       <a href="mailto:support@gavenze.com" data-i18n="foot.contact">Contact</a>
     </nav>
-    <p class="app-footer-copy">
+    <p class="app-footer-copy" data-i18n="t.gavenzeABrandBy">
       &copy; 2026 Gavenze &mdash; a brand by Main Frame Ltd, registered in Sofia, Bulgaria.
     </p>
   </div>

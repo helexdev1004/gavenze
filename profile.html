@@ -138,14 +138,14 @@
 
     <div class="screen-head" data-anim="up">
       <h1 class="screen-title" data-i18n="app.myProfile">My profile</h1>
-      <p class="screen-sub">Who you are, what you have told us, and what that is worth.</p>
+      <p class="screen-sub" data-i18n="t.whoYouAreWhat">Who you are, what you have told us, and what that is worth.</p>
     </div>
 
     <section class="panel balance-hero profile-hero is-solo" data-anim="up" data-anim-delay="0.08">
       <div class="whoami">
         <span class="avatar avatar-xl" aria-hidden="true">AC</span>
         <div>
-          <span class="balance-label">Signed in as</span>
+          <span class="balance-label" data-i18n="t.signedInAs">Signed in as</span>
           <p class="whoami-name">Alex Carter</p>
           <p class="whoami-mail">
             <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg>
@@ -159,25 +159,25 @@
 
     <div class="bento" style="margin-top:18px" data-anim="up" data-anim-delay="0.14" data-anim-stagger="0.07" data-anim-group>
       <article class="panel stat third">
-        <span class="stat-label">Completed</span>
+        <span class="stat-label" data-i18n="t.completed">Completed</span>
         <span class="stat-value" data-count="46">46</span>
-        <span class="stat-note">Surveys and profiling surveys</span>
+        <span class="stat-note" data-i18n="t.surveysAndProfilingSurveys">Surveys and profiling surveys</span>
       </article>
       <article class="panel stat third">
         <span class="stat-label" data-i18n="w.lifetime">Lifetime</span>
-        <span class="stat-value"><span data-count="653">653</span><span class="unit">points</span></span>
-        <span class="stat-note">Earned since you joined</span>
+        <span class="stat-value"><span data-count="653">653</span><span class="unit" data-i18n="t.points2">points</span></span>
+        <span class="stat-note" data-i18n="t.earnedSinceYouJoined">Earned since you joined</span>
       </article>
       <article class="panel stat third">
-        <span class="stat-label">Invited</span>
+        <span class="stat-label" data-i18n="t.invited">Invited</span>
         <span class="stat-value" data-count="3">3</span>
-        <span class="stat-note">Friends who joined</span>
+        <span class="stat-note" data-i18n="t.friendsWhoJoined">Friends who joined</span>
       </article>
     </div>
 
     <section class="section-block" data-anim="up">
       <div class="block-head">
-        <h2 class="block-title">Your details</h2>
+        <h2 class="block-title" data-i18n="t.yourDetails">Your details</h2>
         <span class="block-note">8 fields</span>
       </div>
       <ul class="details list-unstyled mb-0">
@@ -215,7 +215,7 @@
             data-label="Gender" data-value="Female" data-options="Female|Male|Another term|Prefer not to say">
           <div class="detail-main">
             <span class="detail-label" data-i18n="f.gender">Gender</span>
-            <span class="detail-value" data-value-text>Female</span>
+            <span class="detail-value" data-value-text data-i18n="t.female">Female</span>
           </div>
           <button class="detail-edit" type="button" data-i18n="btn.edit">
             <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-edit"/></svg>Edit
@@ -266,12 +266,12 @@
 
     <section class="section-block" data-anim="up">
       <div class="block-head">
-        <h2 class="block-title">Session</h2>
+        <h2 class="block-title" data-i18n="t.session">Session</h2>
       </div>
       <ul class="details list-unstyled mb-0">
         <li class="detail">
           <div class="detail-main">
-            <span class="detail-label">Signed in on this device</span>
+            <span class="detail-label" data-i18n="t.signedInOnThis">Signed in on this device</span>
             <span class="detail-value">Since 5 October, 09:14</span>
           </div>
           <a href="signin.html" class="detail-edit" data-i18n="app.logout">
@@ -280,10 +280,10 @@
         </li>
         <li class="detail is-danger">
           <div class="detail-main">
-            <span class="detail-label">Delete account</span>
-            <span class="detail-value">Removes your account and everything in it, including 539 unspent points. This cannot be undone.</span>
+            <span class="detail-label" data-i18n="t.deleteAccount">Delete account</span>
+            <span class="detail-value" data-i18n="t.removesYourAccountAnd">Removes your account and everything in it, including 539 unspent points. This cannot be undone.</span>
           </div>
-          <button class="detail-edit is-danger" type="button" data-bs-toggle="modal" data-bs-target="#confirmDelete">
+          <button class="detail-edit is-danger" type="button" data-bs-toggle="modal" data-bs-target="#confirmDelete" data-i18n="t.delete2">
             <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trash"/></svg>Delete
           </button>
         </li>
@@ -300,16 +300,16 @@
     <div class="modal-content app-modal">
       <span class="modal-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><use href="#i-edit"/></svg></span>
       <h2 id="editTitle" data-edit-title data-i18n="btn.edit">Edit</h2>
-      <p data-edit-sub>Change what we hold for this field.</p>
+      <p data-edit-sub data-i18n="t.changeWhatWeHold">Change what we hold for this field.</p>
 
       <form data-edit-form>
-        <label class="detail-label" data-edit-label for="editInput" style="display:block;margin-top:20px">Value</label>
+        <label class="detail-label" data-edit-label for="editInput" style="display:block;margin-top:20px" data-i18n="t.value">Value</label>
         <div data-edit-control style="margin-top:8px"></div>
         <p class="detail-hint" data-edit-hint hidden></p>
 
         <div class="modal-actions">
-          <button type="button" class="btn btn-ghost btn-lg-cta" data-bs-dismiss="modal">Cancel</button>
-          <button type="submit" class="btn btn-brand btn-lg-cta">Save changes</button>
+          <button type="button" class="btn btn-ghost btn-lg-cta" data-bs-dismiss="modal" data-i18n="t.cancel">Cancel</button>
+          <button type="submit" class="btn btn-brand btn-lg-cta" data-i18n="t.saveChanges">Save changes</button>
         </div>
       </form>
     </div>
@@ -323,18 +323,18 @@
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content app-modal">
       <span class="modal-mark is-rose" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><use href="#i-trash"/></svg></span>
-      <h2 id="deleteTitle">Delete your account?</h2>
-      <p>
+      <h2 id="deleteTitle" data-i18n="t.deleteYourAccount">Delete your account?</h2>
+      <p data-i18n="t.thisRemovesYourProfile" data-i18n-tail="t.itCannotBeUndone">
         This removes your profile, your history and your <strong>539 unspent points</strong>.
         It cannot be undone, and the points cannot be paid out afterwards.
       </p>
-      <label class="detail-label" for="confirmWord" style="display:block;margin-top:18px">
-        Type <strong>DELETE</strong> to confirm
+      <label class="detail-label" for="confirmWord" style="display:block;margin-top:18px" data-i18n="t.type" data-i18n-tail="t.toConfirm">
+        Type <strong data-i18n="t.delete">DELETE</strong> to confirm
       </label>
       <input id="confirmWord" class="detail-input" type="text" autocomplete="off" data-confirm-word="DELETE" style="margin-top:8px">
       <div class="modal-actions">
-        <button type="button" class="btn btn-ghost btn-lg-cta" data-bs-dismiss="modal">Keep my account</button>
-        <button type="button" class="btn btn-danger-solid btn-lg-cta" data-confirm-delete disabled>Delete it</button>
+        <button type="button" class="btn btn-ghost btn-lg-cta" data-bs-dismiss="modal" data-i18n="t.keepMyAccount">Keep my account</button>
+        <button type="button" class="btn btn-danger-solid btn-lg-cta" data-confirm-delete disabled data-i18n="t.deleteIt">Delete it</button>
       </div>
     </div>
   </div>
@@ -353,7 +353,7 @@
       <a href="privacy-policy.html" data-i18n="foot.privacyShort">Privacy</a>
       <a href="mailto:support@gavenze.com" data-i18n="foot.contact">Contact</a>
     </nav>
-    <p class="app-footer-copy">
+    <p class="app-footer-copy" data-i18n="t.gavenzeABrandBy">
       &copy; 2026 Gavenze &mdash; a brand by Main Frame Ltd, registered in Sofia, Bulgaria.
     </p>
   </div>

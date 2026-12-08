@@ -137,13 +137,13 @@
   <div class="container screen">
 
     <div class="screen-head" data-anim="up">
-      <h1 class="screen-title">Invite a friend</h1>
+      <h1 class="screen-title" data-i18n="t.inviteAFriend">Invite a friend</h1>
       <p class="screen-sub">Everyone you bring who stays is worth 25 points to you.</p>
     </div>
 
     <section class="panel balance-hero" data-anim="up" data-anim-delay="0.08" style="flex-direction:column;align-items:stretch;gap:0">
-      <span class="balance-label">Your invitation link</span>
-      <h2 style="color:var(--white);font-size:27px;margin-top:8px;max-width:560px">
+      <span class="balance-label" data-i18n="t.yourInvitationLink">Your invitation link</span>
+      <h2 style="color:var(--white);font-size:27px;margin-top:8px;max-width:560px" data-i18n="t.shareGavenzeWithYour">
         Share Gavenze with your friends
       </h2>
       <p style="color:rgba(255,255,255,.86);font-size:14.5px;line-height:1.7;margin-top:10px;max-width:560px">
@@ -155,12 +155,12 @@
         <code id="inviteLink">https://gavenze.com/signup?ref=K7M2QX</code>
         <button class="copy-btn" type="button" data-copy="inviteLink">
           <svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-copy"/></svg>
-          <span data-copy-label>Copy</span>
+          <span data-copy-label data-i18n="t.copy">Copy</span>
         </button>
       </div>
 
       <div class="balance-actions" style="margin-top:18px">
-        <a href="mailto:?subject=Get%2025%20points%20to%20start%20on%20Gavenze&body=I%27ve%20been%20answering%20surveys%20on%20Gavenze%20and%20getting%20paid%20in%20points.%0A%0ASign%20up%20with%20my%20link%20and%20you%20start%20with%2025%20points%3A%0Ahttps%3A%2F%2Fgavenze.com%2Fsignup%3Fref%3DK7M2QX%0A%0ASurveys%20pay%205%20to%2030%20points%20and%20275%20points%20gets%20you%20a%20gift%20card%2C%20PayPal%20or%20a%20virtual%20Visa." class="btn btn-white-cta btn-lg-cta">
+        <a href="mailto:?subject=Get%2025%20points%20to%20start%20on%20Gavenze&body=I%27ve%20been%20answering%20surveys%20on%20Gavenze%20and%20getting%20paid%20in%20points.%0A%0ASign%20up%20with%20my%20link%20and%20you%20start%20with%2025%20points%3A%0Ahttps%3A%2F%2Fgavenze.com%2Fsignup%3Fref%3DK7M2QX%0A%0ASurveys%20pay%205%20to%2030%20points%20and%20275%20points%20gets%20you%20a%20gift%20card%2C%20PayPal%20or%20a%20virtual%20Visa." class="btn btn-white-cta btn-lg-cta" data-i18n="t.sendToAFriend">
           <svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-send"/></svg>Send to a friend
         </a>
       </div>
@@ -168,19 +168,19 @@
 
     <div class="bento" style="margin-top:18px" data-anim="up" data-anim-delay="0.14" data-anim-stagger="0.07" data-anim-group>
       <article class="panel stat third">
-        <span class="stat-label">Invited</span>
+        <span class="stat-label" data-i18n="t.invited">Invited</span>
         <span class="stat-value" data-count="3">3</span>
-        <span class="stat-note">Friends who signed up through your link</span>
+        <span class="stat-note" data-i18n="t.friendsWhoSignedUp">Friends who signed up through your link</span>
       </article>
       <article class="panel stat third">
-        <span class="stat-label">Qualified</span>
+        <span class="stat-label" data-i18n="t.qualified">Qualified</span>
         <span class="stat-value" data-count="1">1</span>
         <span class="stat-note">Those who finished their 3 surveys</span>
       </article>
       <article class="panel stat third">
-        <span class="stat-label">Earned</span>
-        <span class="stat-value"><span data-count="25">25</span><span class="unit">points</span></span>
-        <span class="stat-note">Paid into the same balance</span>
+        <span class="stat-label" data-i18n="t.earned">Earned</span>
+        <span class="stat-value"><span data-count="25">25</span><span class="unit" data-i18n="t.points2">points</span></span>
+        <span class="stat-note" data-i18n="t.paidIntoTheSame">Paid into the same balance</span>
       </article>
     </div>
 
@@ -195,14 +195,14 @@
         <li class="step">
           <span class="step-num">1</span>
           <div class="step-body">
-            <h3 class="step-title">Share your link</h3>
-            <p class="step-text">Copy it, or use the button above to send it in whatever app you already use.</p>
+            <h3 class="step-title" data-i18n="t.shareYourLink">Share your link</h3>
+            <p class="step-text" data-i18n="t.copyItOrUse">Copy it, or use the button above to send it in whatever app you already use.</p>
           </div>
         </li>
         <li class="step">
           <span class="step-num">2</span>
           <div class="step-body">
-            <h3 class="step-title">They join and answer</h3>
+            <h3 class="step-title" data-i18n="t.theyJoinAndAnswer">They join and answer</h3>
             <p class="step-text">Your friend signs up through the link and completes 3 surveys. Profiling surveys do not count toward the three.</p>
           </div>
         </li>
@@ -210,30 +210,30 @@
           <span class="step-num">3</span>
           <div class="step-body">
             <h3 class="step-title">You earn 25 points</h3>
-            <p class="step-text">For each person who gets there, paid into your balance alongside your own work.</p>
+            <p class="step-text" data-i18n="t.forEachPersonWho">For each person who gets there, paid into your balance alongside your own work.</p>
           </div>
         </li>
       </ol>
 
-      <p class="fineprint">Referral earnings follow the same payout rules as the rest of your balance.</p>
+      <p class="fineprint" data-i18n="t.referralEarningsFollowThe">Referral earnings follow the same payout rules as the rest of your balance.</p>
     </section>
 
     <section class="section-block" data-anim="up">
       <div class="block-head">
-        <h2 class="block-title">Friends who joined</h2>
+        <h2 class="block-title" data-i18n="t.friendsWhoJoined">Friends who joined</h2>
         <span class="block-note">3 friends</span>
       </div>
 
       <div class="table-card">
         <div class="table-scroll">
           <table class="data-table">
-            <caption class="visually-hidden">Everyone who signed up through your link, how far through their three surveys they are, and what each has earned you.</caption>
+            <caption class="visually-hidden" data-i18n="t.everyoneWhoSignedUp">Everyone who signed up through your link, how far through their three surveys they are, and what each has earned you.</caption>
             <thead>
               <tr>
-                <th scope="col">Username</th>
-                <th scope="col">Joined</th>
-                <th scope="col">Surveys taken</th>
-                <th scope="col" class="cell-end">Your bonus</th>
+                <th scope="col" data-i18n="t.username">Username</th>
+                <th scope="col" data-i18n="t.joined">Joined</th>
+                <th scope="col" data-i18n="t.surveysTaken">Surveys taken</th>
+                <th scope="col" class="cell-end" data-i18n="t.yourBonus">Your bonus</th>
               </tr>
             </thead>
             <tbody>
@@ -241,19 +241,19 @@
                 <td><span class="who"><span class="avatar" aria-hidden="true">RG</span>rgarnen<span aria-label=", last five characters hidden">&ast;&ast;&ast;&ast;&ast;</span></span></td>
                 <td>22 September 2026</td>
                 <td><span class="tag is-good">3 of 3</span></td>
-                <td class="cell-end">25 <span class="unit">points</span></td>
+                <td class="cell-end">25 <span class="unit" data-i18n="t.points2">points</span></td>
               </tr>
               <tr>
                 <td><span class="who"><span class="avatar" aria-hidden="true">ML</span>mlopez<span aria-label=", last five characters hidden">&ast;&ast;&ast;&ast;&ast;</span></span></td>
                 <td>19 September 2026</td>
                 <td><span class="tag is-wait">2 of 3</span></td>
-                <td class="cell-end">0 <span class="unit">points</span></td>
+                <td class="cell-end">0 <span class="unit" data-i18n="t.points2">points</span></td>
               </tr>
               <tr>
                 <td><span class="who"><span class="avatar" aria-hidden="true">KD</span>kdeboer<span aria-label=", last five characters hidden">&ast;&ast;&ast;&ast;&ast;</span></span></td>
                 <td>15 September 2026</td>
                 <td><span class="tag is-wait">0 of 3</span></td>
-                <td class="cell-end">0 <span class="unit">points</span></td>
+                <td class="cell-end">0 <span class="unit" data-i18n="t.points2">points</span></td>
               </tr>
             </tbody>
           </table>
@@ -277,7 +277,7 @@
       <a href="privacy-policy.html" data-i18n="foot.privacyShort">Privacy</a>
       <a href="mailto:support@gavenze.com" data-i18n="foot.contact">Contact</a>
     </nav>
-    <p class="app-footer-copy">
+    <p class="app-footer-copy" data-i18n="t.gavenzeABrandBy">
       &copy; 2026 Gavenze &mdash; a brand by Main Frame Ltd, registered in Sofia, Bulgaria.
     </p>
   </div>
