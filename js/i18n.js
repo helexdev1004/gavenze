@@ -248,6 +248,40 @@
     n.nodeValue = m[1] + value + m[2];
   }
 
+  /* The hero heading is cut into one span per letter by animations.js as soon as the page
+     is up, and after that the <h1> has no text node of its own - every word sits in a
+     span. Both writers above would fall through to textContent, which takes the line
+     break and the coloured run with it: the heading came out as nothing but the
+     translation of the word "and".
+
+     So a heading in pieces is put back to the markup the splitter stashed before being
+     written to, and cut up again once the new words are in. */
+  function unsplit() {
+    var split = document.querySelectorAll('[data-split-src]');
+    for (var i = 0; i < split.length; i++) {
+      var el = split[i];
+      if (el.querySelector('.word')) el.innerHTML = el.getAttribute('data-split-src');
+    }
+  }
+
+  function resplit(replay) {
+    if (window.GvAnim && window.GvAnim.splitHeadings) window.GvAnim.splitHeadings(replay);
+  }
+
+  /* Reading has to go the other way about. Taking the heading apart to read it would cut
+     off the entrance it is in the middle of at that moment, so the English it started
+     with is read off a detached copy instead and the page is left alone. The coloured run
+     inside it is read from the copy's own, found by key. */
+  function sourceOf(el) {
+    var root = el.closest && el.closest('[data-split-src]');
+    if (!root || !root.querySelector('.word')) return el;
+    var copy = root.cloneNode(false);
+    copy.innerHTML = root.getAttribute('data-split-src') || '';
+    if (el === root) return copy;
+    var k = el.getAttribute('data-i18n');
+    return (k && copy.querySelector('[data-i18n="' + k + '"]')) || el;
+  }
+
   function readText(el) {
     for (var i = 0; i < el.childNodes.length; i++) {
       var n = el.childNodes[i];
@@ -259,21 +293,29 @@
   function snapshot() {
     baseline = { text: {}, ph: {}, html: {}, tail: {}, title: document.title };
     targets().forEach(function (el) {
+      var src = sourceOf(el);
       var k = el.getAttribute('data-i18n');
-      if (k && baseline.text[k] === undefined) baseline.text[k] = readText(el);
+      if (k && baseline.text[k] === undefined) baseline.text[k] = readText(src);
       var p = el.getAttribute('data-i18n-ph');
       if (p && baseline.ph[p] === undefined) baseline.ph[p] = el.getAttribute('placeholder') || '';
       var h = el.getAttribute('data-i18n-html');
-      if (h && baseline.html[h] === undefined) baseline.html[h] = el.innerHTML.trim();
+      if (h && baseline.html[h] === undefined) baseline.html[h] = src.innerHTML.trim();
       var tk = el.getAttribute('data-i18n-tail');
       if (tk && baseline.tail[tk] === undefined) {
-        var tn = tailNode(el);
+        var tn = tailNode(src);
         baseline.tail[tk] = tn ? tn.nodeValue.trim() : '';
       }
     });
   }
 
+  /* The letters of the hero heading land one by one as the page comes up, and that is the
+     only time they should. Someone changing language later is looking at the picker, not
+     at the headline, and striking it again there reads as a glitch. Set only for the pass
+     that runs while the page is still arriving. */
+  var replayNext = false;
+
   function apply(dict) {
+    unsplit();
     targets().forEach(function (el) {
       var k = el.getAttribute('data-i18n');
       if (k) {
@@ -301,6 +343,8 @@
     });
     var t = document.querySelector('title[data-i18n]');
     if (t) document.title = t.textContent;
+    resplit(replayNext);
+    replayNext = false;
   }
 
   var loading = {};
@@ -469,7 +513,10 @@
     active = code;
     markPanel();
     updateTrigger();
-    if (code !== DEFAULT) setLang(code, false);
+    if (code !== DEFAULT) {
+      replayNext = true;      // still part of the page coming up, letters and all
+      setLang(code, false);
+    }
   }
 
   if (document.readyState === 'loading') {

@@ -221,81 +221,103 @@
     });
   }
 
-  function initChars() {
-    document.querySelectorAll('[data-anim="chars"]').forEach(function (el) {
-      // runs again on a language change. by then i18n has rewritten the heading so the
-      // spans are gone and the new translation gets split. if they're somehow still
-      // there, fall back to the markup stashed the first time rather than splitting a
-      // split.
-      if (el.querySelector('.word')) {
-        el.innerHTML = el.getAttribute('data-split-src') || el.textContent;
-      } else {
-        el.setAttribute('data-split-src', el.innerHTML);
-      }
+  // Cuts one heading into letters and gives it its entrance.
+  //
+  // Runs at boot and again on every language change. i18n can't rewrite a heading that has
+  // been through here - the element has no text of its own left, only spans - so it puts
+  // the markup stashed below back first and calls this afterwards to cut up the new line.
+  //
+  // A language change places the letters at rest rather than striking them again. Changing
+  // language is a settings change, and re-running the headline every time someone opens the
+  // picker reads as a glitch rather than a flourish.
+  function splitHeading(el, replay) {
+    // splitting a split would nest a span per letter inside a span per letter
+    if (el.querySelector('.word')) {
+      el.innerHTML = el.getAttribute('data-split-src') || el.textContent;
+    }
+    el.setAttribute('data-split-src', el.innerHTML);
 
-      // a heading cut into single letters gets read out letter by letter, so put the whole
-      // line on the element as a label and hide the pieces
-      el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+    // whatever the last pass left behind. without this every language change would add
+    // another trigger driving letters that are no longer in the page.
+    for (var t = triggers.length - 1; t >= 0; t--) {
+      if (triggers[t].trigger !== el) continue;
+      triggers[t].kill();
+      triggers.splice(t, 1);
+      tweens.splice(t, 1);
+    }
 
-      var chars = [];
-      wrapLetters(el, chars);
-      if (!chars.length) return;
-      Array.prototype.forEach.call(el.querySelectorAll('.word'), function (w) {
-        w.setAttribute('aria-hidden', 'true');
+    // a heading cut into single letters gets read out letter by letter, so put the whole
+    // line on the element as a label and hide the pieces
+    el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+
+    var chars = [];
+    wrapLetters(el, chars);
+    if (!chars.length) return;
+    Array.prototype.forEach.call(el.querySelectorAll('.word'), function (w) {
+      w.setAttribute('aria-hidden', 'true');
+    });
+
+    if (!replay) {
+      gsap.set(el, { autoAlpha: 1 });
+      gsap.set(chars, { scale: 1, opacity: 1, filter: 'blur(0px)', rotate: 0 });
+      return;
+    }
+
+    // the heading carries no motion itself, only the letters do, so take it out of the
+    // hidden start state by hand
+    gsap.set(el, { autoAlpha: 1 });
+
+    /* Stamped. Each letter comes in oversized, lands hard and stops dead.
+       power4.in accelerates the whole way into the landing so it's fastest at
+       the moment it arrives - an ease that slowed on approach, or an overshoot,
+       reads as floating down instead of struck.
+
+       Carries its own motion blur, which is what stops it looking like a letter
+       that just got smaller: smeared while moving, snaps sharp on the hit. Only
+       three or four in flight at a time so it costs nothing.
+
+       Small random tilt on the way in, snapped to zero on impact, keeps the line
+       from looking mechanical. */
+    var tl = gsap.timeline({ paused: true });
+    var STRIKE = 0.15;      // how long one letter takes to land
+    var GAP = 0.034;        // and the gap before the next
+
+    tl.fromTo(chars,
+      {
+        scale: 2.4,
+        opacity: 0,
+        filter: 'blur(13px)',
+        rotate: function () { return gsap.utils.random(-11, 11); }
+      },
+      {
+        scale: 1,
+        opacity: 1,
+        filter: 'blur(0px)',
+        rotate: 0,
+        duration: STRIKE,
+        ease: 'power4.in',
+        stagger: GAP,
+        delay: parseFloat(el.getAttribute('data-anim-delay')) || 0.06
       });
 
-      // the heading carries no motion itself, only the letters do, so take it out of the
-      // hidden start state by hand
-      gsap.set(el, { autoAlpha: 1 });
+    /* the coloured run is struck harder - starts larger and more smeared, so over
+       the same time it comes in faster. */
+    var accent = [].slice.call(el.querySelectorAll('.text-accent .char'));
+    if (accent.length) {
+      var at = (chars.length - accent.length) * GAP
+             + (parseFloat(el.getAttribute('data-anim-delay')) || 0.06);
+      tl.fromTo(accent,
+        { scale: 3.2, filter: 'blur(20px)' },
+        { scale: 1, filter: 'blur(0px)', duration: STRIKE, ease: 'power4.in', stagger: GAP },
+        at);
+    }
 
-      /* Stamped. Each letter comes in oversized, lands hard and stops dead.
-         power4.in accelerates the whole way into the landing so it's fastest at
-         the moment it arrives - an ease that slowed on approach, or an overshoot,
-         reads as floating down instead of struck.
+    scrollPlay(tl, el);
+  }
 
-         Carries its own motion blur, which is what stops it looking like a letter
-         that just got smaller: smeared while moving, snaps sharp on the hit. Only
-         three or four in flight at a time so it costs nothing.
-
-         Small random tilt on the way in, snapped to zero on impact, keeps the line
-         from looking mechanical. */
-      var tl = gsap.timeline({ paused: true });
-      var STRIKE = 0.15;      // how long one letter takes to land
-      var GAP = 0.034;        // and the gap before the next
-
-      tl.fromTo(chars,
-        {
-          scale: 2.4,
-          opacity: 0,
-          filter: 'blur(13px)',
-          rotate: function () { return gsap.utils.random(-11, 11); }
-        },
-        {
-          scale: 1,
-          opacity: 1,
-          filter: 'blur(0px)',
-          rotate: 0,
-          duration: STRIKE,
-          ease: 'power4.in',
-          stagger: GAP,
-          delay: parseFloat(el.getAttribute('data-anim-delay')) || 0.06
-        });
-
-      /* the coloured run is struck harder - starts larger and more smeared, so over
-         the same time it comes in faster. */
-      var accent = [].slice.call(el.querySelectorAll('.text-accent .char'));
-      if (accent.length) {
-        var at = (chars.length - accent.length) * GAP
-               + (parseFloat(el.getAttribute('data-anim-delay')) || 0.06);
-        tl.fromTo(accent,
-          { scale: 3.2, filter: 'blur(20px)' },
-          { scale: 1, filter: 'blur(0px)', duration: STRIKE, ease: 'power4.in', stagger: GAP },
-          at);
-      }
-
-      var tween = tl;
-
-      scrollPlay(tween, el);
+  function initChars() {
+    document.querySelectorAll('[data-anim="chars"]').forEach(function (el) {
+      splitHeading(el, true);
     });
   }
 
@@ -611,6 +633,20 @@
   }
 
   build();
+
+  /* The one thing on the page i18n can't rewrite on its own. A split heading has no text
+     of its own left, so i18n puts the stashed markup back, writes the translation into it
+     and calls this to cut the new line into letters again. Pass true to let the letters
+     land one by one, which is what the first pass of the page wants; a later language
+     change passes nothing and they are simply there. */
+  window.GvAnim = {
+    splitHeadings: function (replay) {
+      document.querySelectorAll('[data-anim="chars"]').forEach(function (el) {
+        splitHeading(el, !!replay);
+      });
+      safeRefresh();          // a different language is a different line length
+    }
+  };
 
   // a refresh winds anything already in view back to its start, so re-assert those
   // afterwards or the hero empties itself when the webfonts land or the window resizes
