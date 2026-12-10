@@ -85,7 +85,7 @@ declaring their own, so changing `--red` moves the whole site.
 
 ## Language
 
-Thirty-three languages in the picker in the header. The interface is
+Thirty-two languages in the picker in the header. The interface is
 translated - navigation, buttons, field labels, validation messages, the
 signed-in screens. The long marketing copy and the two legal pages are not,
 on purpose: those want a translator with the contract in front of them.

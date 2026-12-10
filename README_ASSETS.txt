@@ -48,8 +48,8 @@ Brand colours
 
   hero-wave-bg.svg is hand-written and small enough to edit directly.
 
-  The 33 flags in the language picker are not files. They are drawn in
-  js/i18n.js, because 33 flags is 33 requests and an external sprite
+  The flags in the language picker are not files. They are drawn in
+  js/i18n.js, because a flag each is a request each and an external sprite
   referenced with <use href="sprite.svg#id"> does not resolve from file://.
   They are 20x15 and show at about 22px, so they are built to be recognised,
   not to be heraldically correct.

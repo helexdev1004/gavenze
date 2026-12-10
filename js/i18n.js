@@ -109,13 +109,6 @@
     id: function () { return rows(['#CE1126', '#fff']); },
     it: function () { return cols(['#008C45', '#F4F5F0', '#CD212A']); },
     jp: function () { return r(0, 0, W, H, '#fff') + circle(10, 7.5, 4.1, '#BC002D'); },
-    kr: function () {
-      return r(0, 0, W, H, '#fff') +
-        '<path d="M10 3.6a3.9 3.9 0 0 1 0 7.8 1.95 1.95 0 0 1 0-3.9 1.95 1.95 0 0 0 0-3.9z" fill="#CD2E3A"/>' +
-        '<path d="M10 11.4a3.9 3.9 0 0 1 0-7.8 1.95 1.95 0 0 0 0 3.9 1.95 1.95 0 0 1 0 3.9z" fill="#0047A0"/>' +
-        r(2.2, 2.6, 2.6, 0.55, '#000') + r(2.2, 11.9, 2.6, 0.55, '#000') +
-        r(15.2, 2.6, 2.6, 0.55, '#000') + r(15.2, 11.9, 2.6, 0.55, '#000');
-    },
     lt: function () { return rows(['#FDB913', '#006A44', '#C1272D']); },
     lv: function () {
       return r(0, 0, W, H, '#9E3039') + r(0, 6.2, W, 2.6, '#fff');
@@ -184,12 +177,12 @@
     ['es', 'Español',    'es'], ['fi', 'Suomi',      'fi'], ['fr', 'Français',    'fr'],
     ['el', 'Ελληνικά',   'gr'], ['hr', 'Hrvatski',   'hr'], ['hu', 'Magyar',      'hu'],
     ['id', 'Indonesian', 'id'], ['it', 'Italiano',   'it'], ['ja', '日本語',        'jp'],
-    ['ko', '한국어',       'kr'], ['lt', 'Lietuvių',   'lt'], ['lv', 'Latviešu',    'lv'],
-    ['ms', 'Malay',      'my'], ['nl', 'Nederlands', 'nl'], ['no', 'Norsk',       'no'],
-    ['pl', 'Polski',     'pl'], ['pt', 'Portuguese', 'pt'], ['ro', 'Română',      'ro'],
-    ['sr', 'Srpski',     'rs'], ['sv', 'Svenska',    'se'], ['sk', 'Slovenčina',  'sk'],
-    ['sl', 'Slovenščina','si'], ['th', 'ภาษาไทย',      'th'], ['tr', 'Türkçe',      'tr'],
-    ['uk', 'Українська', 'ua'], ['vi', 'Tiếng Việt', 'vn'], ['zh', '汉语',          'cn']
+    ['lt', 'Lietuvių',   'lt'], ['lv', 'Latviešu',   'lv'], ['ms', 'Malay',       'my'],
+    ['nl', 'Nederlands', 'nl'], ['no', 'Norsk',      'no'], ['pl', 'Polski',      'pl'],
+    ['pt', 'Portuguese', 'pt'], ['ro', 'Română',     'ro'], ['sr', 'Srpski',      'rs'],
+    ['sv', 'Svenska',    'se'], ['sk', 'Slovenčina', 'sk'], ['sl', 'Slovenščina', 'si'],
+    ['th', 'ภาษาไทย',      'th'], ['tr', 'Türkçe',     'tr'], ['uk', 'Українська',  'ua'],
+    ['vi', 'Tiếng Việt', 'vn'], ['zh', '汉语',         'cn']
   ];
 
   var byCode = {};

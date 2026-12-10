@@ -2,16 +2,18 @@
 
     python tools-build-i18n.py
 
-Everything lives in one table on purpose. Thirty-two files each repeating the
-same eighty-one keys is thirty-two files to get out of step with each other,
-and the first thing that goes wrong with translations is one language quietly
+Everything lives in one table on purpose. A file per language, each repeating
+the same keys, is a file per language to get out of step with the others, and
+the first thing that goes wrong with translations is one language quietly
 missing a key nobody noticed.
 
 ORDER is the key list. Each language is a list of strings in that same order,
 so a missing or extra string is a length mismatch and the build stops. If you
 are adding a language, copy the English block, translate down the list, and
 leave anything you are unsure of as the English - a string that is missing
-falls back to English at runtime anyway, so there is no need to guess.
+falls back to English at runtime anyway, so there is no need to guess. Add it
+to the LANGS table in js/i18n.js as well, or it will not be offered; taking
+one out means deleting both, and the build says so if you forget.
 
 What is in here is the interface: navigation, buttons, field labels, the
 signed-in screens. The marketing copy and the two legal pages are not, and
@@ -21,8 +23,10 @@ of them, not this file.
 import io
 import json
 import os
+import re
 
-OUT = 'i18n'
+OUT    = 'i18n'
+PICKER = 'js/i18n.js'
 
 ORDER = [
     'nav.rewards', 'nav.how', 'nav.topics', 'nav.faq', 'nav.login', 'nav.cta',
@@ -914,30 +918,6 @@ T['ja'] = [
     "残高", "ウォレットを開く", "回答を始める", "現在受付中",
     "あなたへ", "アンケート", "プロフィール", "開始",
     "次へ", "編集", "メインコンテンツへ",
-]
-
-T['ko'] = [
-    "리워드", "이용 방법", "주제", "자주 묻는 질문", "로그인", "무료로 시작하기",
-    "빠르고 간편한 가입", "무료로 시작하기",
-    "은행 정보 <br>불필요", "푸짐한 <br>리워드", "무료 <br>가입",
-    "리워드", "세계 유수 기업이 신뢰합니다", "모든 리워드 보기",
-    "이용 방법", "3단계", "무료로 가입하기", "설문에 참여하기", "리워드 받기",
-    "설문 주제", "커뮤니티", "질문과 답변",
-    "시작할 준비가 되셨나요?",
-    "의견을 남기고 리워드를 받으세요.", "Gavenze는 다음의 브랜드입니다",
-    "이용약관", "개인정보처리방침", "도움말", "약관", "개인정보", "문의",
-    "다시 오셨군요", "Gavenze가 처음이신가요?", "계정 만들기", "이미 회원이신가요?",
-    "비밀번호를 잊으셨나요?", "아직 계정이 없으신가요?", "1분이면 만들 수 있어요",
-    "계정을 만드세요", "비밀번호 재설정", "링크 보내기", "로그인으로 돌아가기",
-    "이름", "성", "이메일 주소", "비밀번호", "성별", "생년월일",
-    "국가", "지역", "우편번호",
-    "you@example.com 형식으로 이메일을 입력하세요.", "다음에 동의합니다:",
-    "홈", "지갑", "초대", "프로필", "내 프로필", "내 지갑", "로그아웃",
-    "사용 가능 잔액", "출금", "리워드 보기", "내역", "활동", "지급",
-    "전체 활동 보기", "이번 달", "누적", "출금 완료",
-    "잔액", "지갑 열기", "참여 시작", "지금 참여 가능", "추천", "설문",
-    "프로필", "시작",
-    "계속", "수정", "본문 바로가기",
 ]
 
 T['zh'] = [
@@ -4666,117 +4646,6 @@ T2['ja'] = [
  "© 2026 Gavenze — ブルガリア・ソフィア登記の Main Frame Ltd のブランドです。",
 ]
 
-T2['ko'] = [
- ". 되돌릴 수 없으며, 이후에는 포인트도 출금할 수 없습니다.",
- ". 지갑의 지급 내역에서 확인하실 수 있습니다.",
- "기프트카드, PayPal 또는 가상 Visa. 모든 리워드는 필요 포인트가 같습니다.",
- "휴대폰, 태블릿 또는 노트북", "스트리밍 또는 음악 구독",
- "2회 출금", "이미 계정이 있으신가요?", "다른 단어",
- "강의, 학업, 일상 속 배움에 대한 질문에 답해 주세요.",
- "교환 가능한 리워드", "뒤로", "내 설문으로 돌아가기", "내 지갑으로 돌아가기",
- "설문으로 돌아가기", "지갑으로 돌아가기", "현재 잔액",
- "설문에 참여하시면 연구자와 기관이 사람들이 무엇을 생각하고 무엇이 필요하며 어떤 경험을 하는지 더 잘 이해하는 데 도움이 됩니다.",
- "취소", "이 항목에 저장된 내용을 변경합니다.",
- "먼저 국가를 선택하세요", "해당하는 항목을 모두 선택하거나, 없으면 선택하지 마세요.",
- "선택하세요", "하나를 선택하세요.", "국가를 선택하세요",
- "완료", "선택 내용 확인", "복사",
- "복사하거나 위 버튼으로 평소 쓰시는 앱에서 바로 보내실 수 있습니다.",
- "무료 계정을 만들고 프로필을 채운 뒤, 열려 있는 설문에 답해 보세요. 자주 참여할수록 포인트가 더 빨리 쌓입니다.",
- "계정 만들기", "무료 계정을 만들고 모든 혜택을 누려 보세요.",
- "DELETE", "날짜", "삭제", "계정 삭제", "삭제", "계정을 삭제할까요?",
- "모은 포인트에 따라 다양한 리워드로 교환하실 수 있습니다. PayPal, 가상 Visa는 물론 Adidas, Google Play, IKEA, H&M 등 여러 브랜드의 바우처와 기프트카드가 준비되어 있습니다.",
- "정말 되나요?", "설문을 완료하고 특별한 리워드를 받아 보세요.",
- "적립", "가입 이후 적립",
- "포인트로 교환한 모든 리워드입니다. 날짜, 문의 시 알려 주실 참조번호, 발송 여부를 확인하실 수 있습니다.",
- "모든 설문은 특정한 특성이나 경험을 가진 분을 찾습니다. 아쉽게도 이번 설문은 맞지 않았습니다.",
- "설문을 완료할 때마다 잔액에 포인트가 쌓입니다. 지금까지 전체 패널에서 모인 수치입니다.",
- "일상 속 기술",
- "회원님의 링크로 가입한 모든 분과, 세 건의 설문 진행 상황, 각 분이 회원님께 드린 포인트입니다.",
- "입력 내용에 문제가 없습니다. 계정은 아직 열리지 않아 전송된 내용은 없습니다.",
- "지금까지 적립한 내역과 출금에 필요한 조건입니다.",
- "시작하기 전에 알아 두실 내용입니다. 더 궁금한 점이 있으면 고객지원팀에 메시지를 보내 주세요.",
- "여성",
- "조건을 채운 각 분마다, 회원님이 직접 적립한 포인트와 함께 잔액에 지급됩니다.",
- "설문을 성공적으로 완료할 때마다 설문 포인트가 쌓입니다. 이 포인트는 리워드로 교환하실 수 있습니다. 아래를 눌러 교환 가능한 리워드 전체 목록을 확인해 보세요.",
- "무료이며, 은행 정보를 요청하는 일은 없습니다.",
- "여유 시간에 무료로 참여하는 설문",
- "가입한 친구", "회원님의 링크로 가입한 친구",
- "Gavenze는 회원님의 의견을 듣고 싶어 하는 기업 및 기관과 회원님을 연결합니다. 여기에서 제공되는 설문에 답하시면 새로운 제품과 서비스를 만들거나 기존 제품을 개선하는 데 도움이 됩니다. 주제는 생활용품, 자동차, 음료, 식품, 반려동물 용품, 통신 등 다양합니다.",
- "기프트카드",
- "가입하신 이메일 주소를 알려 주시면 새 비밀번호를 설정할 수 있는 링크를 보내 드립니다. 링크는 한 시간 동안 유효합니다.",
- "뒤로", "내 지갑으로", "집으로 배달되는 장보기",
- "지금 참여하실 수 있는 다른 설문도 확인해 보세요.",
- "리워드는 받기까지 얼마나 걸리나요?",
- "설문 길이에 따라 다릅니다. 대부분 10분 이내입니다.",
- "설문 초대는 얼마나 자주 오나요?",
- "혼자 살고 있습니다",
- "해당 주소로 가입된 계정이 있다면 링크가 곧 도착합니다. 몇 분 내에 오지 않으면 스팸함을 확인해 주세요.",
- "자유롭게 적어 주세요. 떠오르는 내용이 없으면 비워 두셔도 됩니다.",
- "초대는 이메일로 발송됩니다. 저희 메일이 들어갔을 수 있으니 스팸함도 확인해 주세요. 설문은 이곳 Gavenze 사이트에서도 확인하실 수 있습니다.",
- "친구 초대하기", "초대함",
- "최근에 사지 않게 된 브랜드가 있나요? 어떤 브랜드인지와 그 이유를 알려 주세요.",
- "1분이면 되고 비용도 들지 않으며, 첫 설문이 이미 준비되어 있습니다.",
- "1분이면 됩니다. 생년월일과 우편번호를 여쭙는 것은 설문 대상을 맞추기 위해서이며, 외부에 공유되지 않습니다.",
- "짧은 설문에 참여하고 의견을 들려주세요.",
- "여유 시간을 기프트카드와 현금으로 바꾸고 있는 수천 명의 회원과 함께하세요.",
- "가입", "계정 유지", "학업과 배움",
- "로그인하시면 참여 가능한 설문과 적립 현황을 확인하실 수 있습니다.",
- "복잡한 것보다 긴 편이 낫습니다.", "남성", "설문에 참여하는 회원",
- "새로운 아이디어",
- "숨은 비용도 번거로움도 없습니다. 가입하고, 의견을 남기고, 리워드를 받으시면 됩니다.",
- "해당 없음",
- "포인트를 리워드로 교환하신 뒤, 요청 내용을 직접 확인하고 이메일로 보내 드리기까지 며칠이 걸립니다.",
- "같은 잔액으로 지급", "반려동물 사료 또는 용품",
- "받으실 방법을 선택해 주세요. 모든 리워드의 가치는 같으므로 편하신 쪽을 고르시면 됩니다.",
- "계속하기 전에 두 가지를 모두 읽어 주세요. 새 탭에서 열리므로 지금 보시던 위치는 그대로 유지됩니다.",
- "포인트", "답변하지 않음", "처리 중",
- "프로필 설문은 적립 포인트가 적지만, 어떤 유상 설문을 받으실지 결정하는 역할을 합니다. 추천의 3건에는 포함되지 않습니다.",
- "대상", "질문 1 / 3", "질문 2 / 3", "질문 3 / 3",
- "이미 알고 계신 것에 대한 질문", "참조번호",
- "추천으로 받은 적립금도 잔액의 나머지 부분과 동일한 지급 규정이 적용됩니다.",
- "계정과 미사용 포인트 539점을 포함한 모든 내용을 삭제합니다. 되돌릴 수 없습니다.",
- "신청", "신청이 접수되었습니다", "리워드", "변경 사항 저장",
- "출시 전 제품을 먼저 보고 바꾸고 싶은 점을 알려 주세요.",
- "다른 설문 보기", "친구에게 보내기", "발송됨", "세션",
- "친구에게 Gavenze 알리기",
- "실제로 사용하시는 앱, 사이트, 기기에 대해 들려주세요.",
- "내 링크 공유", "의견 남기기",
- "룸메이트 또는 다른 가족과 함께", "쇼핑과 브랜드",
- "쇼핑, 기술, 신제품, 학업 등 다양한 주제를 다룹니다. 각 설문은 몇 분이면 끝나며, 완료할 때마다 잔액에 포인트가 쌓입니다.",
- "로그인 계정", "이 기기에서 로그인됨", "6월 가입 이후",
- "상태", "1 / 2 단계", "답변 제출", "설문과 프로필 설문",
- "설문은 이메일로 도착합니다", "완료한 설문", "참여한 설문",
- "10월 2일 목요일",
- "무엇을 구매하시고 왜 그것을 고르셨는지 브랜드에 알려 주세요.",
- "감사합니다 — 세 문항 모두 완료되었습니다",
- "링크가 만료되었거나 일부가 잘못 입력되었을 수 있습니다. 계정이나 잔액에는 아무런 변화가 없습니다.",
- "가입하고 답변합니다",
- "설문이 이 주소로 도착하니 평소 확인하시는 주소를 입력해 주세요.",
- "프로필과 기록, 그리고",
- "이미 수천 명의 회원이 적립하고 있습니다",
- "가구에 대한 세 가지 질문입니다. 설문을 의뢰하는 곳에 이름이 전달되지 않으며, 어떤 설문을 안내할지 정하는 데만 사용됩니다.",
- "다음 리워드까지",
- "주제는 자동차, 여행과 여가, 음식, 음료 등 다양합니다.",
- "먼저 두 가지에 동의해 주세요", "입력", "아쉽게도 이번 설문의 대상이 아니었습니다",
- "몇 분 전 업데이트됨", "사용자 이름", "금액", "가상 카드",
- "페이지를 찾을 수 없습니다", "다음 신청을 접수했습니다:",
- "매번 링크를 보내 드립니다. 특히 처음에는 스팸함도 확인해 주세요.",
- "가능한 한 자주 설문을 안내해 드리며, 회원님께 맞는 설문이 생기는 대로 바로 링크를 보내 드립니다. 받은 편지함을 매일 확인하시고, 저희 메일이 들어갔을 수 있으니 스팸함도 함께 확인해 주세요.",
- "다시 오셨군요, Alex 님", "설문은 어떤 내용인가요?",
- "리워드를 받으려면 무엇을 해야 하나요?", "어떤 리워드를 받을 수 있나요?",
- "설문 초대는 어디로 오나요?",
- "현재 살고 계신 가구 형태에 가장 가까운 것은 무엇인가요?",
- "최근 세 달 안에 구매하신 것을 모두 선택해 주세요",
- "회원님이 누구신지, 어떤 정보를 주셨는지, 그 가치는 얼마인지.",
- "배우자와 함께, 자녀 없음", "자녀와 함께",
- "네. 신뢰할 수 있는 파트너사의 짧은 설문에 참여하시고, 성공적으로 완료할 때마다 포인트를 받으세요. 모은 포인트는 이 페이지에 안내된 기프트카드 등 여러 리워드로 교환하실 수 있습니다.",
- "신청 내용:", "회원님의 답변", "보너스", "회원 정보",
- "회원님의 초대 링크", "리워드 1건", "및", "은 완료하시는 즉시 적립됩니다",
- "이(가) 잔액에 추가되었습니다. 답변이 등록되었으며, 오늘부터 답변에 맞는 설문이 안내됩니다.",
- "포인트", "입력해 확인", "리워드를 받으세요", "© 2026 Gavenze",
- "© 2026 Gavenze — 불가리아 소피아에 등록된 Main Frame Ltd의 브랜드입니다.",
-]
-
 T2['zh'] = [
  "。此操作无法撤销，之后积分也无法提现。",
  "。你可以在钱包的「付款」中查看进度。",
@@ -4889,6 +4758,15 @@ T2['zh'] = [
 ]
 
 
+def picker_codes():
+    """The language codes the picker actually offers, read out of its own table."""
+    src = io.open(PICKER, encoding='utf-8').read()
+    m = re.search(r'var LANGS = \[(.*?)\n  \];', src, re.S)
+    if not m:
+        raise SystemExit('could not find the LANGS table in %s' % PICKER)
+    return re.findall(r"\['([a-z]{2})'", m.group(1))
+
+
 def build():
     if not os.path.isdir(OUT):
         os.makedirs(OUT)
@@ -4918,16 +4796,28 @@ def build():
         io.open(os.path.join(OUT, code + '.js'), 'w', encoding='utf-8').write(js)
         written += 1
 
+    # A dictionary for a language the picker no longer offers is dead weight that
+    # still ships, so say so rather than leaving it to be found in the zip.
+    offered = set(picker_codes())
+    orphans = sorted([c for c in T if c not in offered] +
+                     [f[:-3] for f in os.listdir(OUT)
+                      if f.endswith('.js') and f[:-3] not in offered])
+    if orphans:
+        print('not in the picker, delete these: %s' % ', '.join(sorted(set(orphans))))
+
     full = sum(1 for c in T2)
     print('%d dictionaries written to %s/' % (written, OUT))
     print('   %d carry the full interface (%d keys)' % (full, len(ORDER) + len(ORDER2)))
     print('   %d carry navigation and forms only (%d keys); the rest of those'
           % (written - full, len(ORDER)))
     print('   pages stays English until pass two is filled in')
-    missing = 33 - 1 - written      # 33 in the picker, English needs no file
+    # Counted off the picker itself rather than written down here, because the two
+    # drifted apart the one time a language was taken out of the list.
+    picker = len(picker_codes())
+    missing = picker - 1 - written       # English is the source and needs no file
     if missing > 0:
-        print('%d languages in the picker still have no file - they fall back '
-              'to English until they do' % missing)
+        print('%d of the %d languages in the picker still have no file - they fall '
+              'back to English until they do' % (missing, picker))
 
 
 if __name__ == '__main__':
